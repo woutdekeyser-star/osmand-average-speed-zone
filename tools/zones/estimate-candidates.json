@@ -33,7 +33,7 @@
      "E40": 7800
     },
     "first_ways": [
-     215423
+     242495
     ],
     "camera_m": 1425,
     "oneway_sign": 1
@@ -49,7 +49,7 @@
      "E40": 7800
     },
     "first_ways": [
-     215423
+     242495
     ],
     "camera_m": 1,
     "oneway_sign": 1
@@ -90,7 +90,7 @@
      "E40": 7500
     },
     "first_ways": [
-     206829
+     233024
     ],
     "camera_m": 2370,
     "oneway_sign": -1
@@ -106,7 +106,7 @@
      "E40": 7500
     },
     "first_ways": [
-     50852
+     58644
     ],
     "camera_m": 4333,
     "oneway_sign": 1
@@ -122,7 +122,7 @@
      "E40": 7500
     },
     "first_ways": [
-     50852
+     58644
     ],
     "camera_m": 4446,
     "oneway_sign": 1
@@ -138,7 +138,7 @@
      "E40": 22500
     },
     "first_ways": [
-     206829
+     233024
     ],
     "camera_m": 1404,
     "oneway_sign": -1
@@ -179,7 +179,7 @@
      "E40": 7400
     },
     "first_ways": [
-     156364
+     176543
     ],
     "camera_m": 1793,
     "oneway_sign": 1
@@ -195,7 +195,7 @@
      "E40": 7400
     },
     "first_ways": [
-     156364
+     176543
     ],
     "camera_m": 542,
     "oneway_sign": -1
@@ -211,7 +211,7 @@
      "E40": 14800
     },
     "first_ways": [
-     156364
+     176543
     ],
     "camera_m": 127,
     "oneway_sign": 1
@@ -227,7 +227,7 @@
      "E40": 7400
     },
     "first_ways": [
-     156364
+     176543
     ],
     "camera_m": 956,
     "oneway_sign": -1
@@ -268,7 +268,7 @@
      "E40": 8100
     },
     "first_ways": [
-     156364
+     176543
     ],
     "camera_m": 2492,
     "oneway_sign": 1
@@ -284,7 +284,7 @@
      "E40": 8100
     },
     "first_ways": [
-     156364
+     176543
     ],
     "camera_m": 226,
     "oneway_sign": 1
@@ -300,7 +300,7 @@
      "E40": 8100
     },
     "first_ways": [
-     156364
+     176543
     ],
     "camera_m": 1213,
     "oneway_sign": -1
@@ -343,7 +343,7 @@
      "A11": 27500
     },
     "first_ways": [
-     173297
+     195535
     ],
     "camera_m": 3182,
     "oneway_sign": -1
@@ -386,7 +386,7 @@
      "A11": 4500
     },
     "first_ways": [
-     179235
+     202129
     ],
     "camera_m": 3357,
     "oneway_sign": 1
@@ -404,7 +404,7 @@
      "A11": 9000
     },
     "first_ways": [
-     179235
+     202129
     ],
     "camera_m": 3834,
     "oneway_sign": 1
@@ -445,7 +445,7 @@
      "A11": 3000
     },
     "first_ways": [
-     128091
+     144326
     ],
     "camera_m": 3618,
     "oneway_sign": -1
@@ -461,7 +461,7 @@
      "A11": 6000
     },
     "first_ways": [
-     128091
+     144326
     ],
     "camera_m": 3116,
     "oneway_sign": -1
@@ -477,7 +477,7 @@
      "A11": 6000
     },
     "first_ways": [
-     128091
+     144326
     ],
     "camera_m": 3627,
     "oneway_sign": 1
@@ -518,7 +518,7 @@
      "A11": 3700
     },
     "first_ways": [
-     179256
+     202150
     ],
     "camera_m": 2892,
     "oneway_sign": -1
@@ -559,7 +559,7 @@
      "A12": 3400
     },
     "first_ways": [
-     143110
+     161197
     ],
     "camera_m": 2114,
     "oneway_sign": -1
@@ -575,7 +575,7 @@
      "A12": 3400
     },
     "first_ways": [
-     143110
+     161197
     ],
     "camera_m": 2055,
     "oneway_sign": -1
@@ -591,7 +591,7 @@
      "A12": 6800
     },
     "first_ways": [
-     143110
+     161197
     ],
     "camera_m": 980,
     "oneway_sign": 1
@@ -632,7 +632,7 @@
      "A12": 5800
     },
     "first_ways": [
-     232523
+     261417
     ],
     "camera_m": 1575,
     "oneway_sign": 1
@@ -648,7 +648,7 @@
      "A12": 5800
     },
     "first_ways": [
-     143136
+     161227
     ],
     "camera_m": 900,
     "oneway_sign": -1
@@ -689,7 +689,7 @@
      "Koning Boudewijnsnelweg": 4200
     },
     "first_ways": [
-     228293
+     256801
     ],
     "camera_m": 654,
     "oneway_sign": 1
@@ -730,7 +730,7 @@
      "Koning Boudewijnsnelweg": 16200
     },
     "first_ways": [
-     142885
+     160882
     ],
     "camera_m": 2045,
     "oneway_sign": -1
@@ -771,7 +771,7 @@
      "E17": 2100
     },
     "first_ways": [
-     43343
+     50452
     ],
     "camera_m": 315,
     "oneway_sign": 1
@@ -788,7 +788,7 @@
      "E17": 6300
     },
     "first_ways": [
-     43343
+     50452
     ],
     "camera_m": 230,
     "oneway_sign": 1
@@ -805,7 +805,7 @@
      "E17": 4200
     },
     "first_ways": [
-     144617
+     162968
     ],
     "camera_m": 1395,
     "oneway_sign": -1
@@ -847,7 +847,7 @@
      "E17": 18000
     },
     "first_ways": [
-     58111
+     66545
     ],
     "camera_m": 517,
     "oneway_sign": -1
@@ -863,7 +863,7 @@
      "E17": 36000
     },
     "first_ways": [
-     58111
+     66545
     ],
     "camera_m": 3513,
     "oneway_sign": 1
@@ -880,7 +880,7 @@
      "E17": 36000
     },
     "first_ways": [
-     58111
+     66545
     ],
     "camera_m": 191,
     "oneway_sign": -1
@@ -921,7 +921,7 @@
      "E17": 10050
     },
     "first_ways": [
-     150708
+     170192
     ],
     "camera_m": 3277,
     "oneway_sign": 1
@@ -937,7 +937,7 @@
      "E17": 10050
     },
     "first_ways": [
-     150708
+     170192
     ],
     "camera_m": 277,
     "oneway_sign": -1
@@ -953,7 +953,7 @@
      "E17": 10050
     },
     "first_ways": [
-     150708
+     170192
     ],
     "camera_m": 852,
     "oneway_sign": -1
@@ -969,7 +969,7 @@
      "E17": 30150
     },
     "first_ways": [
-     150708
+     170192
     ],
     "camera_m": 1353,
     "oneway_sign": 1
@@ -1010,7 +1010,7 @@
      "E40": 13900
     },
     "first_ways": [
-     156681
+     176865
     ],
     "camera_m": 1422,
     "oneway_sign": 1
@@ -1026,7 +1026,7 @@
      "E40": 13900
     },
     "first_ways": [
-     241489
+     271502
     ],
     "camera_m": 2063,
     "oneway_sign": -1
@@ -1042,7 +1042,7 @@
      "E40": 27800
     },
     "first_ways": [
-     156681
+     176865
     ],
     "camera_m": 30,
     "oneway_sign": 1
@@ -1083,7 +1083,7 @@
      "Luikersteenweg": 3000
     },
     "first_ways": [
-     180298
+     203324
     ],
     "camera_m": 5447,
     "oneway_sign": 0
@@ -1101,7 +1101,7 @@
      "N3": 130
     },
     "first_ways": [
-     158702
+     179178
     ],
     "camera_m": 811,
     "oneway_sign": 0
@@ -1117,7 +1117,7 @@
      "Luikersteenweg": 6000
     },
     "first_ways": [
-     180298
+     203324
     ],
     "camera_m": 5862,
     "oneway_sign": 0
@@ -1160,7 +1160,7 @@
      "Waterloose Steenweg - Chaussée de Waterloo": 231
     },
     "first_ways": [
-     44712
+     51961
     ],
     "camera_m": 194,
     "oneway_sign": 0
@@ -1176,7 +1176,7 @@
      "Waterloose Steenweg - Chaussée de Waterloo": 1600
     },
     "first_ways": [
-     44712
+     51961
     ],
     "camera_m": 10,
     "oneway_sign": 0
@@ -1217,7 +1217,7 @@
      "Ninoofsesteenweg": 1400
     },
     "first_ways": [
-     49151
+     56865
     ],
     "camera_m": 111,
     "oneway_sign": -1
@@ -1233,7 +1233,7 @@
      "Ninoofsesteenweg": 3500
     },
     "first_ways": [
-     49151
+     56865
     ],
     "camera_m": 520,
     "oneway_sign": 1
@@ -1249,7 +1249,7 @@
      "Ninoofsesteenweg": 1400
     },
     "first_ways": [
-     49151
+     56865
     ],
     "camera_m": 11,
     "oneway_sign": -1
@@ -1290,7 +1290,7 @@
      "Ninoofsesteenweg": 8900
     },
     "first_ways": [
-     186124
+     209800
     ],
     "camera_m": 10,
     "oneway_sign": 0
@@ -1306,7 +1306,7 @@
      "Ninoofsesteenweg": 5340
     },
     "first_ways": [
-     186124
+     209800
     ],
     "camera_m": 13,
     "oneway_sign": 0
@@ -1347,7 +1347,7 @@
      "Menenstraat": 6450
     },
     "first_ways": [
-     208897
+     235216
     ],
     "camera_m": 2393,
     "oneway_sign": 0
@@ -1368,7 +1368,7 @@
      "N8": 234
     },
     "first_ways": [
-     208897
+     235216
     ],
     "camera_m": 303,
     "oneway_sign": 0
@@ -1410,7 +1410,7 @@
      "N9": 47
     },
     "first_ways": [
-     153334
+     173037
     ],
     "camera_m": 5124,
     "oneway_sign": -1
@@ -1426,7 +1426,7 @@
      "Brugse Baan": 4400
     },
     "first_ways": [
-     153334
+     173037
     ],
     "camera_m": 2133,
     "oneway_sign": 1
@@ -1467,7 +1467,7 @@
      "Oostendse Steenweg": 5400
     },
     "first_ways": [
-     136613
+     153979
     ],
     "camera_m": 5275,
     "oneway_sign": 0
@@ -1485,7 +1485,7 @@
      "N9": 113
     },
     "first_ways": [
-     136613
+     153979
     ],
     "camera_m": 2535,
     "oneway_sign": 0
@@ -1526,7 +1526,7 @@
      "Grote Baan": 2300
     },
     "first_ways": [
-     149255
+     168351
     ],
     "camera_m": 3485,
     "oneway_sign": 0
@@ -1542,7 +1542,7 @@
      "Grote Baan": 2300
     },
     "first_ways": [
-     149252
+     168348
     ],
     "camera_m": 340,
     "oneway_sign": 0
@@ -1558,7 +1558,7 @@
      "Grote Baan": 4600
     },
     "first_ways": [
-     149255
+     168351
     ],
     "camera_m": 3593,
     "oneway_sign": 0
@@ -1599,7 +1599,7 @@
      "Antwerpseweg": 11100
     },
     "first_ways": [
-     146019
+     164527
     ],
     "camera_m": 445,
     "oneway_sign": 0
@@ -1618,7 +1618,7 @@
      "Antwerpsesteenweg": 1874
     },
     "first_ways": [
-     146017
+     164525
     ],
     "camera_m": 2594,
     "oneway_sign": 0
@@ -1676,7 +1676,7 @@
      "Turnhoutsebaan": 2600
     },
     "first_ways": [
-     184955
+     208502
     ],
     "camera_m": 1187,
     "oneway_sign": 0
@@ -1695,7 +1695,7 @@
      "Sint-Martinusstraat": 33
     },
     "first_ways": [
-     227583
+     256040
     ],
     "camera_m": 963,
     "oneway_sign": 0
@@ -1737,7 +1737,7 @@
      "Grotesteenweg": 1035
     },
     "first_ways": [
-     185133
+     208701
     ],
     "camera_m": 1069,
     "oneway_sign": -1
@@ -1754,7 +1754,7 @@
      "Grotesteenweg": 1166
     },
     "first_ways": [
-     185133
+     208701
     ],
     "camera_m": 413,
     "oneway_sign": -1
@@ -1774,7 +1774,7 @@
      "Grote Steenweg": 249
     },
     "first_ways": [
-     185133
+     208701
     ],
     "camera_m": 522,
     "oneway_sign": 1
@@ -1819,7 +1819,7 @@
      "N19": 98
     },
     "first_ways": [
-     148173
+     167020
     ],
     "camera_m": 1793,
     "oneway_sign": 0
@@ -1835,7 +1835,7 @@
      "Westerlosesteenweg": 6600
     },
     "first_ways": [
-     184294
+     207783
     ],
     "camera_m": 475,
     "oneway_sign": 0
@@ -1878,7 +1878,7 @@
      "Steenweg op Diest": 380
     },
     "first_ways": [
-     134478
+     151659
     ],
     "camera_m": 640,
     "oneway_sign": -1
@@ -1896,7 +1896,7 @@
      "Steenweg op Diest": 2445
     },
     "first_ways": [
-     134478
+     151659
     ],
     "camera_m": 27,
     "oneway_sign": -1
@@ -1938,7 +1938,7 @@
      "Steenweg op Zevendonk": 1351
     },
     "first_ways": [
-     125101
+     140790
     ],
     "camera_m": 27,
     "oneway_sign": 1
@@ -1956,10 +1956,10 @@
   "problem": "no length",
   "nearest_way": {
    "m": 77,
-   "name": "Potaardestraat",
-   "ref": null,
-   "hw": "unclassified",
-   "maxspeed": null
+   "name": "Halsesteenweg",
+   "ref": "N28",
+   "hw": "primary",
+   "maxspeed": "70"
   },
   "start_camera_m": 2392
  },
@@ -1998,7 +1998,7 @@
      "Provinciebaan": 994
     },
     "first_ways": [
-     52581
+     60532
     ],
     "camera_m": 393,
     "oneway_sign": 0
@@ -2015,7 +2015,7 @@
      "Provinciebaan": 1987
     },
     "first_ways": [
-     52581
+     60532
     ],
     "camera_m": 807,
     "oneway_sign": 0
@@ -2032,7 +2032,7 @@
      "Provinciebaan": 12500
     },
     "first_ways": [
-     52580
+     60531
     ],
     "camera_m": 1366,
     "oneway_sign": 0
@@ -2077,7 +2077,7 @@
      "Paal-Dorp": 77
     },
     "first_ways": [
-     147209
+     165938
     ],
     "camera_m": 2038,
     "oneway_sign": 0
@@ -2094,7 +2094,7 @@
      "Diestersesteenweg": 6043
     },
     "first_ways": [
-     223076
+     251047
     ],
     "camera_m": 4431,
     "oneway_sign": 0
@@ -2136,7 +2136,7 @@
      "Tiensesteenweg": 1700
     },
     "first_ways": [
-     86949
+     98533
     ],
     "camera_m": 550,
     "oneway_sign": 0
@@ -2154,7 +2154,7 @@
      "Tiensesteenweg": 3400
     },
     "first_ways": [
-     86949
+     98533
     ],
     "camera_m": 927,
     "oneway_sign": 0
@@ -2171,10 +2171,10 @@
   "status": "Geïnstalleerd",
   "nearest_way": {
    "m": 19,
-   "name": "Rommersomsesteenweg",
-   "ref": null,
-   "hw": "unclassified",
-   "maxspeed": null
+   "name": "Invalsweg",
+   "ref": "N29",
+   "hw": "trunk",
+   "maxspeed": "90"
   },
   "start_camera_m": 19,
   "how": "ref",
@@ -2195,7 +2195,7 @@
      "Invalsweg": 2850
     },
     "first_ways": [
-     131049
+     147628
     ],
     "camera_m": 605,
     "oneway_sign": -1
@@ -2237,7 +2237,7 @@
      "Bruggestraat": 4282
     },
     "first_ways": [
-     3679
+     4345
     ],
     "camera_m": 4033,
     "oneway_sign": -1
@@ -2280,7 +2280,7 @@
      "Veurnestraat": 2367
     },
     "first_ways": [
-     154566
+     174562
     ],
     "camera_m": 496,
     "oneway_sign": 0
@@ -2300,7 +2300,7 @@
      "Nieuwpoortstraat": 58
     },
     "first_ways": [
-     154566
+     174562
     ],
     "camera_m": 2851,
     "oneway_sign": 0
@@ -2343,7 +2343,7 @@
      "N35": 49
     },
     "first_ways": [
-     156459
+     176638
     ],
     "camera_m": 29,
     "oneway_sign": 0
@@ -2361,7 +2361,7 @@
      "Esenplein": 265
     },
     "first_ways": [
-     156459
+     176638
     ],
     "camera_m": 9,
     "oneway_sign": 0
@@ -2406,7 +2406,7 @@
      "Nieuwpoortstraat": 29
     },
     "first_ways": [
-     154592
+     174589
     ],
     "camera_m": 1284,
     "oneway_sign": -1
@@ -2426,7 +2426,7 @@
      "Nieuwpoortstraat": 58
     },
     "first_ways": [
-     154592
+     174589
     ],
     "camera_m": 960,
     "oneway_sign": -1
@@ -2443,7 +2443,7 @@
      "Kaaskerkestraat": 5125
     },
     "first_ways": [
-     154592
+     174589
     ],
     "camera_m": 2735,
     "oneway_sign": 1
@@ -2485,7 +2485,7 @@
      "Lichterveldsestraat": 214
     },
     "first_ways": [
-     152829
+     172495
     ],
     "camera_m": 4380,
     "oneway_sign": 1
@@ -2501,7 +2501,7 @@
      "Lichterveldsestraat": 3800
     },
     "first_ways": [
-     155982
+     176130
     ],
     "camera_m": 3909,
     "oneway_sign": -1
@@ -2544,7 +2544,7 @@
      "Ingooigemstraat": 71
     },
     "first_ways": [
-     209039
+     235367
     ],
     "camera_m": 3255,
     "oneway_sign": 0
@@ -2561,7 +2561,7 @@
      "Harelbekestraat": 765
     },
     "first_ways": [
-     209039
+     235367
     ],
     "camera_m": 1877,
     "oneway_sign": 0
@@ -2603,7 +2603,7 @@
      "Westhoekweg": 3258
     },
     "first_ways": [
-     183533
+     206942
     ],
     "camera_m": 3640,
     "oneway_sign": 0
@@ -2620,7 +2620,7 @@
      "Noorderring": 19200
     },
     "first_ways": [
-     183533
+     206942
     ],
     "camera_m": 753,
     "oneway_sign": 0
@@ -2674,7 +2674,7 @@
      "?": 35
     },
     "first_ways": [
-     121905
+     137036
     ],
     "camera_m": 209,
     "oneway_sign": -1
@@ -2697,7 +2697,7 @@
      "Advocaat De Backerstraat": 426
     },
     "first_ways": [
-     152873
+     172539
     ],
     "camera_m": 1659,
     "oneway_sign": -1
@@ -2716,7 +2716,7 @@
      "?": 35
     },
     "first_ways": [
-     121905
+     137036
     ],
     "camera_m": 789,
     "oneway_sign": -1
@@ -2738,7 +2738,7 @@
      "Eigenstraat": 28
     },
     "first_ways": [
-     152873
+     172539
     ],
     "camera_m": 152,
     "oneway_sign": 1
@@ -2758,7 +2758,7 @@
      "Eigenstraat": 394
     },
     "first_ways": [
-     152873
+     172539
     ],
     "camera_m": 1002,
     "oneway_sign": 1
@@ -2780,7 +2780,7 @@
      "Huissegemstraat": 1106
     },
     "first_ways": [
-     152873
+     172539
     ],
     "camera_m": 1899,
     "oneway_sign": -1
@@ -2803,7 +2803,7 @@
      "Dorp": 815
     },
     "first_ways": [
-     152873
+     172539
     ],
     "camera_m": 587,
     "oneway_sign": -1
@@ -2825,7 +2825,7 @@
      "Aalstersesteenweg": 625
     },
     "first_ways": [
-     152873
+     172539
     ],
     "camera_m": 785,
     "oneway_sign": -1
@@ -2846,7 +2846,7 @@
      "Albertlaan": 0
     },
     "first_ways": [
-     121905
+     137036
     ],
     "camera_m": 679,
     "oneway_sign": -1
@@ -2865,7 +2865,7 @@
      "Aalstersesteenweg": 13
     },
     "first_ways": [
-     121905
+     137036
     ],
     "camera_m": 710,
     "oneway_sign": -1
@@ -2886,7 +2886,7 @@
      "Hugo Verrieststraat": 1310
     },
     "first_ways": [
-     152873
+     172539
     ],
     "camera_m": 1009,
     "oneway_sign": 1
@@ -2905,7 +2905,7 @@
      "?": 71
     },
     "first_ways": [
-     121905
+     137036
     ],
     "camera_m": 697,
     "oneway_sign": -1
@@ -2925,7 +2925,7 @@
      "Expresweg": 146
     },
     "first_ways": [
-     152873
+     172539
     ],
     "camera_m": 2251,
     "oneway_sign": 1
@@ -2964,7 +2964,7 @@
      "Weldenstraat": 3000
     },
     "first_ways": [
-     51400
+     59228
     ],
     "camera_m": 3730,
     "oneway_sign": 1
@@ -3010,7 +3010,7 @@
      "Abdijstraat": 535
     },
     "first_ways": [
-     151439
+     170974
     ],
     "camera_m": 2766,
     "oneway_sign": 0
@@ -3069,7 +3069,7 @@
      "Doornikserijksweg": 2100
     },
     "first_ways": [
-     197616
+     222833
     ],
     "camera_m": 1555,
     "oneway_sign": 0
@@ -3087,7 +3087,7 @@
      "'t Hoge": 899
     },
     "first_ways": [
-     197616
+     222833
     ],
     "camera_m": 1595,
     "oneway_sign": 0
@@ -3146,7 +3146,7 @@
      "Romeinse Kassei": 8000
     },
     "first_ways": [
-     3757
+     4431
     ],
     "camera_m": 3209,
     "oneway_sign": 1
@@ -3162,7 +3162,7 @@
      "Romeinse Kassei": 4000
     },
     "first_ways": [
-     3757
+     4431
     ],
     "camera_m": 2727,
     "oneway_sign": 1
@@ -3203,7 +3203,7 @@
      "Peerderbaan": 1700
     },
     "first_ways": [
-     129467
+     145913
     ],
     "camera_m": 370,
     "oneway_sign": 0
@@ -3219,7 +3219,7 @@
      "Peerderbaan": 1700
     },
     "first_ways": [
-     129467
+     145913
     ],
     "camera_m": 163,
     "oneway_sign": 0
@@ -3235,7 +3235,7 @@
      "Peerderbaan": 850
     },
     "first_ways": [
-     129467
+     145913
     ],
     "camera_m": 751,
     "oneway_sign": 0
@@ -3281,7 +3281,7 @@
      "N73;N76": 44
     },
     "first_ways": [
-     136751
+     154127
     ],
     "camera_m": 199,
     "oneway_sign": 1
@@ -3299,7 +3299,7 @@
      "Weg op Bree": 650
     },
     "first_ways": [
-     136751
+     154127
     ],
     "camera_m": 492,
     "oneway_sign": -1
@@ -3320,7 +3320,7 @@
      "N73;N76": 176
     },
     "first_ways": [
-     136751
+     154127
     ],
     "camera_m": 689,
     "oneway_sign": 1
@@ -3363,7 +3363,7 @@
      "Genkerbaan": 305
     },
     "first_ways": [
-     148221
+     167071
     ],
     "camera_m": 1263,
     "oneway_sign": 1
@@ -3380,7 +3380,7 @@
      "Genkerbaan": 1229
     },
     "first_ways": [
-     148221
+     167071
     ],
     "camera_m": 4182,
     "oneway_sign": -1
@@ -3423,7 +3423,7 @@
      "Maastrichterweg": 1460
     },
     "first_ways": [
-     69956
+     79727
     ],
     "camera_m": 2687,
     "oneway_sign": 1
@@ -3464,7 +3464,7 @@
      "Venlosesteenweg": 12300
     },
     "first_ways": [
-     140647
+     158445
     ],
     "camera_m": 1341,
     "oneway_sign": -1
@@ -3481,7 +3481,7 @@
      "Venlosesteenweg": 4100
     },
     "first_ways": [
-     140647
+     158445
     ],
     "camera_m": 3158,
     "oneway_sign": 1
@@ -3525,7 +3525,7 @@
      "Brechtsebaan": 253
     },
     "first_ways": [
-     86047
+     97494
     ],
     "camera_m": 1089,
     "oneway_sign": 0
@@ -3541,7 +3541,7 @@
      "Schotensteenweg": 13600
     },
     "first_ways": [
-     86047
+     97494
     ],
     "camera_m": 57,
     "oneway_sign": 0
@@ -3558,10 +3558,10 @@
   "status": "Geïnstalleerd",
   "nearest_way": {
    "m": 1,
-   "name": "Antwerpsesteenweg",
-   "ref": "N117",
-   "hw": "secondary",
-   "maxspeed": "70"
+   "name": "Mertensdreef",
+   "ref": null,
+   "hw": "residential",
+   "maxspeed": "50"
   },
   "start_camera_m": 1619,
   "how": "ref",
@@ -3583,7 +3583,7 @@
      "Spijker": 8529
     },
     "first_ways": [
-     161180
+     182020
     ],
     "camera_m": 743,
     "oneway_sign": 1
@@ -3602,7 +3602,7 @@
      "Antwerpsesteenweg": 1438
     },
     "first_ways": [
-     36879
+     43318
     ],
     "camera_m": 740,
     "oneway_sign": -1
@@ -3644,7 +3644,7 @@
      "Retiebaan": 34
     },
     "first_ways": [
-     141115
+     158962
     ],
     "camera_m": 321,
     "oneway_sign": 0
@@ -3660,7 +3660,7 @@
      "Retiebaan": 1800
     },
     "first_ways": [
-     141115
+     158962
     ],
     "camera_m": 431,
     "oneway_sign": 0
@@ -3701,7 +3701,7 @@
      "Geelsebaan": 2570
     },
     "first_ways": [
-     138299
+     155800
     ],
     "camera_m": 1690,
     "oneway_sign": 0
@@ -3718,7 +3718,7 @@
      "Geelsebaan": 173
     },
     "first_ways": [
-     138299
+     155800
     ],
     "camera_m": 1485,
     "oneway_sign": 0
@@ -3734,7 +3734,7 @@
      "Geelsebaan": 5140
     },
     "first_ways": [
-     138299
+     155800
     ],
     "camera_m": 1188,
     "oneway_sign": 0
@@ -3776,7 +3776,7 @@
      "Steenweg op Merksplas": 1965
     },
     "first_ways": [
-     181971
+     205249
     ],
     "camera_m": 3370,
     "oneway_sign": 0
@@ -3817,7 +3817,7 @@
      "Turnhoutsebaan": 2400
     },
     "first_ways": [
-     11809
+     14544
     ],
     "camera_m": 3215,
     "oneway_sign": 0
@@ -3859,7 +3859,7 @@
      "Diestsebaan": 500
     },
     "first_ways": [
-     11818
+     14556
     ],
     "camera_m": 1174,
     "oneway_sign": 0
@@ -3875,7 +3875,7 @@
      "Diestsebaan": 1500
     },
     "first_ways": [
-     11818
+     14556
     ],
     "camera_m": 415,
     "oneway_sign": 0
@@ -3918,7 +3918,7 @@
      "Wuustwezelsteenweg": 218
     },
     "first_ways": [
-     143673
+     161884
     ],
     "camera_m": 4134,
     "oneway_sign": 0
@@ -3938,7 +3938,7 @@
      "Nieuwmoer-Dorp": 258
     },
     "first_ways": [
-     143673
+     161884
     ],
     "camera_m": 2482,
     "oneway_sign": 0
@@ -3999,7 +3999,7 @@
      "Wampenberg": 333
     },
     "first_ways": [
-     124283
+     139793
     ],
     "camera_m": 287,
     "oneway_sign": 0
@@ -4018,7 +4018,7 @@
      "Pelgrimsplein": 223
     },
     "first_ways": [
-     124082
+     139586
     ],
     "camera_m": 1726,
     "oneway_sign": 0
@@ -4063,7 +4063,7 @@
      "Heidestraat": 106
     },
     "first_ways": [
-     233451
+     262432
     ],
     "camera_m": 2642,
     "oneway_sign": 0
@@ -4079,7 +4079,7 @@
      "Heppensesteenweg": 2600
     },
     "first_ways": [
-     159936
+     180587
     ],
     "camera_m": 2019,
     "oneway_sign": 0
@@ -4136,7 +4136,7 @@
      "?": 310
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 543,
     "oneway_sign": 0
@@ -4158,7 +4158,7 @@
      "Jaak Lemmenslaan": 711
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 242,
     "oneway_sign": 0
@@ -4179,7 +4179,7 @@
      "Dorp": 1276
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 2137,
     "oneway_sign": 0
@@ -4200,7 +4200,7 @@
      "Dorp": 587
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 785,
     "oneway_sign": 0
@@ -4222,7 +4222,7 @@
      "Koning Boudewijnlaan": 584
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 137,
     "oneway_sign": 0
@@ -4243,7 +4243,7 @@
      "Wiekevorstseweg": 590
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 3761,
     "oneway_sign": 0
@@ -4264,7 +4264,7 @@
      "Dorp": 1250
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 1877,
     "oneway_sign": 0
@@ -4286,7 +4286,7 @@
      "Jaak Lemmenslaan": 711
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 846,
     "oneway_sign": 0
@@ -4307,7 +4307,7 @@
      "Zoerlering": 272
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 1447,
     "oneway_sign": 0
@@ -4328,7 +4328,7 @@
      "Westmeerbeeksesteenweg": 1376
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 2960,
     "oneway_sign": 0
@@ -4349,7 +4349,7 @@
      "Netestraat": 451
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 2757,
     "oneway_sign": 0
@@ -4371,7 +4371,7 @@
      "de Merodedreef": 1084
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 2794,
     "oneway_sign": 0
@@ -4393,7 +4393,7 @@
      "Jaak Lemmenslaan": 711
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 1059,
     "oneway_sign": 0
@@ -4414,7 +4414,7 @@
      "Zoerlering": 544
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 1520,
     "oneway_sign": 0
@@ -4435,7 +4435,7 @@
      "Zoerlering": 2711
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 1714,
     "oneway_sign": 0
@@ -4457,7 +4457,7 @@
      "Wiekevorst-Dorp": 767
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 2755,
     "oneway_sign": 0
@@ -4478,7 +4478,7 @@
      "Heultjedorp": 1725
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 2871,
     "oneway_sign": 0
@@ -4499,7 +4499,7 @@
      "Zoerlering": 544
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 2060,
     "oneway_sign": 0
@@ -4521,7 +4521,7 @@
      "Jaak Lemmenslaan": 1422
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 447,
     "oneway_sign": 0
@@ -4542,7 +4542,7 @@
      "Pompoenstraat": 1294
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 3428,
     "oneway_sign": 0
@@ -4563,7 +4563,7 @@
      "Zoerlering": 544
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 139,
     "oneway_sign": 0
@@ -4584,7 +4584,7 @@
      "Morkhovenseweg": 882
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 3314,
     "oneway_sign": 0
@@ -4605,7 +4605,7 @@
      "Molenstraat": 1441
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 3555,
     "oneway_sign": 0
@@ -4627,7 +4627,7 @@
      "Tramstraat": 623
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 1198,
     "oneway_sign": 0
@@ -4648,7 +4648,7 @@
      "Dorp": 851
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 2582,
     "oneway_sign": 0
@@ -4669,7 +4669,7 @@
      "Heultjedorp": 862
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 3089,
     "oneway_sign": 0
@@ -4690,7 +4690,7 @@
      "Dorp": 441
     },
     "first_ways": [
-     56808
+     65068
     ],
     "camera_m": 2779,
     "oneway_sign": 0
@@ -4734,7 +4734,7 @@
      "Stationsstraat": 862
     },
     "first_ways": [
-     19694
+     23698
     ],
     "camera_m": 542,
     "oneway_sign": 0
@@ -4777,7 +4777,7 @@
      "Schransstraat - Schoonderbeukenweg": 2156
     },
     "first_ways": [
-     164494
+     185795
     ],
     "camera_m": 1406,
     "oneway_sign": -1
@@ -4819,7 +4819,7 @@
      "Provenseweg": 4046
     },
     "first_ways": [
-     240907
+     270856
     ],
     "camera_m": 3109,
     "oneway_sign": -1
@@ -4878,7 +4878,7 @@
      "Provinciebaan": 10650
     },
     "first_ways": [
-     170203
+     191995
     ],
     "camera_m": 1614,
     "oneway_sign": 0
@@ -4899,7 +4899,7 @@
      "Provinciebaan": 232
     },
     "first_ways": [
-     170203
+     191995
     ],
     "camera_m": 2903,
     "oneway_sign": 0
@@ -4940,7 +4940,7 @@
      "Provinciebaan": 900
     },
     "first_ways": [
-     113914
+     128291
     ],
     "camera_m": 1534,
     "oneway_sign": 0
@@ -4959,7 +4959,7 @@
      "Ommegang Zuid": 222
     },
     "first_ways": [
-     113914
+     128291
     ],
     "camera_m": 221,
     "oneway_sign": 0
@@ -5004,7 +5004,7 @@
      "N305;N327": 69
     },
     "first_ways": [
-     198497
+     223783
     ],
     "camera_m": 4959,
     "oneway_sign": 0
@@ -5020,7 +5020,7 @@
      "Wakkensesteenweg": 6990
     },
     "first_ways": [
-     198497
+     223783
     ],
     "camera_m": 1885,
     "oneway_sign": 0
@@ -5062,7 +5062,7 @@
      "Kemmelstraat": 9346
     },
     "first_ways": [
-     86137
+     97584
     ],
     "camera_m": 537,
     "oneway_sign": 0
@@ -5104,7 +5104,7 @@
      "Rijselstraat": 8000
     },
     "first_ways": [
-     81404
+     92045
     ],
     "camera_m": 2077,
     "oneway_sign": 0
@@ -5146,7 +5146,7 @@
      "Provinciebaan": 4777
     },
     "first_ways": [
-     183564
+     206975
     ],
     "camera_m": 680,
     "oneway_sign": 0
@@ -5225,7 +5225,7 @@
      "Gistelsesteenweg": 353
     },
     "first_ways": [
-     117017
+     131677
     ],
     "camera_m": 1430,
     "oneway_sign": 0
@@ -5241,7 +5241,7 @@
      "Gistelsesteenweg": 2000
     },
     "first_ways": [
-     117017
+     131677
     ],
     "camera_m": 1573,
     "oneway_sign": 0
@@ -5301,7 +5301,7 @@
      "Westkerksestraat": 1300
     },
     "first_ways": [
-     117020
+     131680
     ],
     "camera_m": 242,
     "oneway_sign": 0
@@ -5342,7 +5342,7 @@
      "Brugsestraat": 3300
     },
     "first_ways": [
-     146119
+     164629
     ],
     "camera_m": 5056,
     "oneway_sign": -1
@@ -5361,7 +5361,7 @@
      "Zedelgemsesteenweg": 535
     },
     "first_ways": [
-     146116
+     164626
     ],
     "camera_m": 3020,
     "oneway_sign": 1
@@ -5404,7 +5404,7 @@
      "Iepersteenweg": 1264
     },
     "first_ways": [
-     183542
+     206951
     ],
     "camera_m": 234,
     "oneway_sign": 0
@@ -5421,7 +5421,7 @@
      "Iepersteenweg": 8220
     },
     "first_ways": [
-     183542
+     206951
     ],
     "camera_m": 3057,
     "oneway_sign": 0
@@ -5463,7 +5463,7 @@
      "Woumenweg": 1600
     },
     "first_ways": [
-     183545
+     206954
     ],
     "camera_m": 536,
     "oneway_sign": 0
@@ -5480,7 +5480,7 @@
      "Iepersteenweg": 1039
     },
     "first_ways": [
-     183547
+     206956
     ],
     "camera_m": 3659,
     "oneway_sign": 0
@@ -5524,7 +5524,7 @@
      "Havenstraat": 20
     },
     "first_ways": [
-     68739
+     78234
     ],
     "camera_m": 1435,
     "oneway_sign": 0
@@ -5544,7 +5544,7 @@
    "name": "Bevrijdingslaan",
    "ref": "N382",
    "hw": "secondary",
-   "maxspeed": "50"
+   "maxspeed": "70"
   },
   "start_camera_m": 3918,
   "how": "ref",
@@ -5566,7 +5566,7 @@
      "Bevrijdingslaan": 3600
     },
     "first_ways": [
-     206289
+     232451
     ],
     "camera_m": 3142,
     "oneway_sign": 0
@@ -5583,7 +5583,7 @@
      "Bevrijdingslaan": 749
     },
     "first_ways": [
-     209030
+     235358
     ],
     "camera_m": 4827,
     "oneway_sign": 0
@@ -5624,7 +5624,7 @@
      "Bevrijdingslaan": 1100
     },
     "first_ways": [
-     151008
+     170498
     ],
     "camera_m": 3149,
     "oneway_sign": 0
@@ -5686,7 +5686,7 @@
      "Patershoek": 13
     },
     "first_ways": [
-     56191
+     64443
     ],
     "camera_m": 1970,
     "oneway_sign": 1
@@ -5738,7 +5738,7 @@
      "R. Segersplein": 64
     },
     "first_ways": [
-     57603
+     65968
     ],
     "camera_m": 1269,
     "oneway_sign": 0
@@ -5755,7 +5755,7 @@
      "Veldstraat": 786
     },
     "first_ways": [
-     57603
+     65968
     ],
     "camera_m": 1547,
     "oneway_sign": 0
@@ -5772,7 +5772,7 @@
      "Steenweg / Aalstersesteenweg": 821
     },
     "first_ways": [
-     115443
+     129943
     ],
     "camera_m": 933,
     "oneway_sign": 0
@@ -5788,7 +5788,7 @@
      "Steenweg": 6900
     },
     "first_ways": [
-     57603
+     65968
     ],
     "camera_m": 1892,
     "oneway_sign": 0
@@ -5806,7 +5806,7 @@
      "Iddergemstraat": 381
     },
     "first_ways": [
-     57603
+     65968
     ],
     "camera_m": 790,
     "oneway_sign": 0
@@ -5825,7 +5825,7 @@
      "Wijngaardstraat": 37
     },
     "first_ways": [
-     57603
+     65968
     ],
     "camera_m": 1544,
     "oneway_sign": 0
@@ -5868,7 +5868,7 @@
      "Hooglaan": 1268
     },
     "first_ways": [
-     24608
+     29147
     ],
     "camera_m": 5656,
     "oneway_sign": 0
@@ -5909,7 +5909,7 @@
      "Krijgsbaan": 8400
     },
     "first_ways": [
-     133030
+     149888
     ],
     "camera_m": 3541,
     "oneway_sign": 0
@@ -5947,7 +5947,7 @@
    "name": "Kruishoutemseweg",
    "ref": "N437",
    "hw": "secondary",
-   "maxspeed": "50"
+   "maxspeed": "70"
   },
   "start_camera_m": 1880
  },
@@ -5985,7 +5985,7 @@
      "Hundelgemsesteenweg": 4680
     },
     "first_ways": [
-     161980
+     182884
     ],
     "camera_m": 3673,
     "oneway_sign": 0
@@ -6004,7 +6004,7 @@
      "N444": 84
     },
     "first_ways": [
-     161980
+     182884
     ],
     "camera_m": 1355,
     "oneway_sign": 0
@@ -6083,7 +6083,7 @@
      "Meersstraat": 1341
     },
     "first_ways": [
-     227670
+     256137
     ],
     "camera_m": 3523,
     "oneway_sign": 0
@@ -6105,7 +6105,7 @@
      "Zaffelare-Dorp": 1024
     },
     "first_ways": [
-     227669
+     256136
     ],
     "camera_m": 1937,
     "oneway_sign": 0
@@ -6146,7 +6146,7 @@
      "Slagmanstraat": 1600
     },
     "first_ways": [
-     235400
+     264619
     ],
     "camera_m": 1799,
     "oneway_sign": 0
@@ -6187,7 +6187,7 @@
      "Kortrijkstraat": 2100
     },
     "first_ways": [
-     69086
+     78674
     ],
     "camera_m": 1777,
     "oneway_sign": 0
@@ -6203,7 +6203,7 @@
      "Kortrijkstraat": 1400
     },
     "first_ways": [
-     69086
+     78674
     ],
     "camera_m": 1787,
     "oneway_sign": 0
@@ -6249,7 +6249,7 @@
      "Hulleken": 666
     },
     "first_ways": [
-     25670
+     30826
     ],
     "camera_m": 191,
     "oneway_sign": 0
@@ -6267,7 +6267,7 @@
      "Zwaantje": 3857
     },
     "first_ways": [
-     25670
+     30826
     ],
     "camera_m": 3588,
     "oneway_sign": 0
@@ -6310,7 +6310,7 @@
      "N456": 558
     },
     "first_ways": [
-     3264
+     3895
     ],
     "camera_m": 2687,
     "oneway_sign": 0
@@ -6328,7 +6328,7 @@
      "N456": 558
     },
     "first_ways": [
-     3264
+     3895
     ],
     "camera_m": 2314,
     "oneway_sign": 0
@@ -6349,7 +6349,7 @@
      "Oosteeklostraat": 424
     },
     "first_ways": [
-     193195
+     217787
     ],
     "camera_m": 3161,
     "oneway_sign": 0
@@ -6390,7 +6390,7 @@
      "Noordlaan": 700
     },
     "first_ways": [
-     192490
+     217004
     ],
     "camera_m": 686,
     "oneway_sign": 0
@@ -6407,7 +6407,7 @@
      "Noordlaan": 1400
     },
     "first_ways": [
-     225323
+     253513
     ],
     "camera_m": 1047,
     "oneway_sign": 0
@@ -6425,7 +6425,7 @@
      "Wippelgem Eindeken": 38
     },
     "first_ways": [
-     192490
+     217004
     ],
     "camera_m": 889,
     "oneway_sign": 0
@@ -6445,7 +6445,7 @@
    "name": "Oudenaardsesteenweg",
    "ref": "N459",
    "hw": "secondary",
-   "maxspeed": "70"
+   "maxspeed": "50"
   },
   "start_camera_m": 72,
   "how": "ref",
@@ -6467,7 +6467,7 @@
      "Oudenaardsesteenweg": 2354
     },
     "first_ways": [
-     217673
+     244991
     ],
     "camera_m": 2051,
     "oneway_sign": 0
@@ -6510,7 +6510,7 @@
      "Kerkskendorp": 796
     },
     "first_ways": [
-     108311
+     122060
     ],
     "camera_m": 2741,
     "oneway_sign": 0
@@ -6551,7 +6551,7 @@
      "Aalstsesteenweg": 2900
     },
     "first_ways": [
-     152996
+     172665
     ],
     "camera_m": 2961,
     "oneway_sign": 0
@@ -6569,7 +6569,7 @@
      "Geraardsbergsesteenweg": 215
     },
     "first_ways": [
-     152996
+     172665
     ],
     "camera_m": 1235,
     "oneway_sign": 0
@@ -6587,10 +6587,10 @@
   "problem": "no length",
   "nearest_way": {
    "m": 4,
-   "name": "Kleiten",
-   "ref": null,
-   "hw": "unclassified",
-   "maxspeed": null
+   "name": "Urselseweg",
+   "ref": "N461",
+   "hw": "secondary",
+   "maxspeed": "70"
   },
   "start_camera_m": 57
  },
@@ -6629,7 +6629,7 @@
      "Geraardsbergsestraat": 215
     },
     "first_ways": [
-     124237
+     139746
     ],
     "camera_m": 3659,
     "oneway_sign": 0
@@ -6670,7 +6670,7 @@
      "Edingseweg": 2131
     },
     "first_ways": [
-     170541
+     192371
     ],
     "camera_m": 1788,
     "oneway_sign": 0
@@ -6708,7 +6708,7 @@
    "name": "Batticestraat",
    "ref": "N627",
    "hw": "secondary",
-   "maxspeed": "70"
+   "maxspeed": "50"
   },
   "start_camera_m": 2163,
   "how": "ref",
@@ -6730,7 +6730,7 @@
      "Withuis": 187
     },
     "first_ways": [
-     103342
+     116744
     ],
     "camera_m": 2154,
     "oneway_sign": 0
@@ -6749,7 +6749,7 @@
      "Rue de Maestricht": 845
     },
     "first_ways": [
-     224477
+     252551
     ],
     "camera_m": 1701,
     "oneway_sign": 0
@@ -6790,7 +6790,7 @@
      "Norbert Neeckxlaan": 957
     },
     "first_ways": [
-     234982
+     264141
     ],
     "camera_m": 2495,
     "oneway_sign": 0
@@ -6806,7 +6806,7 @@
      "Norbert Neeckxlaan": 1914
     },
     "first_ways": [
-     68340
+     77777
     ],
     "camera_m": 1451,
     "oneway_sign": 0
@@ -6822,7 +6822,7 @@
      "Norbert Neeckxlaan": 1914
     },
     "first_ways": [
-     234982
+     264141
     ],
     "camera_m": 3000,
     "oneway_sign": 0
@@ -6865,7 +6865,7 @@
      "Lommelsebaan": 916
     },
     "first_ways": [
-     155665
+     175743
     ],
     "camera_m": 1569,
     "oneway_sign": 0
@@ -6886,7 +6886,7 @@
      "N73;N715": 27
     },
     "first_ways": [
-     155665
+     175743
     ],
     "camera_m": 406,
     "oneway_sign": 0
@@ -6927,7 +6927,7 @@
      "Sint-Truidersteenweg": 3600
     },
     "first_ways": [
-     143522
+     161722
     ],
     "camera_m": 4910,
     "oneway_sign": 0
@@ -6944,7 +6944,7 @@
      "Sint-Truidersteenweg": 445
     },
     "first_ways": [
-     143522
+     161722
     ],
     "camera_m": 3323,
     "oneway_sign": 0
@@ -6960,7 +6960,7 @@
      "Sint-Truidersteenweg": 1800
     },
     "first_ways": [
-     143522
+     161722
     ],
     "camera_m": 5257,
     "oneway_sign": 0
@@ -6977,9 +6977,9 @@
   "status": "Geïnstalleerd",
   "nearest_way": {
    "m": 18,
-   "name": "Kapelstraat",
-   "ref": null,
-   "hw": "residential",
+   "name": "Kazernelaan",
+   "ref": "N719",
+   "hw": "secondary",
    "maxspeed": "50"
   },
   "start_camera_m": 3027,
@@ -7004,7 +7004,7 @@
      "Kazernelaan": 819
     },
     "first_ways": [
-     104767
+     118258
     ],
     "camera_m": 2724,
     "oneway_sign": 0
@@ -7021,10 +7021,10 @@
   "status": "Geïnstalleerd",
   "nearest_way": {
    "m": 3,
-   "name": "Breeërweg",
-   "ref": "N721",
-   "hw": "secondary",
-   "maxspeed": "70"
+   "name": "Molenweg",
+   "ref": null,
+   "hw": "residential",
+   "maxspeed": "50"
   },
   "start_camera_m": 7030,
   "how": "ref",
@@ -7047,7 +7047,7 @@
      "Maaseikerbaan": 6099
     },
     "first_ways": [
-     149621
+     168866
     ],
     "camera_m": 4959,
     "oneway_sign": 0
@@ -7090,7 +7090,7 @@
      "Hasseltsesteenweg": 1962
     },
     "first_ways": [
-     192618
+     217168
     ],
     "camera_m": 490,
     "oneway_sign": 0
@@ -7131,7 +7131,7 @@
      "Wagemanskeel": 2750
     },
     "first_ways": [
-     99781
+     112762
     ],
     "camera_m": 3153,
     "oneway_sign": 1
@@ -7150,7 +7150,7 @@
      "Craenevenne": 327
     },
     "first_ways": [
-     99781
+     112762
     ],
     "camera_m": 4585,
     "oneway_sign": -1
@@ -7193,7 +7193,7 @@
      "Sint-Jobstraat": 759
     },
     "first_ways": [
-     198040
+     223298
     ],
     "camera_m": 5710,
     "oneway_sign": 0
@@ -7236,7 +7236,7 @@
      "Wiemesmeerstraat": 3096
     },
     "first_ways": [
-     134278
+     151402
     ],
     "camera_m": 2674,
     "oneway_sign": 1
@@ -7278,7 +7278,7 @@
      "Riemsterweg": 1537
     },
     "first_ways": [
-     129216
+     145613
     ],
     "camera_m": 2704,
     "oneway_sign": 1
@@ -7321,7 +7321,7 @@
      "Lommelsesteenweg": 1207
     },
     "first_ways": [
-     10643
+     13019
     ],
     "camera_m": 430,
     "oneway_sign": 0
@@ -7339,7 +7339,7 @@
      "Lommelsesteenweg": 1207
     },
     "first_ways": [
-     10643
+     13019
     ],
     "camera_m": 11,
     "oneway_sign": 0
@@ -7356,7 +7356,7 @@
      "Kattenbos": 1370
     },
     "first_ways": [
-     10643
+     13019
     ],
     "camera_m": 7,
     "oneway_sign": 0
@@ -7399,7 +7399,7 @@
      "Steenweg op Kleine Brogel": 1029
     },
     "first_ways": [
-     138264
+     155765
     ],
     "camera_m": 4824,
     "oneway_sign": 0
@@ -7416,7 +7416,7 @@
      "Vliegveldlaan": 2421
     },
     "first_ways": [
-     138264
+     155765
     ],
     "camera_m": 5043,
     "oneway_sign": 0
@@ -7460,7 +7460,7 @@
      "Hoofdstraat": 86
     },
     "first_ways": [
-     140204
+     157946
     ],
     "camera_m": 3109,
     "oneway_sign": 0
@@ -7478,7 +7478,7 @@
      "Marktplein": 201
     },
     "first_ways": [
-     164143
+     185409
     ],
     "camera_m": 2395,
     "oneway_sign": 0
@@ -7520,7 +7520,7 @@
      "Abdijstraat": 1000
     },
     "first_ways": [
-     51950
+     59827
     ],
     "camera_m": 3207,
     "oneway_sign": 0
@@ -7537,7 +7537,7 @@
      "Hoogstraat": 1087
     },
     "first_ways": [
-     132125
+     148844
     ],
     "camera_m": 1753,
     "oneway_sign": 0
@@ -7583,7 +7583,7 @@
      "Scholtisplein": 487
     },
     "first_ways": [
-     149602
+     168847
     ],
     "camera_m": 4197,
     "oneway_sign": 0
@@ -7626,7 +7626,7 @@
      "Abdijstraat": 638
     },
     "first_ways": [
-     132125
+     148844
     ],
     "camera_m": 799,
     "oneway_sign": 0
@@ -7643,9 +7643,9 @@
   "status": "Geïnstalleerd",
   "nearest_way": {
    "m": 114,
-   "name": "Europalaan",
-   "ref": "N771",
-   "hw": "secondary",
+   "name": "Fabrieksweg",
+   "ref": null,
+   "hw": "unclassified",
    "maxspeed": "70"
   },
   "start_camera_m": 1432,
@@ -7669,7 +7669,7 @@
      "Heulentakstraat": 354
     },
     "first_ways": [
-     212746
+     239533
     ],
     "camera_m": 425,
     "oneway_sign": 0
@@ -7686,7 +7686,7 @@
      "Europalaan": 353
     },
     "first_ways": [
-     212746
+     239533
     ],
     "camera_m": 2052,
     "oneway_sign": 0
@@ -7703,7 +7703,7 @@
      "Dilserweg": 746
     },
     "first_ways": [
-     212746
+     239533
     ],
     "camera_m": 3234,
     "oneway_sign": 0
@@ -7719,7 +7719,7 @@
      "Europalaan": 5400
     },
     "first_ways": [
-     212746
+     239533
     ],
     "camera_m": 78,
     "oneway_sign": 0
@@ -7761,7 +7761,7 @@
      "Houtstraat": 1334
     },
     "first_ways": [
-     138927
+     156561
     ],
     "camera_m": 3908,
     "oneway_sign": 0
@@ -7802,7 +7802,7 @@
      "R0": 5700
     },
     "first_ways": [
-     140233
+     157975
     ],
     "camera_m": 906,
     "oneway_sign": -1
@@ -7820,7 +7820,7 @@
      "R0": 1161
     },
     "first_ways": [
-     140233
+     157975
     ],
     "camera_m": 43,
     "oneway_sign": 1
@@ -7877,7 +7877,7 @@
      "Kapelsestraat": 1235
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 2429,
     "oneway_sign": 1
@@ -7899,7 +7899,7 @@
      "Laageind": 2015
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 944,
     "oneway_sign": 1
@@ -7923,7 +7923,7 @@
      "?": 248
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 1939,
     "oneway_sign": -1
@@ -7946,7 +7946,7 @@
      "Schriek": 3500
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 282,
     "oneway_sign": 1
@@ -7968,7 +7968,7 @@
      "A12": 531
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 7948,
     "oneway_sign": -1
@@ -7993,7 +7993,7 @@
      "Melseledijk": 6084
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 740,
     "oneway_sign": -1
@@ -8017,7 +8017,7 @@
      "Frans Tijsmanstunnel": 2532
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 2297,
     "oneway_sign": -1
@@ -8039,7 +8039,7 @@
      "Leugenberg": 378
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 479,
     "oneway_sign": 1
@@ -8062,7 +8062,7 @@
      "R1": 3898
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 1607,
     "oneway_sign": 1
@@ -8087,7 +8087,7 @@
      "Fabriekstraat": 2046
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 1587,
     "oneway_sign": -1
@@ -8111,7 +8111,7 @@
      "Frans Tijsmanstunnel": 3376
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 2831,
     "oneway_sign": -1
@@ -8135,7 +8135,7 @@
      "?": 248
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 1326,
     "oneway_sign": -1
@@ -8158,7 +8158,7 @@
      "Tijsmanstunnel-West": 506
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 3156,
     "oneway_sign": -1
@@ -8180,7 +8180,7 @@
      "Laageind": 3022
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 317,
     "oneway_sign": 1
@@ -8203,7 +8203,7 @@
      "Heidestraat": 3836
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 2767,
     "oneway_sign": 1
@@ -8225,7 +8225,7 @@
      "Zoomse Weg": 3883
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 871,
     "oneway_sign": 1
@@ -8250,7 +8250,7 @@
      "Frans Tijsmanstunnel": 9285
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 1848,
     "oneway_sign": -1
@@ -8274,7 +8274,7 @@
      "Kruisweg": 401
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 1453,
     "oneway_sign": -1
@@ -8298,7 +8298,7 @@
      "Tijsmanstunnel-West": 214
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 6496,
     "oneway_sign": -1
@@ -8320,7 +8320,7 @@
      "A12": 1061
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 8070,
     "oneway_sign": -1
@@ -8343,7 +8343,7 @@
      "R1": 2719
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 1167,
     "oneway_sign": 1
@@ -8368,7 +8368,7 @@
      "Fabriekstraat": 4091
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 1378,
     "oneway_sign": -1
@@ -8391,7 +8391,7 @@
      "R2": 611
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 1551,
     "oneway_sign": 1
@@ -8414,7 +8414,7 @@
      "Schriek": 1167
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 321,
     "oneway_sign": 1
@@ -8437,7 +8437,7 @@
      "Lage Kaart": 3154
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 1000,
     "oneway_sign": 1
@@ -8461,7 +8461,7 @@
      "Hazopweg": 2496
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 2731,
     "oneway_sign": -1
@@ -8483,7 +8483,7 @@
      "Putsesteenweg": 2012
     },
     "first_ways": [
-     162675
+     183772
     ],
     "camera_m": 1216,
     "oneway_sign": 1
@@ -8540,7 +8540,7 @@
      "Tijsmanstunnel-West": 101
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 3589,
     "oneway_sign": -1
@@ -8563,7 +8563,7 @@
      "Engelsesteenweg": 562
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 1027,
     "oneway_sign": -1
@@ -8585,7 +8585,7 @@
      "Tijsmanstunnel-West": 101
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 2745,
     "oneway_sign": 1
@@ -8610,7 +8610,7 @@
      "Melseledijk": 4122
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 868,
     "oneway_sign": -1
@@ -8633,7 +8633,7 @@
      "Liefkenshoektunnel": 1371
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 4669,
     "oneway_sign": -1
@@ -8656,7 +8656,7 @@
      "Grensstraat": 2085
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 1172,
     "oneway_sign": 1
@@ -8680,7 +8680,7 @@
      "Frans Tijsmanstunnel": 9285
     },
     "first_ways": [
-     141641
+     159521
     ],
     "camera_m": 387,
     "oneway_sign": 1
@@ -8704,7 +8704,7 @@
      "Zoutestraat": 2799
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 5205,
     "oneway_sign": 1
@@ -8728,7 +8728,7 @@
      "Dijkstraat": 5159
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 1875,
     "oneway_sign": -1
@@ -8751,7 +8751,7 @@
      "Laageind": 3375
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 1098,
     "oneway_sign": 1
@@ -8774,7 +8774,7 @@
      "?": 1155
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 1556,
     "oneway_sign": -1
@@ -8798,7 +8798,7 @@
      "Beverentunnel": 4413
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 5282,
     "oneway_sign": -1
@@ -8823,7 +8823,7 @@
      "Fabriekstraat": 8183
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 1330,
     "oneway_sign": -1
@@ -8847,7 +8847,7 @@
      "Frans Tijsmanstunnel": 844
     },
     "first_ways": [
-     141641
+     159521
     ],
     "camera_m": 3178,
     "oneway_sign": 1
@@ -8871,7 +8871,7 @@
      "Frans Tijsmanstunnel": 4220
     },
     "first_ways": [
-     141641
+     159521
     ],
     "camera_m": 781,
     "oneway_sign": 1
@@ -8894,7 +8894,7 @@
      "Engelsesteenweg": 562
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 1038,
     "oneway_sign": -1
@@ -8917,7 +8917,7 @@
      "Oudendijkbrug": 304
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 8103,
     "oneway_sign": 1
@@ -8940,7 +8940,7 @@
      "Steenovenstraat": 982
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 5746,
     "oneway_sign": 1
@@ -8963,7 +8963,7 @@
      "Scheldelaan": 3645
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 6559,
     "oneway_sign": 1
@@ -8987,7 +8987,7 @@
      "Hoevensebaan": 2430
     },
     "first_ways": [
-     141641
+     159521
     ],
     "camera_m": 1851,
     "oneway_sign": 1
@@ -9011,7 +9011,7 @@
      "Fabriekstraat": 6137
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 3896,
     "oneway_sign": -1
@@ -9035,7 +9035,7 @@
      "Frans Tijsmanstunnel": 5908
     },
     "first_ways": [
-     141641
+     159521
     ],
     "camera_m": 737,
     "oneway_sign": 1
@@ -9058,7 +9058,7 @@
      "Oudedijk": 3987
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 4872,
     "oneway_sign": -1
@@ -9081,7 +9081,7 @@
      "A12": 338
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 6397,
     "oneway_sign": 1
@@ -9105,7 +9105,7 @@
      "Frans Tijsmanstunnel": 844
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 5511,
     "oneway_sign": 1
@@ -9129,7 +9129,7 @@
      "Dorpstraat": 1244
     },
     "first_ways": [
-     141641
+     159521
     ],
     "camera_m": 993,
     "oneway_sign": 1
@@ -9152,7 +9152,7 @@
      "Laageind": 1125
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 2229,
     "oneway_sign": 1
@@ -9176,7 +9176,7 @@
      "Frans Tijsmanstunnel": 5908
     },
     "first_ways": [
-     141641
+     159521
     ],
     "camera_m": 191,
     "oneway_sign": 1
@@ -9200,7 +9200,7 @@
      "Dijkstraat": 2064
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 2789,
     "oneway_sign": -1
@@ -9224,7 +9224,7 @@
      "Dijkstraat": 4127
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 3099,
     "oneway_sign": -1
@@ -9247,7 +9247,7 @@
      "?": 855
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 1386,
     "oneway_sign": -1
@@ -9271,7 +9271,7 @@
      "Driehoekstraat": 1567
     },
     "first_ways": [
-     141641
+     159521
     ],
     "camera_m": 1700,
     "oneway_sign": 1
@@ -9295,7 +9295,7 @@
      "Keetberglaan": 2505
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 1198,
     "oneway_sign": -1
@@ -9319,7 +9319,7 @@
      "Fabriekstraat": 3068
     },
     "first_ways": [
-     141642
+     159522
     ],
     "camera_m": 3568,
     "oneway_sign": -1
@@ -9343,7 +9343,7 @@
      "Oosterweelsteenweg": 719
     },
     "first_ways": [
-     141641
+     159521
     ],
     "camera_m": 823,
     "oneway_sign": 1
@@ -9367,7 +9367,7 @@
      "Frans Tijsmanstunnel": 1688
     },
     "first_ways": [
-     141641
+     159521
     ],
     "camera_m": 2315,
     "oneway_sign": 1
@@ -9385,9 +9385,9 @@
   "nearest_way": {
    "m": 20,
    "name": null,
-   "ref": null,
-   "hw": "motorway_link",
-   "maxspeed": null
+   "ref": "R2",
+   "hw": "motorway",
+   "maxspeed": "120"
   },
   "start_camera_m": 6,
   "how": "ref",
@@ -9408,7 +9408,7 @@
      "R2": 1900
     },
     "first_ways": [
-     142313
+     160215
     ],
     "camera_m": 1322,
     "oneway_sign": 1
@@ -9426,7 +9426,7 @@
      "R2": 1591
     },
     "first_ways": [
-     142312
+     160214
     ],
     "camera_m": 463,
     "oneway_sign": -1
@@ -9444,7 +9444,7 @@
      "R2": 19000
     },
     "first_ways": [
-     142313
+     160215
     ],
     "camera_m": 1879,
     "oneway_sign": 1
@@ -9487,7 +9487,7 @@
      "N474": 325
     },
     "first_ways": [
-     139872
+     157580
     ],
     "camera_m": 2180,
     "oneway_sign": 0
@@ -9503,7 +9503,7 @@
      "Christoffel Columbuslaan": 6000
     },
     "first_ways": [
-     139872
+     157580
     ],
     "camera_m": 1898,
     "oneway_sign": 0
@@ -9545,8 +9545,8 @@
      "President John F. Kennedylaan": 291
     },
     "first_ways": [
-     144333,
-     173395
+     162648,
+     195642
     ],
     "camera_m": 182,
     "oneway_sign": 1
@@ -9562,7 +9562,7 @@
      "Kanaalstraat": 1000
     },
     "first_ways": [
-     144333
+     162648
     ],
     "camera_m": 510,
     "oneway_sign": -1
@@ -9582,7 +9582,7 @@
    "name": "Noord-Brabantlaan",
    "ref": "R13",
    "hw": "primary",
-   "maxspeed": "70"
+   "maxspeed": "50"
   },
   "start_camera_m": 9,
   "how": "ref",
@@ -9603,7 +9603,7 @@
      "Noord-Brabantlaan": 2220
     },
     "first_ways": [
-     57032
+     65306
     ],
     "camera_m": 449,
     "oneway_sign": -1
@@ -9645,7 +9645,7 @@
      "Parklaan": 1212
     },
     "first_ways": [
-     146859
+     165531
     ],
     "camera_m": 399,
     "oneway_sign": -1
@@ -9662,7 +9662,7 @@
      "Parklaan": 1212
     },
     "first_ways": [
-     146859
+     165531
     ],
     "camera_m": 81,
     "oneway_sign": -1
@@ -9680,7 +9680,7 @@
      "Kempenlaan": 2384
     },
     "first_ways": [
-     146859
+     165531
     ],
     "camera_m": 1056,
     "oneway_sign": 1
@@ -9697,7 +9697,7 @@
      "Kempenlaan": 2884
     },
     "first_ways": [
-     146859
+     165531
     ],
     "camera_m": 525,
     "oneway_sign": 1
@@ -9739,7 +9739,7 @@
      "Parklaan": 483
     },
     "first_ways": [
-     2104
+     2509
     ],
     "camera_m": 388,
     "oneway_sign": -1
@@ -9756,7 +9756,7 @@
      "Kempenlaan": 235
     },
     "first_ways": [
-     2104
+     2509
     ],
     "camera_m": 74,
     "oneway_sign": 1
@@ -9773,7 +9773,7 @@
      "Parklaan": 483
     },
     "first_ways": [
-     2104
+     2509
     ],
     "camera_m": 69,
     "oneway_sign": -1
@@ -9815,7 +9815,7 @@
      "Kempenlaan": 1165
     },
     "first_ways": [
-     146838
+     165510
     ],
     "camera_m": 882,
     "oneway_sign": 1
@@ -9832,7 +9832,7 @@
      "Kempenlaan": 277
     },
     "first_ways": [
-     146838
+     165510
     ],
     "camera_m": 31,
     "oneway_sign": 1
@@ -9849,7 +9849,7 @@
      "Kempenlaan": 522
     },
     "first_ways": [
-     146838
+     165510
     ],
     "camera_m": 76,
     "oneway_sign": -1
@@ -9866,7 +9866,7 @@
      "Kempenlaan": 2330
     },
     "first_ways": [
-     146838
+     165510
     ],
     "camera_m": 394,
     "oneway_sign": 1
@@ -9922,7 +9922,7 @@
      "Steenweg op Antwerpen": 779
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 902,
     "oneway_sign": 0
@@ -9944,7 +9944,7 @@
      "Graatakker": 764
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 1587,
     "oneway_sign": 0
@@ -9965,7 +9965,7 @@
      "Kempenlaan": 800
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 2414,
     "oneway_sign": 0
@@ -9986,7 +9986,7 @@
      "Kempenlaan": 800
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 1789,
     "oneway_sign": 0
@@ -10008,7 +10008,7 @@
      "Kempenlaan": 1589
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 1870,
     "oneway_sign": 0
@@ -10029,7 +10029,7 @@
      "Steenweg op Antwerpen": 1558
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 668,
     "oneway_sign": 0
@@ -10051,7 +10051,7 @@
      "?": 93
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 688,
     "oneway_sign": 0
@@ -10074,7 +10074,7 @@
      "Bolk": 8513
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 135,
     "oneway_sign": 0
@@ -10095,7 +10095,7 @@
      "Leopoldstraat": 866
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 4602,
     "oneway_sign": 0
@@ -10116,7 +10116,7 @@
      "Kempenlaan": 795
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 11,
     "oneway_sign": 0
@@ -10137,7 +10137,7 @@
      "Kempenlaan": 3998
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 994,
     "oneway_sign": 0
@@ -10159,7 +10159,7 @@
      "De Nefstraat": 569
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 1798,
     "oneway_sign": 0
@@ -10180,7 +10180,7 @@
      "Kempenlaan": 1599
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 1561,
     "oneway_sign": 0
@@ -10201,7 +10201,7 @@
      "Leopoldstraat": 1299
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 5048,
     "oneway_sign": 0
@@ -10222,7 +10222,7 @@
      "Langenberg": 825
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 8122,
     "oneway_sign": 0
@@ -10244,7 +10244,7 @@
      "Kempenlaan": 795
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 2236,
     "oneway_sign": 0
@@ -10266,7 +10266,7 @@
      "Sint-Corneliusstraat": 3280
     },
     "first_ways": [
-     112125
+     126348
     ],
     "camera_m": 1665,
     "oneway_sign": 0
@@ -10320,7 +10320,7 @@
      "?": 57
     },
     "first_ways": [
-     40487
+     47226
     ],
     "camera_m": 283,
     "oneway_sign": 1
@@ -10341,7 +10341,7 @@
      "Nieuwlandlaan": 54
     },
     "first_ways": [
-     40487
+     47226
     ],
     "camera_m": 593,
     "oneway_sign": -1
@@ -10363,7 +10363,7 @@
      "?": 43
     },
     "first_ways": [
-     40487
+     47226
     ],
     "camera_m": 409,
     "oneway_sign": -1
@@ -10382,7 +10382,7 @@
      "?": 43
     },
     "first_ways": [
-     40487
+     47226
     ],
     "camera_m": 85,
     "oneway_sign": -1
@@ -10401,7 +10401,7 @@
      "Westelijke Ring": 148
     },
     "first_ways": [
-     40487
+     47226
     ],
     "camera_m": 1008,
     "oneway_sign": 1
@@ -10422,7 +10422,7 @@
      "Nieuwlandlaan": 27
     },
     "first_ways": [
-     40487
+     47226
     ],
     "camera_m": 36,
     "oneway_sign": -1
@@ -10443,7 +10443,7 @@
      "Nieuwlandlaan": 14
     },
     "first_ways": [
-     40487
+     47226
     ],
     "camera_m": 369,
     "oneway_sign": -1
@@ -10465,7 +10465,7 @@
      "?": 179
     },
     "first_ways": [
-     40487
+     47226
     ],
     "camera_m": 1004,
     "oneway_sign": 1
@@ -10485,7 +10485,7 @@
    "name": "Elisabethlaan",
    "ref": "R31",
    "hw": "primary",
-   "maxspeed": "50"
+   "maxspeed": null
   },
   "start_camera_m": 30,
   "how": "ref",
@@ -10506,12 +10506,2954 @@
      "Elisabethlaan": 3300
     },
     "first_ways": [
-     60333,
-     61197
+     68972,
+     69873
     ],
     "camera_m": 921,
     "oneway_sign": 1
    }
   ]
+ },
+ {
+  "road": "A002",
+  "direction": "negatief",
+  "length_km": "8,2",
+  "lat": 50.96454212,
+  "lon": 5.087777515,
+  "municipality": "Halen",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 6,
+   "name": null,
+   "ref": "E314",
+   "hw": "motorway",
+   "maxspeed": "120"
+  },
+  "start_camera_m": 2060,
+  "how": "ref",
+  "snap": [
+   50.964537,
+   5.087694
+  ],
+  "start_maxspeed": 120,
+  "sites": [
+   {
+    "lat": 50.993272,
+    "lon": 5.18614,
+    "n_ends": 2,
+    "speeds": {
+     "120": 16400
+    },
+    "names": {
+     "E314": 16400
+    },
+    "first_ways": [
+     167366
+    ],
+    "camera_m": 770,
+    "oneway_sign": 1
+   },
+   {
+    "lat": 50.995087,
+    "lon": 5.192492,
+    "n_ends": 1,
+    "speeds": {
+     "120": 8200
+    },
+    "names": {
+     "E314": 8200
+    },
+    "first_ways": [
+     167366
+    ],
+    "camera_m": 282,
+    "oneway_sign": 1
+   },
+   {
+    "lat": 50.956494,
+    "lon": 4.987198,
+    "n_ends": 2,
+    "speeds": {
+     "120": 16400
+    },
+    "names": {
+     "E314": 16400
+    },
+    "first_ways": [
+     167366
+    ],
+    "camera_m": 1378,
+    "oneway_sign": -1
+   }
+  ]
+ },
+ {
+  "road": "A017",
+  "direction": "negatief",
+  "length_km": "",
+  "lat": 50.8933748,
+  "lon": 3.174998684,
+  "municipality": "Roeselare",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 12,
+   "name": "Autosnelweg E403 Oost",
+   "ref": null,
+   "hw": "motorway_link",
+   "maxspeed": null
+  },
+  "start_camera_m": 1393
+ },
+ {
+  "road": "N174",
+  "direction": "beide",
+  "length_km": "",
+  "lat": 51.10470601,
+  "lon": 5.019684501,
+  "municipality": "Laakdal",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 7,
+   "name": "Nieuwe Baan",
+   "ref": "N174",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 313
+ },
+ {
+  "road": "N103",
+  "direction": "beide",
+  "length_km": "",
+  "lat": 51.18831066,
+  "lon": 5.121077329,
+  "municipality": "Mol",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 7,
+   "name": "Rozenberg",
+   "ref": "N103",
+   "hw": "secondary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 51
+ },
+ {
+  "road": "N001",
+  "direction": "beide",
+  "length_km": "",
+  "lat": 51.05692812,
+  "lon": 4.462451503,
+  "municipality": "Mechelen",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 16,
+   "name": "Antwerpsesteenweg",
+   "ref": "N1",
+   "hw": "primary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 45
+ },
+ {
+  "road": "N003",
+  "direction": "beide",
+  "length_km": "3",
+  "lat": 50.77465625,
+  "lon": 5.252261627,
+  "municipality": "Sint-Truiden",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 28,
+   "name": "Luikersteenweg",
+   "ref": "N3",
+   "hw": "primary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 5840,
+  "how": "ref",
+  "snap": [
+   50.774512,
+   5.252589
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 50.75704,
+    "lon": 5.282391,
+    "n_ends": 2,
+    "speeds": {
+     "70": 6000
+    },
+    "names": {
+     "Luikersteenweg": 3280,
+     "Steenweg": 2720
+    },
+    "first_ways": [
+     203240
+    ],
+    "camera_m": 6433,
+    "oneway_sign": -1
+   },
+   {
+    "lat": 50.792061,
+    "lon": 5.222739,
+    "n_ends": 2,
+    "speeds": {
+     "70": 5879
+    },
+    "names": {
+     "Luikersteenweg": 6000
+    },
+    "first_ways": [
+     267039
+    ],
+    "camera_m": 3006,
+    "oneway_sign": 1
+   }
+  ]
+ },
+ {
+  "road": "N223",
+  "direction": "beide",
+  "length_km": "3,55",
+  "lat": 50.86427119,
+  "lon": 4.891285235,
+  "municipality": "Lubbeek",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 100,
+   "name": "Tiensesteenweg",
+   "ref": "N223",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 3135,
+  "how": "ref",
+  "snap": [
+   50.865037,
+   4.89053
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 50.887431,
+    "lon": 4.879275,
+    "n_ends": 1,
+    "speeds": {
+     "70": 2168,
+     "50": 1382
+    },
+    "names": {
+     "Tiensesteenweg": 3550
+    },
+    "first_ways": [
+     198603
+    ],
+    "camera_m": 5802,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.895097,
+    "lon": 4.877883,
+    "n_ends": 2,
+    "speeds": {
+     "70": 4335,
+     "50": 2765
+    },
+    "names": {
+     "Tiensesteenweg": 7100
+    },
+    "first_ways": [
+     198603
+    ],
+    "camera_m": 5787,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.838826,
+    "lon": 4.916543,
+    "n_ends": 2,
+    "speeds": {
+     "50": 437,
+     "70": 6663
+    },
+    "names": {
+     "Aarschotsesteenweg": 4382,
+     "Tiensesteenweg": 2718
+    },
+    "first_ways": [
+     198603
+    ],
+    "camera_m": 204,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "R023",
+  "direction": "beide",
+  "length_km": "",
+  "lat": 50.88533365,
+  "lon": 4.710502653,
+  "municipality": "Leuven",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 43,
+   "name": "Diestsevest",
+   "ref": "R23",
+   "hw": "secondary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 68
+ },
+ {
+  "road": "N017",
+  "direction": "beide",
+  "length_km": "1,35",
+  "lat": 51.03716282,
+  "lon": 4.124435665,
+  "municipality": "Dendermonde",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 0,
+   "name": "Mechelsesteenweg",
+   "ref": "N17",
+   "hw": "primary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 120,
+  "how": "ref",
+  "snap": [
+   51.037162,
+   4.124441
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 51.034026,
+    "lon": 4.112339,
+    "n_ends": 1,
+    "speeds": {
+     "50": 1127,
+     "70": 88
+    },
+    "names": {
+     "Mechelsesteenweg": 1350
+    },
+    "first_ways": [
+     277382
+    ],
+    "camera_m": 439,
+    "oneway_sign": 1
+   },
+   {
+    "lat": 51.039227,
+    "lon": 4.143254,
+    "n_ends": 1,
+    "speeds": {
+     "70": 819,
+     "50": 104
+    },
+    "names": {
+     "Mechelsesteenweg": 1069,
+     "Baasrodestraat": 281
+    },
+    "first_ways": [
+     277382
+    ],
+    "camera_m": 909,
+    "oneway_sign": -1
+   }
+  ]
+ },
+ {
+  "road": "N077",
+  "direction": "beide",
+  "length_km": "3,55",
+  "lat": 50.9193003,
+  "lon": 5.609234789,
+  "municipality": "Lanaken",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 7,
+   "name": "Bessemerstraat",
+   "ref": "N77",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 2655,
+  "how": "ref",
+  "snap": [
+   50.919252,
+   5.60929
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 50.933576,
+    "lon": 5.569928,
+    "n_ends": 1,
+    "speeds": {
+     "50": 1674,
+     "30": 448,
+     "70": 1405
+    },
+    "names": {
+     "Trichterweg": 1696,
+     "15 Augustusstraat": 1113,
+     "Hoogstraat": 249,
+     "Bessemerstraat": 223,
+     "Dorpsstraat": 138
+    },
+    "first_ways": [
+     264433
+    ],
+    "camera_m": 775,
+    "oneway_sign": -1
+   },
+   {
+    "lat": 50.897708,
+    "lon": 5.64484,
+    "n_ends": 4,
+    "speeds": {
+     "70": 13564,
+     "50": 636
+    },
+    "names": {
+     "Bessemerstraat": 8467,
+     "Maastrichterweg": 5733
+    },
+    "first_ways": [
+     264433
+    ],
+    "camera_m": 236,
+    "oneway_sign": 1
+   }
+  ]
+ },
+ {
+  "road": "R030",
+  "direction": "beide",
+  "length_km": "",
+  "lat": 51.2201804,
+  "lon": 3.235289743,
+  "municipality": "Brugge",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 12,
+   "name": "Buiten Kruisvest",
+   "ref": "R30",
+   "hw": "primary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 89
+ },
+ {
+  "road": "R001",
+  "direction": "beide",
+  "length_km": "",
+  "lat": 51.19217071,
+  "lon": 4.426307973,
+  "municipality": "Antwerpen",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 22,
+   "name": null,
+   "ref": null,
+   "hw": "motorway_link",
+   "maxspeed": "100"
+  },
+  "start_camera_m": 250
+ },
+ {
+  "road": "R035",
+  "direction": "beide",
+  "length_km": "0,7",
+  "lat": 50.895945,
+  "lon": 3.43929,
+  "municipality": "Waregem",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 3,
+   "name": "Oosterlaan",
+   "ref": "R35",
+   "hw": "secondary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 2202,
+  "how": "ref",
+  "snap": [
+   50.895919,
+   3.439293
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 50.894937,
+    "lon": 3.430385,
+    "n_ends": 1,
+    "speeds": {
+     "50": 700
+    },
+    "names": {
+     "Oosterlaan": 700
+    },
+    "first_ways": [
+     228831
+    ],
+    "camera_m": 1704,
+    "oneway_sign": -1
+   },
+   {
+    "lat": 50.891418,
+    "lon": 3.444773,
+    "n_ends": 2,
+    "speeds": {
+     "50": 1400
+    },
+    "names": {
+     "Oosterlaan": 1400
+    },
+    "first_ways": [
+     228831
+    ],
+    "camera_m": 1766,
+    "oneway_sign": 1
+   }
+  ]
+ },
+ {
+  "road": "N018",
+  "direction": "beide",
+  "length_km": "2,9",
+  "lat": 51.31262662,
+  "lon": 4.993649507,
+  "municipality": "Oud-Turnhout",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 6,
+   "name": "Driedostraat",
+   "ref": null,
+   "hw": "residential",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 18,
+  "how": "ref",
+  "snap": [
+   51.312628,
+   4.993569
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.298019,
+    "lon": 5.027676,
+    "n_ends": 3,
+    "speeds": {
+     "70": 8491
+    },
+    "names": {
+     "Steenweg op Mol": 6515,
+     "Donk": 2185
+    },
+    "first_ways": [
+     196122
+    ],
+    "camera_m": 14,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N453",
+  "direction": "beide",
+  "length_km": "0,7",
+  "lat": 50.82957113,
+  "lon": 3.555678834,
+  "municipality": "Wortegem-Petegem",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 3,
+   "name": "Kortrijkstraat",
+   "ref": "N453",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 1787,
+  "how": "ref",
+  "snap": [
+   50.829593,
+   3.555707
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 50.827106,
+    "lon": 3.547476,
+    "n_ends": 2,
+    "speeds": {
+     "70": 1400
+    },
+    "names": {
+     "Kortrijkstraat": 1400
+    },
+    "first_ways": [
+     262924
+    ],
+    "camera_m": 1883,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.833404,
+    "lon": 3.563053,
+    "n_ends": 2,
+    "speeds": {
+     "70": 1400
+    },
+    "names": {
+     "Kortrijkstraat": 1400
+    },
+    "first_ways": [
+     262924
+    ],
+    "camera_m": 2024,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "R031",
+  "direction": "beide",
+  "length_km": "0,6",
+  "lat": 51.214363,
+  "lon": 2.915879,
+  "municipality": "Oostende",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 4,
+   "name": "Elisabethlaan",
+   "ref": "R31",
+   "hw": "primary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 331,
+  "how": "ref",
+  "snap": [
+   51.214357,
+   2.915929
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.21457,
+    "lon": 2.924536,
+    "n_ends": 1,
+    "speeds": {
+     "70": 600
+    },
+    "names": {
+     "Elisabethlaan": 600
+    },
+    "first_ways": [
+     173281
+    ],
+    "camera_m": 141,
+    "oneway_sign": 1
+   },
+   {
+    "lat": 51.214593,
+    "lon": 2.908589,
+    "n_ends": 5,
+    "speeds": {
+     "50": 1490,
+     "70": 1360
+    },
+    "names": {
+     "Elisabethlaan": 3000
+    },
+    "first_ways": [
+     173272
+    ],
+    "camera_m": 839,
+    "oneway_sign": -1
+   }
+  ]
+ },
+ {
+  "road": "N743",
+  "direction": "beide",
+  "length_km": "1",
+  "lat": 50.74162773,
+  "lon": 5.264117588,
+  "municipality": "Heers",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 4,
+   "name": "Bovelingenstraat",
+   "ref": "N743",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 6173,
+  "how": "ref",
+  "snap": [
+   50.741662,
+   5.264146
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 50.748648,
+    "lon": 5.271758,
+    "n_ends": 4,
+    "speeds": {
+     "70": 4000
+    },
+    "names": {
+     "Bovelingenstraat": 4000
+    },
+    "first_ways": [
+     196263
+    ],
+    "camera_m": 6654,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N032",
+  "direction": "beide",
+  "length_km": "2,1",
+  "lat": 51.03126207,
+  "lon": 3.109716015,
+  "municipality": "Lichtervelde",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 11,
+   "name": "Brugsebaan",
+   "ref": "N32",
+   "hw": "primary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 4672,
+  "how": "ref",
+  "snap": [
+   51.031361,
+   3.109736
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.012703,
+    "lon": 3.114386,
+    "n_ends": 2,
+    "speeds": {
+     "70": 4200
+    },
+    "names": {
+     "Roeselarebaan": 1775,
+     "Brugsebaan": 1754,
+     "Bruggesteenweg": 671
+    },
+    "first_ways": [
+     176733
+    ],
+    "camera_m": 3723,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.050022,
+    "lon": 3.105124,
+    "n_ends": 3,
+    "speeds": {
+     "70": 6300
+    },
+    "names": {
+     "Roeselaarseweg": 5982,
+     "Brugsebaan": 318
+    },
+    "first_ways": [
+     176732
+    ],
+    "camera_m": 3199,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N133",
+  "direction": "beide",
+  "length_km": "1,6",
+  "lat": 51.42913228,
+  "lon": 4.519789686,
+  "municipality": "Kalmthout",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 69,
+   "name": "Wuustwezelsteenweg",
+   "ref": "N133",
+   "hw": "secondary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 2542,
+  "how": "ref",
+  "snap": [
+   51.429722,
+   4.519492
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.415964,
+    "lon": 4.526243,
+    "n_ends": 1,
+    "speeds": {
+     "70": 1600
+    },
+    "names": {
+     "Wuustwezelsteenweg": 1600
+    },
+    "first_ways": [
+     195205
+    ],
+    "camera_m": 2120,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.438747,
+    "lon": 4.505423,
+    "n_ends": 1,
+    "speeds": {
+     "70": 458,
+     "50": 852,
+     "30": 290
+    },
+    "names": {
+     "Essensteenweg": 1002,
+     "Wuustwezelsteenweg": 339,
+     "Nieuwmoer-Dorp": 258
+    },
+    "first_ways": [
+     195409
+    ],
+    "camera_m": 2235,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N009",
+  "direction": "beide",
+  "length_km": "",
+  "lat": 50.91984213,
+  "lon": 4.182296877,
+  "municipality": "Asse",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 26,
+   "name": "Kelestraat",
+   "ref": null,
+   "hw": "residential",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 1724
+ },
+ {
+  "road": "N014",
+  "direction": "beide",
+  "length_km": "4,9",
+  "lat": 51.46737816,
+  "lon": 4.795531955,
+  "municipality": "Hoogstraten",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 15,
+   "name": "Voort",
+   "ref": "N14",
+   "hw": "primary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 3172,
+  "how": "ref",
+  "snap": [
+   51.467248,
+   4.795459
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.431578,
+    "lon": 4.766968,
+    "n_ends": 2,
+    "speeds": {
+     "70": 9469,
+     "50": 331
+    },
+    "names": {
+     "Bredaseweg": 5080,
+     "Voort": 4679,
+     "N14": 41
+    },
+    "first_ways": [
+     166752
+    ],
+    "camera_m": 6116,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N405",
+  "direction": "beide",
+  "length_km": "1,4",
+  "lat": 50.87725816,
+  "lon": 4.060808452,
+  "municipality": "Denderleeuw",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 1,
+   "name": "Steenweg",
+   "ref": null,
+   "hw": "secondary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 1265,
+  "how": "same name or ref as nearest road",
+  "snap": [
+   50.87727,
+   4.060813
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 50.889481,
+    "lon": 4.063064,
+    "n_ends": 1,
+    "speeds": {
+     "50": 1400
+    },
+    "names": {
+     "Steenweg": 1400
+    },
+    "first_ways": [
+     274050
+    ],
+    "camera_m": 1926,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N036",
+  "direction": "beide",
+  "length_km": "0,8",
+  "lat": 50.83026784,
+  "lon": 3.41626066,
+  "municipality": "Anzegem",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 8,
+   "name": "Klijtberg",
+   "ref": null,
+   "hw": "unclassified",
+   "maxspeed": null
+  },
+  "start_camera_m": 3207,
+  "how": "ref",
+  "snap": [
+   50.830218,
+   3.416341
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 50.824243,
+    "lon": 3.422615,
+    "n_ends": 1,
+    "speeds": {
+     "70": 800
+    },
+    "names": {
+     "Ingooigemstraat": 787,
+     "Peter Benoitstraat": 13
+    },
+    "first_ways": [
+     116565
+    ],
+    "camera_m": 3984,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.834262,
+    "lon": 3.407247,
+    "n_ends": 1,
+    "speeds": {
+     "50": 131,
+     "70": 603
+    },
+    "names": {
+     "Peter Benoitstraat": 800
+    },
+    "first_ways": [
+     116565
+    ],
+    "camera_m": 2615,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N614",
+  "direction": "beide",
+  "length_km": "4,1",
+  "lat": 50.72288435,
+  "lon": 5.416459516,
+  "municipality": "Herstappe",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 172,
+   "name": "Chaussée Verte",
+   "ref": "N614",
+   "hw": "secondary",
+   "maxspeed": "90"
+  },
+  "start_camera_m": 2082
+ },
+ {
+  "road": "N758",
+  "direction": "beide",
+  "length_km": "0,7",
+  "lat": 50.81112736,
+  "lon": 5.504677723,
+  "municipality": "Tongeren",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 7,
+   "name": "Elderenstraat",
+   "ref": "N758",
+   "hw": "secondary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 1788,
+  "how": "ref",
+  "snap": [
+   50.811184,
+   5.504711
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 50.816166,
+    "lon": 5.510769,
+    "n_ends": 1,
+    "speeds": {
+     "50": 700
+    },
+    "names": {
+     "Elderenstraat": 700
+    },
+    "first_ways": [
+     38419
+    ],
+    "camera_m": 1085,
+    "oneway_sign": 1
+   },
+   {
+    "lat": 50.805284,
+    "lon": 5.501292,
+    "n_ends": 1,
+    "speeds": {
+     "50": 248
+    },
+    "names": {
+     "Elderenstraat": 700
+    },
+    "first_ways": [
+     38419
+    ],
+    "camera_m": 2465,
+    "oneway_sign": -1
+   }
+  ]
+ },
+ {
+  "road": "N078",
+  "direction": "beide",
+  "length_km": "10,3",
+  "lat": 50.9316217,
+  "lon": 5.6892982,
+  "municipality": "Dilsen-Stokkem",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 24,
+   "name": "Steenweg",
+   "ref": "N78",
+   "hw": "primary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 2146,
+  "how": "ref",
+  "snap": [
+   50.931837,
+   5.689311
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.017261,
+    "lon": 5.725927,
+    "n_ends": 3,
+    "speeds": {
+     "70": 26156,
+     "90": 3787
+    },
+    "names": {
+     "Rijksweg": 29278,
+     "Steenweg": 1483,
+     "N78": 139
+    },
+    "first_ways": [
+     269998
+    ],
+    "camera_m": 1511,
+    "oneway_sign": -1
+   },
+   {
+    "lat": 50.858887,
+    "lon": 5.625097,
+    "n_ends": 1,
+    "speeds": {
+     "70": 7042,
+     "50": 2101,
+     "90": 914
+    },
+    "names": {
+     "Europalaan": 2610,
+     "Kiezelweg": 2375,
+     "Steenweg": 2179,
+     "Tournebride": 1203,
+     "Tongersesteenweg": 1069
+    },
+    "first_ways": [
+     184384
+    ],
+    "camera_m": 4280,
+    "oneway_sign": 1
+   }
+  ]
+ },
+ {
+  "road": "N754",
+  "direction": "beide",
+  "length_km": "1",
+  "lat": 50.84143278,
+  "lon": 5.330437973,
+  "municipality": "Wellen",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 13,
+   "name": "Vloeiherkstraat",
+   "ref": "N777",
+   "hw": "secondary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 4840,
+  "how": "ref",
+  "snap": [
+   50.841536,
+   5.330358
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 50.845991,
+    "lon": 5.320557,
+    "n_ends": 7,
+    "speeds": {
+     "50": 7000
+    },
+    "names": {
+     "Veerstraat": 5902,
+     "Dorpsstraat": 1098
+    },
+    "first_ways": [
+     221233
+    ],
+    "camera_m": 4688,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.837749,
+    "lon": 5.338463,
+    "n_ends": 2,
+    "speeds": {
+     "50": 2000
+    },
+    "names": {
+     "Dorpsstraat": 988,
+     "Notelarestraat": 907,
+     "Dorpsplein": 105
+    },
+    "first_ways": [
+     24890
+    ],
+    "camera_m": 5066,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N042",
+  "direction": "beide",
+  "length_km": "1,86",
+  "lat": 50.750414,
+  "lon": 3.844976,
+  "municipality": "Geraardsbergen",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 1,
+   "name": "Groteweg",
+   "ref": "N42",
+   "hw": "primary",
+   "maxspeed": null
+  },
+  "start_camera_m": 2887,
+  "how": "ref",
+  "snap": [
+   50.75041,
+   3.844988
+  ],
+  "start_maxspeed": null,
+  "sites": [
+   {
+    "lat": 50.742689,
+    "lon": 3.847046,
+    "n_ends": 1,
+    "speeds": {
+     "90": 1353
+    },
+    "names": {
+     "Chaussée": 1090,
+     "Groteweg": 507,
+     "Chaussée de Grammont": 263
+    },
+    "first_ways": [
+     200144
+    ],
+    "camera_m": 3425,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.735654,
+    "lon": 3.842054,
+    "n_ends": 1,
+    "speeds": {
+     "90": 1353
+    },
+    "names": {
+     "Chaussée": 1090,
+     "Groteweg": 507,
+     "Chaussée de Grammont": 263
+    },
+    "first_ways": [
+     200144
+    ],
+    "camera_m": 2865,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.762741,
+    "lon": 3.861519,
+    "n_ends": 2,
+    "speeds": {
+     "30": 57,
+     "50": 1462
+    },
+    "names": {
+     "Groteweg": 3720
+    },
+    "first_ways": [
+     200144
+    ],
+    "camera_m": 1397,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N123",
+  "direction": "beide",
+  "length_km": "3,163",
+  "lat": 51.25605598,
+  "lon": 5.0312248,
+  "municipality": "Retie",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 5,
+   "name": "Retiesebaan",
+   "ref": "N123",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 3256,
+  "how": "ref",
+  "snap": [
+   51.256043,
+   5.031162
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.265005,
+    "lon": 5.073355,
+    "n_ends": 1,
+    "speeds": {
+     "70": 3163
+    },
+    "names": {
+     "Pontfort": 2538,
+     "Kasteelstraat": 561,
+     "Retiesebaan": 64
+    },
+    "first_ways": [
+     205757
+    ],
+    "camera_m": 1102,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.244248,
+    "lon": 4.991171,
+    "n_ends": 1,
+    "speeds": {
+     "70": 3163
+    },
+    "names": {
+     "Retiesebaan": 3163
+    },
+    "first_ways": [
+     205757
+    ],
+    "camera_m": 3028,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N039",
+  "direction": "beide",
+  "length_km": "3,1",
+  "lat": 51.10051332,
+  "lon": 2.691975763,
+  "municipality": "Koksijde",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 4,
+   "name": "Veurnekeiweg",
+   "ref": "N39",
+   "hw": "primary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 1856,
+  "how": "ref",
+  "snap": [
+   51.100497,
+   2.691917
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.081386,
+    "lon": 2.671099,
+    "n_ends": 2,
+    "speeds": {
+     "70": 6003,
+     "50": 197
+    },
+    "names": {
+     "Veurnekeiweg": 3783,
+     "Nieuwpoortkeiweg": 2417
+    },
+    "first_ways": [
+     126496
+    ],
+    "camera_m": 3123,
+    "oneway_sign": 1
+   }
+  ]
+ },
+ {
+  "road": "A012",
+  "direction": "positief",
+  "length_km": "3,5",
+  "lat": 51.1602712,
+  "lon": 4.384244764,
+  "municipality": "Antwerpen",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 7,
+   "name": null,
+   "ref": "A12",
+   "hw": "trunk",
+   "maxspeed": "90"
+  },
+  "start_camera_m": 865,
+  "how": "ref",
+  "snap": [
+   51.160329,
+   4.384261
+  ],
+  "start_maxspeed": 90,
+  "sites": [
+   {
+    "lat": 51.129301,
+    "lon": 4.375839,
+    "n_ends": 1,
+    "speeds": {
+     "70": 2683,
+     "90": 817
+    },
+    "names": {
+     "A12": 3500
+    },
+    "first_ways": [
+     160613
+    ],
+    "camera_m": 588,
+    "oneway_sign": -1
+   },
+   {
+    "lat": 51.186984,
+    "lon": 4.401625,
+    "n_ends": 2,
+    "speeds": {
+     "70": 2865,
+     "90": 4135
+    },
+    "names": {
+     "A12": 6348,
+     "Bevrijdingstunnel": 652
+    },
+    "first_ways": [
+     160614
+    ],
+    "camera_m": 930,
+    "oneway_sign": 1
+   }
+  ]
+ },
+ {
+  "road": "N020",
+  "direction": "beide",
+  "length_km": "0,75",
+  "lat": 50.856761,
+  "lon": 5.387603,
+  "municipality": "Kortessem",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 8,
+   "name": "Tongersesteenweg",
+   "ref": "N20",
+   "hw": "primary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 3627,
+  "how": "ref",
+  "snap": [
+   50.856821,
+   5.387545
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 50.851393,
+    "lon": 5.391094,
+    "n_ends": 2,
+    "speeds": {
+     "70": 1278,
+     "50": 222
+    },
+    "names": {
+     "Tongersesteenweg": 1500
+    },
+    "first_ways": [
+     178134
+    ],
+    "camera_m": 3858,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.861462,
+    "lon": 5.381724,
+    "n_ends": 4,
+    "speeds": {
+     "50": 3000
+    },
+    "names": {
+     "Hasseltsesteenweg": 2728,
+     "Tongersesteenweg": 272
+    },
+    "first_ways": [
+     23862
+    ],
+    "camera_m": 2961,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N447",
+  "direction": "beide",
+  "length_km": "1",
+  "lat": 51.0280545,
+  "lon": 3.785816971,
+  "municipality": "Melle",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 23,
+   "name": "Heusdenbaan",
+   "ref": "N447",
+   "hw": "secondary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 1499,
+  "how": "ref",
+  "snap": [
+   51.028089,
+   3.785497
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 51.025294,
+    "lon": 3.774063,
+    "n_ends": 1,
+    "speeds": {
+     "50": 1000
+    },
+    "names": {
+     "Heusdenbaan": 1000
+    },
+    "first_ways": [
+     227796
+    ],
+    "camera_m": 998,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.028334,
+    "lon": 3.79916,
+    "n_ends": 2,
+    "speeds": {
+     "50": 2000
+    },
+    "names": {
+     "Veerdreef": 1380,
+     "Heusdendorp": 366,
+     "Heusdenbaan": 255
+    },
+    "first_ways": [
+     185980
+    ],
+    "camera_m": 1798,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N008",
+  "direction": "beide",
+  "length_km": "3",
+  "lat": 50.798087,
+  "lon": 3.500083,
+  "municipality": "Avelgem",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 4,
+   "name": "Oudenaardsesteenweg",
+   "ref": "N8",
+   "hw": "primary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 1842,
+  "how": "ref",
+  "snap": [
+   50.798062,
+   3.500114
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 50.798639,
+    "lon": 3.529233,
+    "n_ends": 2,
+    "speeds": {
+     "70": 5217,
+     "50": 712
+    },
+    "names": {
+     "Oudenaardebaan": 4267,
+     "Brugstraat": 1109,
+     "Kerkstraat": 447,
+     "N8": 110,
+     "Oudenaardsesteenweg": 67
+    },
+    "first_ways": [
+     158290
+    ],
+    "camera_m": 237,
+    "oneway_sign": -1
+   },
+   {
+    "lat": 50.800841,
+    "lon": 3.533851,
+    "n_ends": 1,
+    "speeds": {
+     "70": 2609,
+     "50": 356
+    },
+    "names": {
+     "Oudenaardebaan": 2134,
+     "Brugstraat": 554,
+     "Kerkstraat": 224,
+     "N8": 55,
+     "Oudenaardsesteenweg": 33
+    },
+    "first_ways": [
+     158290
+    ],
+    "camera_m": 643,
+    "oneway_sign": -1
+   },
+   {
+    "lat": 50.783956,
+    "lon": 3.466109,
+    "n_ends": 2,
+    "speeds": {
+     "50": 5036,
+     "70": 964
+    },
+    "names": {
+     "Oudenaardsesteenweg": 6000
+    },
+    "first_ways": [
+     271771
+    ],
+    "camera_m": 3151,
+    "oneway_sign": 1
+   }
+  ]
+ },
+ {
+  "road": "N006",
+  "direction": "beide",
+  "length_km": "0,8",
+  "lat": 50.8000894,
+  "lon": 4.2883815,
+  "municipality": "Sint-Pieters-Leeuw",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 6,
+   "name": "Bergensesteenweg",
+   "ref": "N6",
+   "hw": "primary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 905,
+  "how": "ref",
+  "snap": [
+   50.80004,
+   4.288393
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 50.793586,
+    "lon": 4.28338,
+    "n_ends": 1,
+    "speeds": {
+     "50": 800
+    },
+    "names": {
+     "Bergensesteenweg": 800
+    },
+    "first_ways": [
+     172418
+    ],
+    "camera_m": 228,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.807225,
+    "lon": 4.288926,
+    "n_ends": 2,
+    "speeds": {
+     "30": 1501,
+     "50": 99
+    },
+    "names": {
+     "Bergensesteenweg": 1600
+    },
+    "first_ways": [
+     4877
+    ],
+    "camera_m": 111,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N033",
+  "direction": "beide",
+  "length_km": "2,1",
+  "lat": 51.211603,
+  "lon": 2.905796,
+  "municipality": "Oostende",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 10,
+   "name": "Molenaarsstraat",
+   "ref": null,
+   "hw": "residential",
+   "maxspeed": "30"
+  },
+  "start_camera_m": 947,
+  "how": "ref",
+  "snap": [
+   51.21152,
+   2.905723
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 51.19527,
+    "lon": 2.901456,
+    "n_ends": 4,
+    "speeds": {
+     "50": 8234,
+     "70": 166
+    },
+    "names": {
+     "Torhoutsesteenweg": 8237,
+     "N33": 163
+    },
+    "first_ways": [
+     176923
+    ],
+    "camera_m": 1869,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N141",
+  "direction": "beide",
+  "length_km": "1,3",
+  "lat": 51.1068583,
+  "lon": 5.201202264,
+  "municipality": "Ham",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 26,
+   "name": "De Warande",
+   "ref": null,
+   "hw": "residential",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 2000,
+  "how": "ref",
+  "snap": [
+   51.10676,
+   5.200861
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.106466,
+    "lon": 5.219086,
+    "n_ends": 1,
+    "speeds": {
+     "70": 1300
+    },
+    "names": {
+     "Hamsesteenweg": 1210,
+     "Heppensesteenweg": 68,
+     "Warandestraat": 22
+    },
+    "first_ways": [
+     180587
+    ],
+    "camera_m": 1074,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.104887,
+    "lon": 5.184634,
+    "n_ends": 3,
+    "speeds": {
+     "70": 3900
+    },
+    "names": {
+     "Heppensesteenweg": 3900
+    },
+    "first_ways": [
+     180587
+    ],
+    "camera_m": 2702,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N049",
+  "direction": "beide",
+  "length_km": "1,95",
+  "lat": 51.227306,
+  "lon": 4.384861,
+  "municipality": "Antwerpen",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 2,
+   "name": "Charles de Costerlaan",
+   "ref": "N49a",
+   "hw": "secondary",
+   "maxspeed": "30"
+  },
+  "start_camera_m": 1171,
+  "how": "same name or ref as nearest road",
+  "snap": [
+   51.227291,
+   4.384846
+  ],
+  "start_maxspeed": 30,
+  "sites": [
+   {
+    "lat": 51.226998,
+    "lon": 4.406714,
+    "n_ends": 2,
+    "speeds": {
+     "30": 3900
+    },
+    "names": {
+     "Waaslandtunnel": 3715,
+     "Ankerrui": 185
+    },
+    "first_ways": [
+     242013
+    ],
+    "camera_m": 1160,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.226671,
+    "lon": 4.412662,
+    "n_ends": 2,
+    "speeds": {
+     "50": 24,
+     "30": 3876
+    },
+    "names": {
+     "Waaslandtunnel": 3530,
+     "Ankerrui": 370
+    },
+    "first_ways": [
+     242013
+    ],
+    "camera_m": 1167,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N012",
+  "direction": "beide",
+  "length_km": "1,50",
+  "lat": 51.342624,
+  "lon": 4.973162,
+  "municipality": "Turnhout",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 45,
+   "name": "Steenweg op Ravels",
+   "ref": "N12",
+   "hw": "primary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 1829,
+  "how": "ref",
+  "snap": [
+   51.342976,
+   4.973475
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 51.35106,
+    "lon": 4.983648,
+    "n_ends": 3,
+    "speeds": {
+     "70": 3295,
+     "50": 1205
+    },
+    "names": {
+     "Steenweg op Ravels": 4500
+    },
+    "first_ways": [
+     165540
+    ],
+    "camera_m": 2881,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "A003",
+  "direction": "negatief",
+  "length_km": "6,7",
+  "lat": 50.82715691,
+  "lon": 4.81236268,
+  "municipality": "Boutersem",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 17,
+   "name": null,
+   "ref": null,
+   "hw": "motorway_link",
+   "maxspeed": "120"
+  },
+  "start_camera_m": 4731,
+  "how": "ref",
+  "snap": [
+   50.827284,
+   4.811798
+  ],
+  "start_maxspeed": 120,
+  "sites": [
+   {
+    "lat": 50.804042,
+    "lon": 4.876944,
+    "n_ends": 1,
+    "speeds": {
+     "120": 6700
+    },
+    "names": {
+     "E40": 6700
+    },
+    "first_ways": [
+     7468
+    ],
+    "camera_m": 2316,
+    "oneway_sign": -1
+   },
+   {
+    "lat": 50.844371,
+    "lon": 4.725766,
+    "n_ends": 2,
+    "speeds": {
+     "120": 13400
+    },
+    "names": {
+     "E40": 13400
+    },
+    "first_ways": [
+     178885
+    ],
+    "camera_m": 610,
+    "oneway_sign": 1
+   },
+   {
+    "lat": 50.79708,
+    "lon": 4.8911,
+    "n_ends": 3,
+    "speeds": {
+     "120": 20100
+    },
+    "names": {
+     "E40": 20100
+    },
+    "first_ways": [
+     7468
+    ],
+    "camera_m": 1055,
+    "oneway_sign": -1
+   }
+  ]
+ },
+ {
+  "road": "N771",
+  "direction": "beide",
+  "length_km": "1,8",
+  "lat": 51.0378842,
+  "lon": 5.6958114,
+  "municipality": "Dilsen-Stokkem",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 1,
+   "name": "Europalaan",
+   "ref": "N771",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 40,
+  "how": "ref",
+  "snap": [
+   51.037893,
+   5.695822
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.04664,
+    "lon": 5.679576,
+    "n_ends": 2,
+    "speeds": {
+     "70": 3600
+    },
+    "names": {
+     "Europalaan": 3600
+    },
+    "first_ways": [
+     237491
+    ],
+    "camera_m": 1472,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.037805,
+    "lon": 5.720567,
+    "n_ends": 2,
+    "speeds": {
+     "50": 3133,
+     "30": 225,
+     "70": 243
+    },
+    "names": {
+     "Europalaan": 3600
+    },
+    "first_ways": [
+     237491
+    ],
+    "camera_m": 645,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N118",
+  "direction": "beide",
+  "length_km": "",
+  "lat": 51.163726,
+  "lon": 5.002148479,
+  "municipality": "Geel",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 38,
+   "name": "Logen",
+   "ref": "N118",
+   "hw": "secondary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 1503
+ },
+ {
+  "road": "N444",
+  "direction": "beide",
+  "length_km": "5",
+  "lat": 50.93193751,
+  "lon": 3.732640906,
+  "municipality": "Gavere",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 18,
+   "name": "Hundelgemsesteenweg",
+   "ref": "N444",
+   "hw": "secondary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 6034,
+  "how": "ref",
+  "snap": [
+   50.932101,
+   3.732689
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 50.974078,
+    "lon": 3.738034,
+    "n_ends": 2,
+    "speeds": {
+     "70": 9086,
+     "50": 914
+    },
+    "names": {
+     "Hundelgemsesteenweg": 10000
+    },
+    "first_ways": [
+     173658
+    ],
+    "camera_m": 3689,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N035",
+  "direction": "beide",
+  "length_km": "1,4",
+  "lat": 51.02780701,
+  "lon": 3.087117672,
+  "municipality": "Torhout",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 36,
+   "name": "Langenhoekstraat",
+   "ref": null,
+   "hw": "unclassified",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 3046,
+  "how": "ref",
+  "snap": [
+   51.027785,
+   3.086099
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.027491,
+    "lon": 3.071114,
+    "n_ends": 3,
+    "speeds": {
+     "70": 4200
+    },
+    "names": {
+     "Rijksweg": 4096,
+     "Staatsbaan": 104
+    },
+    "first_ways": [
+     128563
+    ],
+    "camera_m": 1950,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.025098,
+    "lon": 3.101795,
+    "n_ends": 4,
+    "speeds": {
+     "70": 2768,
+     "50": 2832
+    },
+    "names": {
+     "Rijksweg": 4252,
+     "Kortemarkstraat": 1348
+    },
+    "first_ways": [
+     128563
+    ],
+    "camera_m": 4025,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N029",
+  "direction": "beide",
+  "length_km": "",
+  "lat": 50.81434417,
+  "lon": 4.93536741,
+  "municipality": "Tienen",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 6,
+   "name": "Diestsesteenweg",
+   "ref": "N29",
+   "hw": "primary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 381
+ },
+ {
+  "road": "A010",
+  "direction": "negatief",
+  "length_km": "4,48",
+  "lat": 50.99848707,
+  "lon": 3.772893875,
+  "municipality": "Merelbeke",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 15,
+   "name": null,
+   "ref": "B403",
+   "hw": "motorway_link",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 524,
+  "how": "ref",
+  "snap": [
+   50.998903,
+   3.771927
+  ],
+  "start_maxspeed": 120,
+  "sites": [
+   {
+    "lat": 51.014206,
+    "lon": 3.712742,
+    "n_ends": 1,
+    "speeds": {
+     "120": 4480
+    },
+    "names": {
+     "E40": 4480
+    },
+    "first_ways": [
+     168923
+    ],
+    "camera_m": 167,
+    "oneway_sign": 1
+   },
+   {
+    "lat": 51.012821,
+    "lon": 3.718707,
+    "n_ends": 1,
+    "speeds": {
+     "120": 4480
+    },
+    "names": {
+     "E40": 4480
+    },
+    "first_ways": [
+     168923
+    ],
+    "camera_m": 432,
+    "oneway_sign": 1
+   },
+   {
+    "lat": 50.978265,
+    "lon": 3.82659,
+    "n_ends": 2,
+    "speeds": {
+     "120": 8960
+    },
+    "names": {
+     "E40": 8960
+    },
+    "first_ways": [
+     168923
+    ],
+    "camera_m": 1609,
+    "oneway_sign": -1
+   }
+  ]
+ },
+ {
+  "road": "N010",
+  "direction": "beide",
+  "length_km": "3,33",
+  "lat": 51.00036655,
+  "lon": 4.830313034,
+  "municipality": "Aarschot",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 10,
+   "name": "Liersesteenweg",
+   "ref": "N10",
+   "hw": "primary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 1244,
+  "how": "ref",
+  "snap": [
+   51.000432,
+   4.830223
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 51.018594,
+    "lon": 4.796945,
+    "n_ends": 3,
+    "speeds": {
+     "70": 9270,
+     "50": 720
+    },
+    "names": {
+     "Liersesteenweg": 9990
+    },
+    "first_ways": [
+     164204
+    ],
+    "camera_m": 79,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "A014",
+  "direction": "negatief",
+  "length_km": "",
+  "lat": 50.80113264,
+  "lon": 3.254606189,
+  "municipality": "Kortrijk",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 20,
+   "name": null,
+   "ref": null,
+   "hw": "motorway_link",
+   "maxspeed": null
+  },
+  "start_camera_m": 45
+ },
+ {
+  "road": "N368",
+  "direction": "beide",
+  "length_km": "1,2",
+  "lat": 51.10167857,
+  "lon": 3.225178264,
+  "municipality": "Oostkamp",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 14,
+   "name": "Proosdijstraat",
+   "ref": "N368",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 73,
+  "how": "ref",
+  "snap": [
+   51.101756,
+   3.225341
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.097611,
+    "lon": 3.210976,
+    "n_ends": 4,
+    "speeds": {
+     "30": 461,
+     "50": 2780,
+     "70": 1559
+    },
+    "names": {
+     "Sint-Elooisstraat": 4496,
+     "Proosdijstraat": 304
+    },
+    "first_ways": [
+     176015
+    ],
+    "camera_m": 1022,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.105922,
+    "lon": 3.239546,
+    "n_ends": 3,
+    "speeds": {
+     "70": 3600
+    },
+    "names": {
+     "Proosdijstraat": 3600
+    },
+    "first_ways": [
+     176015
+    ],
+    "camera_m": 1175,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N058",
+  "direction": "beide",
+  "length_km": "1",
+  "lat": 50.7934461,
+  "lon": 3.0253486,
+  "municipality": "Wervik",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 24,
+   "name": null,
+   "ref": "N58",
+   "hw": "primary",
+   "maxspeed": "90"
+  },
+  "start_camera_m": 850,
+  "how": "ref",
+  "snap": [
+   50.79331,
+   3.025082
+  ],
+  "start_maxspeed": 90,
+  "sites": [
+   {
+    "lat": 50.787869,
+    "lon": 3.013783,
+    "n_ends": 4,
+    "speeds": {
+     "90": 3524
+    },
+    "names": {
+     "N58": 4000
+    },
+    "first_ways": [
+     31953
+    ],
+    "camera_m": 174,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.796626,
+    "lon": 3.037908,
+    "n_ends": 2,
+    "speeds": {
+     "90": 1292,
+     "70": 315
+    },
+    "names": {
+     "N58": 1879,
+     "Kruisekestraat": 121
+    },
+    "first_ways": [
+     31953
+    ],
+    "camera_m": 1775,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N719",
+  "direction": "beide",
+  "length_km": "",
+  "lat": 51.03505794,
+  "lon": 5.285848836,
+  "municipality": "Heusden-Zolder",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 3,
+   "name": "Brugstraat",
+   "ref": "N719",
+   "hw": "secondary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 6064
+ },
+ {
+  "road": "N485",
+  "direction": "beide",
+  "length_km": "3",
+  "lat": 51.1768839,
+  "lon": 4.2357122,
+  "municipality": "Kruibeke",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 1,
+   "name": "Bergstraat",
+   "ref": "N485",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 5050,
+  "how": "ref",
+  "snap": [
+   51.176875,
+   4.235714
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.152494,
+    "lon": 4.252412,
+    "n_ends": 2,
+    "speeds": {
+     "50": 3384,
+     "70": 1886
+    },
+    "names": {
+     "Heirstraat": 3796,
+     "Bergstraat": 2204
+    },
+    "first_ways": [
+     208399
+    ],
+    "camera_m": 2709,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.200011,
+    "lon": 4.236853,
+    "n_ends": 2,
+    "speeds": {
+     "50": 1158,
+     "70": 295
+    },
+    "names": {
+     "Zandstraat": 4122,
+     "Willem Van Doornyckstraat": 892,
+     "Bergstraat": 748,
+     "Haasdonkbaan": 238
+    },
+    "first_ways": [
+     208399
+    ],
+    "camera_m": 5813,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N132",
+  "direction": "beide",
+  "length_km": "6,6",
+  "lat": 51.3637382,
+  "lon": 4.8647816,
+  "municipality": "Merksplas",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 33,
+   "name": "Steenweg op Weelde",
+   "ref": "N132",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 4496,
+  "how": "ref",
+  "snap": [
+   51.363461,
+   4.864605
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.389395,
+    "lon": 4.921404,
+    "n_ends": 1,
+    "speeds": {
+     "70": 4816
+    },
+    "names": {
+     "Steenweg op Weelde": 4816,
+     "Steenweg op Zondereigen": 1784
+    },
+    "first_ways": [
+     65859
+    ],
+    "camera_m": 3993,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.391812,
+    "lon": 4.933746,
+    "n_ends": 2,
+    "speeds": {
+     "70": 9632
+    },
+    "names": {
+     "Steenweg op Weelde": 9632,
+     "Steenweg op Zondereigen": 3568
+    },
+    "first_ways": [
+     65859
+    ],
+    "camera_m": 3635,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N415",
+  "direction": "beide",
+  "length_km": "4",
+  "lat": 50.91385687,
+  "lon": 3.727141029,
+  "municipality": "Oosterzele",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 21,
+   "name": "Staatsbaan",
+   "ref": "N415",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 6425,
+  "how": "ref",
+  "snap": [
+   50.913793,
+   3.726862
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 50.932081,
+    "lon": 3.770165,
+    "n_ends": 2,
+    "speeds": {
+     "70": 8000
+    },
+    "names": {
+     "Lange Munte": 7112,
+     "Staatsbaan": 888
+    },
+    "first_ways": [
+     51093
+    ],
+    "camera_m": 3469,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N070",
+  "direction": "beide",
+  "length_km": "0,94",
+  "lat": 51.10786572,
+  "lon": 3.904792433,
+  "municipality": "Lokeren",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 8,
+   "name": "Gentse Steenweg",
+   "ref": "N70",
+   "hw": "primary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 1580,
+  "how": "ref",
+  "snap": [
+   51.107837,
+   3.90469
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 51.107151,
+    "lon": 3.891687,
+    "n_ends": 5,
+    "speeds": {
+     "50": 3843,
+     "30": 407
+    },
+    "names": {
+     "Zeveneken-Dorp": 3358,
+     "Gentse Steenweg": 1342
+    },
+    "first_ways": [
+     160066
+    ],
+    "camera_m": 667,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.110737,
+    "lon": 3.917303,
+    "n_ends": 4,
+    "speeds": {
+     "70": 1493,
+     "50": 2267
+    },
+    "names": {
+     "Gentse Steenweg": 3760
+    },
+    "first_ways": [
+     160066
+    ],
+    "camera_m": 2477,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N050",
+  "direction": "beide",
+  "length_km": "0,7",
+  "lat": 51.11310115,
+  "lon": 3.219467308,
+  "municipality": "Oostkamp",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 1,
+   "name": "Kortrijksestraat",
+   "ref": "N50",
+   "hw": "primary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 1313,
+  "how": "ref",
+  "snap": [
+   51.113107,
+   3.21947
+  ],
+  "start_maxspeed": 50,
+  "sites": [
+   {
+    "lat": 51.10782,
+    "lon": 3.221928,
+    "n_ends": 2,
+    "speeds": {
+     "50": 1400
+    },
+    "names": {
+     "Kortrijksestraat": 1400
+    },
+    "first_ways": [
+     94299
+    ],
+    "camera_m": 702,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.11862,
+    "lon": 3.219226,
+    "n_ends": 2,
+    "speeds": {
+     "70": 1274,
+     "50": 126
+    },
+    "names": {
+     "Kortrijksestraat": 1400
+    },
+    "first_ways": [
+     94299
+    ],
+    "camera_m": 1917,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N748",
+  "direction": "beide",
+  "length_km": "3,8",
+  "lat": 51.189527,
+  "lon": 5.4599241,
+  "municipality": "Pelt",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 19,
+   "name": "Peerderbaan",
+   "ref": "N748",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 5413,
+  "how": "ref",
+  "snap": [
+   51.18936,
+   5.459848
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 51.165635,
+    "lon": 5.450001,
+    "n_ends": 1,
+    "speeds": {
+     "70": 2761,
+     "50": 1039
+    },
+    "names": {
+     "Kiezel Kleine Brogel": 1622,
+     "Lillerbaan": 1515,
+     "Pieter Breugellaan": 595,
+     "N747;N748": 43,
+     "Peerderbaan": 24
+    },
+    "first_ways": [
+     268055
+    ],
+    "camera_m": 3642,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.218644,
+    "lon": 5.477102,
+    "n_ends": 4,
+    "speeds": {
+     "70": 15200
+    },
+    "names": {
+     "Peerderbaan": 15200
+    },
+    "first_ways": [
+     10447
+    ],
+    "camera_m": 5017,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 51.156379,
+    "lon": 5.448996,
+    "n_ends": 1,
+    "speeds": {
+     "70": 2761,
+     "50": 1039
+    },
+    "names": {
+     "Kiezel Kleine Brogel": 1622,
+     "Lillerbaan": 1515,
+     "Pieter Breugellaan": 595,
+     "N747;N748": 43,
+     "Peerderbaan": 24
+    },
+    "first_ways": [
+     268055
+    ],
+    "camera_m": 2615,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "R025",
+  "direction": "beide",
+  "length_km": "1,60",
+  "lat": 50.978157,
+  "lon": 4.82555,
+  "municipality": "Aarschot",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 12,
+   "name": "Westelijke Ring",
+   "ref": "R25",
+   "hw": "trunk",
+   "maxspeed": "90"
+  },
+  "start_camera_m": 15,
+  "how": "ref",
+  "snap": [
+   50.97805,
+   4.82553
+  ],
+  "start_maxspeed": 90,
+  "sites": [
+   {
+    "lat": 50.98391,
+    "lon": 4.810765,
+    "n_ends": 1,
+    "speeds": {
+     "90": 1600
+    },
+    "names": {
+     "Westelijke Ring": 1600
+    },
+    "first_ways": [
+     106794
+    ],
+    "camera_m": 56,
+    "oneway_sign": 1
+   }
+  ]
+ },
+ {
+  "road": "N755",
+  "direction": "beide",
+  "length_km": "1,00",
+  "lat": 50.704409,
+  "lon": 5.166835,
+  "municipality": "Gingelom",
+  "status": "flitspalen.be",
+  "nearest_way": {
+   "m": 10,
+   "name": "Hoogstraat",
+   "ref": "N755",
+   "hw": "secondary",
+   "maxspeed": "70"
+  },
+  "start_camera_m": 1543,
+  "how": "ref",
+  "snap": [
+   50.704446,
+   5.166699
+  ],
+  "start_maxspeed": 70,
+  "sites": [
+   {
+    "lat": 50.705284,
+    "lon": 5.161563,
+    "n_ends": 1,
+    "speeds": {
+     "70": 1000
+    },
+    "names": {
+     "Abdijstraat": 651,
+     "Hoogstraat": 349
+    },
+    "first_ways": [
+     95271
+    ],
+    "camera_m": 1870,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.706176,
+    "lon": 5.154716,
+    "n_ends": 3,
+    "speeds": {
+     "70": 2987
+    },
+    "names": {
+     "Abdijstraat": 1952,
+     "Hoogstraat": 1048
+    },
+    "first_ways": [
+     95271
+    ],
+    "camera_m": 2324,
+    "oneway_sign": 0
+   },
+   {
+    "lat": 50.706224,
+    "lon": 5.180038,
+    "n_ends": 2,
+    "speeds": {
+     "70": 1128,
+     "50": 866
+    },
+    "names": {
+     "Hoogstraat": 1994,
+     "N755": 6
+    },
+    "first_ways": [
+     95271
+    ],
+    "camera_m": 618,
+    "oneway_sign": 0
+   }
+  ]
+ },
+ {
+  "road": "N043",
+  "direction": "beide",
+  "length_km": "",
+  "lat": 50.83783891,
+  "lon": 3.28422153,
+  "municipality": "Kortrijk",
+  "status": "flitspalen.be",
+  "problem": "no length",
+  "nearest_way": {
+   "m": 20,
+   "name": "Gentsesteenweg",
+   "ref": "N43",
+   "hw": "primary",
+   "maxspeed": "50"
+  },
+  "start_camera_m": 231
  }
 ]
