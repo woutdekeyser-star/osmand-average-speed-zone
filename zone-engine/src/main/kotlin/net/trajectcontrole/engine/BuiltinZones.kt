@@ -12,7 +12,7 @@ package net.trajectcontrole.engine
  * The user's own zones are never touched.
  */
 object BuiltinZones {
-    val PREFIXES = listOf("osm-", "awv-")
+    val PREFIXES = listOf("osm-", "awv-", "man-")
 
     fun isBuiltin(id: String) = PREFIXES.any { id.startsWith(it) }
 
