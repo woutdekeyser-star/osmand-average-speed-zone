@@ -1,0 +1,204 @@
+road,municipality,direction,length_km,status,result,zone,id,confidence,limit,both_ways,enabled,known_lat,known_lon,estimated_lat,estimated_lon,camera_near_end_m,limit_share,same_road_share,straight,options,margin,found_via
+A003,Zaventem,positief,7.8,Geïnstalleerd,skipped: already covered by Trajectcontrole E40 (Bertem),,,,,,,50.86929286,4.495459672,,,,,,,,,
+A010,Aalter,negatief,7.5,Geïnstalleerd,skipped: already covered by Trajectcontrole E40 (Gent),,,,,,,51.075385,3.450114,,,,,,,,,
+A010,Wetteren,negatief,7.4,Geïnstalleerd,skipped: already covered by Trajectcontrole E40 (Erpe-Mere),,,,,,,50.96470755,3.855611544,,,,,,,,,
+A010,Wetteren,positief,8.1,Geïnstalleerd,added,Trajectcontrole A10 (Wetteren) (estimate),man-est-a010-wetteren-8-1-positief,fair,120,False,True,50.96470755,3.855611544,50.928012,3.955043,226,1.0,1.0,1.0,3,0.3,ref
+A011,Brugge,positief,5.5,Geïnstalleerd,added,Trajectcontrole A11 (Brugge) (estimate),man-est-a011-brugge-5-5-positief,good,120,False,True,51.293996,3.25111,51.306926,3.319878,3182,0.96,1.0,0.91,1,,ref
+A011,Brugge,negatief,4.5,Geïnstalleerd,added,Trajectcontrole A11 (Brugge) (estimate),man-est-a011-brugge-4-5-negatief,weak,120,False,True,51.26713,3.200725,51.292126,3.247304,3834,0.68,1.0,0.95,2,0.04,ref
+A011,Knokke Heist,negatief,3,Geïnstalleerd,added,Trajectcontrole A11 (Knokke Heist) (estimate),man-est-a011-knokke-heist-3-negatief,weak,120,False,True,51.302085,3.271285,51.287057,3.235765,3116,1.0,1.0,0.99,3,0.01,ref
+A011,Knokke Heist,positief,3.7,Geïnstalleerd,added,Trajectcontrole A11 (Knokke Heist) (estimate),man-est-a011-knokke-heist-3-7-positief,good,120,False,True,51.307235,3.317553,51.300124,3.266175,2892,1.0,1.0,0.99,1,,ref
+A012,Meise,negatief,3.4,Installatie bezig,added,Trajectcontrole A12 (Meise) (estimate),man-est-a012-meise-3-4-negatief,weak,120,False,False,50.94749124,4.31956953,50.977623,4.315609,2114,1.0,1.0,0.99,3,0.01,ref
+A012,Meise,positief,2.9,Installatie bezig,added,Trajectcontrole A12 (Meise) (estimate),man-est-a012-meise-2-9-positief,weak,120,False,False,50.94475705,4.323216266,50.921933,4.339442,900,1.0,0.0,0.96,2,0.01,ref
+A013,Antwerpen,positief,1.4,Geïnstalleerd,added,Trajectcontrole Koning Boudewijnsnelweg (A13) (Antwerpen) (estimate),man-est-a013-antwerpen-1-4-positief,good,100,False,True,51.2119242,4.4616172,51.210911,4.479305,654,1.0,1.0,0.88,1,,ref
+A013,Wommelgem,positief,5.4,Geïnstalleerd,added,Trajectcontrole A13 (Wommelgem) (estimate),man-est-a013-wommelgem-5-4-positief,good,120,False,True,51.2115029,4.5023064,51.201623,4.57608,2045,1.0,0.0,0.97,1,,ref
+A014,Gent,positief,2.1,Geïnstalleerd,skipped: already covered by Trajectcontrole A14 Gent,,,,,,,51.04078,3.778497198,,,,,,,,,
+A014,Lokeren,negatief,18,Geïnstalleerd,added,Trajectcontrole A14 (Lokeren) (estimate),man-est-a014-lokeren-18-negatief,fair,120,False,True,51.0862277,4.0195751,51.040287,3.776371,191,0.92,0.0,0.99,3,0.23,ref
+A014,Waregem,positief,10.05,Geïnstalleerd,added,Trajectcontrole A14 (Waregem) (estimate),man-est-a014-waregem-10-05-positief,good,120,False,True,50.85803069,3.403494091,50.811608,3.280219,277,1.0,1.0,1.0,4,0.32,ref
+A018,Gistel,negatief,13.9,Geïnstalleerd,skipped: already covered by Trajectcontrole E40: Nieuwpoort-Torhout,,,,,,,51.15852,2.935187,,,,,,,,,
+N003,Sint-Truiden,beide,3,Geïnstalleerd,added,Trajectcontrole Luikersteenweg (N3) (Sint-Truiden) (estimate),man-est-n003-sint-truiden-3-beide,weak,70,True,True,50.79288833,5.221259274,50.774549,5.252526,5862,1.0,1.0,1.0,3,0.04,ref
+N005,Sint-Genesius-Rode,positief,0.8,Geïnstalleerd,added,Trajectcontrole Waterloose Steenweg - Chaussée de Waterloo (N5) (Sint-Genesius-Rode) (estimate),man-est-n005-sint-genesius-rode-0-8-positief,good,70,True,True,50.766708,4.382567,50.759591,4.384457,10,1.0,1.0,1.0,2,1.67,ref
+N008,Dilbeek,beide,0.7,Geïnstalleerd,added,Trajectcontrole Ninoofsesteenweg (N8) (Dilbeek) (estimate),man-est-n008-dilbeek-0-7-beide,good,70,True,True,50.84227384,4.243808821,50.843103,4.253549,11,1.0,1.0,0.99,2,1.06,ref
+N008,Lennik,beide,1.78,Geïnstalleerd,skipped: already covered by Trajectcontrole Ninoofsesteenweg (N8) (Dilbeek),,,,,,,50.83639047,4.170699086,,,,,,,,,
+N008,Wevelgem,beide,2.15,Geïnstalleerd,added,Trajectcontrole Menenstraat (N8) (Wevelgem) (estimate),man-est-n008-wevelgem-2-15-beide,good,50,True,True,50.807231,3.177211,50.801088,3.148599,2393,1.0,1.0,0.99,2,0.31,ref
+N009,De Haan,beide,2.2,Geïnstalleerd,added,Trajectcontrole Brugse Baan (N9) (De Haan) (estimate),man-est-n009-de-haan-2-2-beide,weak,70,True,True,51.230399,3.038801,51.23443,3.069067,5124,1.0,1.0,0.98,2,0.01,ref
+N009,De Haan,beide,2.7,Installatie bezig,added,Trajectcontrole Oostendse Steenweg (N9) (De Haan) (estimate),man-est-n009-de-haan-2-7-beide,fair,70,True,False,51.248253,3.126861,51.238191,3.093672,5275,1.0,1.0,0.95,2,0.19,ref
+N009,Lievegem,beide,2.3,Geïnstalleerd,added,Trajectcontrole N9 (Lievegem) (estimate),man-est-n009-lievegem-2-3-beide,good,70,True,True,51.1086982,3.6154231,51.095688,3.641016,340,1.0,0.0,1.0,3,0.31,ref
+N012,Beerse,beide,3.7,Geïnstalleerd,added,Trajectcontrole Antwerpseweg (N12) (Beerse) (estimate),man-est-n012-beerse-3-7-beide,good,70,True,True,51.306915,4.831993,51.301719,4.780521,445,1.0,1.0,0.98,2,0.34,ref
+N018,Balen,beide,2.85,Geïnstalleerd,skipped: road not found in OSM,,,,,,,51.1661161,5.177041,,,,,,,,,
+N018,Dessel,beide,1.3,Geïnstalleerd,added,Trajectcontrole Turnhoutsebaan (N18) (Dessel) (estimate),man-est-n018-dessel-1-3-beide,good,70,True,True,51.2555522,5.1028408,51.246443,5.109275,1187,1.0,1.0,0.85,2,0.76,ref
+N019,Geel,beide,2.5,Geïnstalleerd,added,Trajectcontrole Grotesteenweg (N19) (Geel) (estimate),man-est-n019-geel-2-5-beide,weak,70,True,True,51.1261069,4.9413384,51.103841,4.944201,413,1.0,0.47,0.99,3,0.1,ref
+N019,Herselt,beide,3.3,Geïnstalleerd,added,Trajectcontrole Westerlosesteenweg (N19) (Herselt) (estimate),man-est-n019-herselt-3-3-beide,good,70,True,True,51.0576726,4.8869095,51.079003,4.914138,475,1.0,1.0,0.92,2,0.74,ref
+N019,Turnhout,beide,2.8,Geïnstalleerd,skipped: cameras already mapped in OSM by hand,,,,,,,51.256154,4.962067,,,,,,,,,
+N019,Turnhout,beide,3.32,Geïnstalleerd,skipped: cameras already mapped in OSM by hand,,,,,,,51.30966998,4.948832383,,,,,,,,,
+N028,Ninove,beide,,Geïnstalleerd,skipped: no section length in the source,,,,,,,50.80588472,4.056964053,,,,,,,,,
+N029,Bekkevoort,beide,2.5,Geïnstalleerd,added,Trajectcontrole Eugeen Coolsstraat (N29) (Bekkevoort) (estimate),man-est-n029-bekkevoort-2-5-beide,fair,70,True,True,50.928605,4.986826,50.911421,4.978589,393,1.0,0.0,0.8,3,0.25,ref
+N029,Beringen,beide,3.341,Geïnstalleerd,added,Trajectcontrole Diestersesteenweg (N29) (Beringen) (estimate),man-est-n029-beringen-3-341-beide,good,70,True,True,51.03729254,5.168031009,51.016804,5.134228,4431,1.0,0.45,0.98,2,0.41,ref
+N029,Kortenaken,beide,1.7,Geïnstalleerd,added,Trajectcontrole Tiensesteenweg (N29) (Kortenaken) (estimate),man-est-n029-kortenaken-1-7-beide,good,70,True,True,50.865848,4.957652,50.851375,4.950811,550,0.97,1.0,0.99,2,0.43,ref
+N029,Tienen,beide,0.95,Geïnstalleerd,added,Trajectcontrole Invalsweg (N29) (Tienen) (estimate),man-est-n029-tienen-0-95-beide,good,90,True,True,50.7851006,4.9242345,50.791577,4.928196,605,1.0,1.0,0.81,1,,ref
+N032,Torhout,beide,4.5,Installatie bezig,added,Trajectcontrole Bruggestraat (N32) (Torhout) (estimate),man-est-n032-torhout-4-5-beide,good,70,True,False,51.0766107,3.1109207,51.11085,3.141275,4033,1.0,0.48,0.97,1,,ref
+N035,Diksmuide,beide,4.17,Geïnstalleerd,added,Trajectcontrole Veurnestraat (N35) (Diksmuide) (estimate),man-est-n035-diksmuide-4-17-beide,good,70,True,True,51.07358,2.786547,51.073231,2.730698,496,0.99,0.28,0.94,2,0.32,ref
+N035,Diksmuide,beide,1.3,Geïnstalleerd,added,Trajectcontrole Esenweg (N35) (Diksmuide) (estimate),man-est-n035-diksmuide-1-3-beide,good,50,True,True,51.02739109,2.893359742,51.025398,2.908499,9,1.0,0.51,0.83,2,0.7,ref
+N035,Diksmuide,beide,4.65,Geïnstalleerd,added,Trajectcontrole Pervijzestraat (N35) (Diksmuide) (estimate),man-est-n035-diksmuide-4-65-beide,good,70,True,True,51.06853321,2.793344049,51.037299,2.830197,2735,1.0,0.63,0.93,3,0.5,ref
+N035,Koolskamp,beide,1.9,Geïnstalleerd,added,Trajectcontrole Lichterveldsestraat (N35) (Koolskamp) (estimate),man-est-n035-koolskamp-1-9-beide,good,70,True,True,51.006797,3.178217,51.001213,3.203952,3909,1.0,1.0,1.0,2,0.51,ref
+N036,Anzegem,beide,0.8,Geïnstalleerd,added,Trajectcontrole Peter Benoitstraat (N36) (Anzegem) (estimate),man-est-n036-anzegem-0-8-beide,good,50,True,True,50.83417134,3.407356243,50.839081,3.400015,1877,1.0,0.68,0.94,2,0.46,ref
+N038,Ieper,beide,4.8,Geïnstalleerd,added,Trajectcontrole Noorderring (N38) (Ieper) (estimate),man-est-n038-ieper-4-8-beide,weak,90,True,True,50.8517414,2.8173314,50.868533,2.868577,753,0.91,1.0,0.84,2,0.04,ref
+N045,Denderleeuw,beide,4.4,Geïnstalleerd,added,Trajectcontrole Expresweg (N45) (Denderleeuw) (estimate),man-est-n045-denderleeuw-4-4-beide,fair,90,True,True,50.8755489,4.0305914,50.915082,4.032014,152,0.91,0.96,1.0,12,0.24,all major roads
+N046,Oudenaarde,beide,1.5,Geïnstalleerd,added,Trajectcontrole Weldenstraat (N46) (Oudenaarde) (estimate),man-est-n046-oudenaarde-1-5-beide,fair,70,True,True,50.8845438,3.6851576,50.876196,3.668544,3730,0.0,1.0,0.99,1,,ref
+N046,Oudenaarde,beide,4.5,Geïnstalleerd,added,Trajectcontrole Aalststraat (N46) (Oudenaarde) (estimate),man-est-n046-oudenaarde-4-5-beide,fair,50,True,True,50.8355055,3.6091598,50.866403,3.647383,2766,0.87,0.14,0.97,1,,ref
+N048,Brakel,beide,,Geïnstalleerd,skipped: no section length in the source,,,,,,,50.98068105,3.873577764,,,,,,,,,
+N050,Kortrijk,beide,2.1,Geïnstalleerd,added,Trajectcontrole Doornikserijksweg (N50) (Kortrijk) (estimate),man-est-n050-kortrijk-2-1-beide,fair,70,True,True,50.781313,3.301048,50.763727,3.3104,1555,1.0,1.0,0.98,2,0.17,ref
+N050,Oostkamp,beide,,Installatie bezig,skipped: no section length in the source,,,,,,,51.17605697,3.233354538,,,,,,,,,
+N069,Tongeren,beide,4,Geïnstalleerd,added,Trajectcontrole Romeinse Kassei (N69) (Tongeren) (estimate),man-est-n069-tongeren-4-beide,weak,70,True,True,50.7649906,5.4291698,50.744902,5.381957,2727,1.0,1.0,1.0,2,0.04,ref
+N073,Hechtel-Eksel,beide,0.85,Geïnstalleerd,added,Trajectcontrole Peerderbaan (N73) (Hechtel-Eksel) (estimate),man-est-n073-hechtel-eksel-0-85-beide,fair,70,True,True,51.12655716,5.38270493,51.127264,5.390146,163,1.0,1.0,0.62,2,0.2,ref
+N076,Bree,beide,4.4,Geïnstalleerd,added,Trajectcontrole Meeuwerkiezel (N76) (Bree) (estimate),man-est-n076-bree-4-4-beide,good,70,True,True,51.1341428,5.5857407,51.10698,5.546433,492,1.0,0.59,0.93,3,0.75,ref
+N076,Meeuwen-Gruitrode,beide,1.6,Geïnstalleerd,added,Trajectcontrole Genkerbaan (N76) (Meeuwen-Gruitrode) (estimate),man-est-n076-meeuwen-gruitrode-1-6-beide,good,70,True,True,51.0845647,5.5269991,51.070411,5.524549,4182,1.0,0.19,0.99,2,0.74,ref
+N077,Lanaken,beide,3.55,Geïnstalleerd,added,Trajectcontrole Maastrichterweg (N77) (Lanaken) (estimate),man-est-n077-lanaken-3-55-beide,good,70,True,True,50.89759201,5.645201135,50.919066,5.609518,2687,0.96,0.41,0.97,1,,ref
+N078,Kinrooi,beide,2.05,Geïnstalleerd,added,Trajectcontrole Venlosesteenweg (N78) (Kinrooi) (estimate),man-est-n078-kinrooi-2-05-beide,good,70,True,True,51.1209009,5.8009561,51.105837,5.79749,1341,1.0,1.0,0.83,2,0.4,ref
+N115,Brecht,beide,3.4,Geïnstalleerd,skipped: cameras already mapped in OSM by hand,,,,,,,51.316968,4.586739,,,,,,,,,
+N117,Essen,beide,4,Geïnstalleerd,added,Trajectcontrole Mertensdreef (N117) (Essen) (estimate),man-est-n117-essen-4-beide,good,70,True,True,51.4252785,4.4864138,51.457214,4.47477,743,1.0,0.0,0.91,2,0.99,ref
+N118,Ravels,beide,0.6,Geïnstalleerd,skipped: already covered by Trajectcontrole Retiebaan / Stenehei / Geelsebaan (N118) (Dessel),,,,,,,51.20832996,5.038993614,,,,,,,,,
+N118,Retie,beide,2.57,Geïnstalleerd,added,Trajectcontrole Geelsebaan (N118) (Retie) (estimate),man-est-n118-retie-2-57-beide,weak,70,True,True,51.23912102,5.069240126,51.261182,5.079207,1188,1.0,1.0,0.99,3,0.06,ref
+N124,Merksplas,beide,3.3,Geïnstalleerd,added,Trajectcontrole Heizijde (N124) (Merksplas) (estimate),man-est-n124-merksplas-3-3-beide,good,70,True,True,51.336297,4.912593,51.351663,4.870532,3370,1.0,0.0,1.0,1,,ref
+N127,Diest,beide,1.2,Geïnstalleerd,added,Trajectcontrole Turnhoutsebaan (N127) (Diest) (estimate),man-est-n127-diest-1-2-beide,good,50,True,True,50.998652,5.031544,51.007327,5.025885,3215,1.0,1.0,0.87,1,,ref
+N127,Laakdal,beide,0.5,Geïnstalleerd,added,Trajectcontrole Diestsebaan (N127) (Laakdal) (estimate),man-est-n127-laakdal-0-5-beide,good,50,True,True,51.064906,4.9907913,51.068586,4.988166,415,1.0,1.0,0.9,2,0.71,ref
+N133,Kalmthout,beide,3,Geïnstalleerd,added,Trajectcontrole Wuustwezelsteenweg (N133) (Kalmthout) (estimate),man-est-n133-kalmthout-3-beide,weak,70,True,True,51.41539726,4.526558446,51.436668,4.507792,2482,0.62,0.67,0.9,2,0.06,ref
+N139,Arendonk,beide,1,Geïnstalleerd,skipped: road not found in OSM,,,,,,,51.317567,5.067375,,,,,,,,,
+N139,Arendonk,beide,1.7,Geïnstalleerd,added,Trajectcontrole Wampenberg (N139) (Arendonk) (estimate),man-est-n139-arendonk-1-7-beide,fair,50,True,True,51.32976183,5.095208033,51.321879,5.074955,287,1.0,0.1,0.98,2,0.21,ref
+N141,Leopoldsburg,beide,1.3,Geïnstalleerd,added,Trajectcontrole Heppensesteenweg (N141) (Leopoldsburg) (estimate),man-est-n141-leopoldsburg-1-3-beide,good,70,True,True,51.10508433,5.183365141,51.106739,5.200768,2019,1.0,1.0,0.95,2,0.61,ref
+N152,Westerlo,beide,7.28,Geïnstalleerd,added,Trajectcontrole Zoerlering (N152) (Westerlo) (estimate),man-est-n152-westerlo-7-28-beide,good,70,True,True,51.0898095,4.8689681,51.153116,4.85266,139,0.77,0.04,0.98,27,0.11,all major roads
+N229,Rotselaar,beide,2.59,Geïnstalleerd,added,Trajectcontrole Provinciebaan (N229) (Rotselaar) (estimate),man-est-n229-rotselaar-2-59-beide,fair,70,True,True,50.96626176,4.693957972,50.948583,4.716296,542,0.59,0.83,0.97,1,,ref
+N258,Scherpenheuvel-Zichem,beide,2.4,Geïnstalleerd,added,Trajectcontrole Schransstraat (N258) (Scherpenheuvel-Zichem) (estimate),man-est-n258-scherpenheuvel-zichem-2-4-beide,good,70,True,True,50.975962,4.9298231,50.958089,4.930522,1406,1.0,0.62,0.83,1,,ref
+N308,Poperinge,beide,4.3,Geïnstalleerd,added,Trajectcontrole Provenseweg (N308) (Poperinge) (estimate),man-est-n308-poperinge-4-3-beide,good,70,True,True,50.8585379,2.7001847,50.88736,2.659974,3109,1.0,0.47,0.99,1,,ref
+N309,Zedelgem,beide,,Installatie bezig,skipped: no section length in the source,,,,,,,51.15506061,3.18797623,,,,,,,,,
+N313,Staden,beide,3.55,Geïnstalleerd,added,Trajectcontrole Provinciebaan (N313) (Staden) (estimate),man-est-n313-staden-3-55-beide,good,70,True,True,50.9350784,3.0177475,50.956382,3.049399,1614,1.0,1.0,0.91,2,0.78,ref
+N313,Staden,beide,0.9,Geïnstalleerd,added,Trajectcontrole Provinciebaan (N313) (Staden) (estimate),man-est-n313-staden-0-9-beide,good,70,True,True,50.9359965,3.0191222,50.941971,3.027992,1534,1.0,1.0,1.0,2,0.69,ref
+N327,Dentergem,beide,2.33,Geïnstalleerd,added,Trajectcontrole Wakkensesteenweg (N327) (Dentergem) (estimate),man-est-n327-dentergem-2-33-beide,good,70,True,True,50.9654061,3.3612455,50.981785,3.343496,1885,1.0,1.0,0.95,2,0.48,ref
+N331,Ieper,beide,4.8,Geïnstalleerd,added,Trajectcontrole Kemmelseweg (N331) (Ieper) (estimate),man-est-n331-ieper-4-8-beide,good,70,True,True,50.8216249,2.8662616,50.787036,2.836191,537,1.0,0.51,0.91,1,,ref
+N336,Heuvelland,beide,4,Geïnstalleerd,added,Trajectcontrole Rijselstraat (N336) (Heuvelland) (estimate),man-est-n336-heuvelland-4-beide,fair,70,True,True,50.7678609,2.930138,50.796216,2.899447,2077,0.62,1.0,0.96,1,,ref
+N363,Diksmuide,beide,5.74,Geïnstalleerd,added,Trajectcontrole Wijnendalestraat (N363) (Diksmuide) (estimate),man-est-n363-diksmuide-5-74-beide,good,70,True,True,51.0599059,2.8962862,51.07241,2.974885,680,1.0,0.58,0.99,1,,ref
+N363,Ichtegem,beide,,Installatie bezig,skipped: no section length in the source,,,,,,,51.07986912,3.022258717,,,,,,,,,
+N367,Gistel,beide,,Installatie bezig,skipped: no section length in the source,,,,,,,51.138839,2.924635,,,,,,,,,
+N367,Oudenburg,beide,1,Geïnstalleerd,added,Trajectcontrole Gistelsesteenweg (N367) (Oudenburg) (estimate),man-est-n367-oudenburg-1-beide,good,50,True,True,51.164425,3.013768,51.16045,3.001812,1573,1.0,1.0,0.94,2,0.76,ref
+N368,Oostkamp Beernem,beide,,Installatie bezig,skipped: no section length in the source,,,,,,,51.127116,3.299772,,,,,,,,,
+N368,Oudenburg,beide,1.3,Geïnstalleerd,added,Trajectcontrole Westkerksestraat (N368) (Oudenburg) (estimate),man-est-n368-oudenburg-1-3-beide,fair,70,True,True,51.167914,3.013478,51.178214,3.005477,242,0.57,1.0,0.98,1,,ref
+N368,Zedelgem,beide,3.3,Geïnstalleerd,added,Trajectcontrole Brugsestraat (N368) (Zedelgem) (estimate),man-est-n368-zedelgem-3-3-beide,good,70,True,True,51.1210785,3.1035076,51.12875,3.148553,5056,1.0,1.0,0.99,2,1.33,ref
+N369,Diksmuide,beide,4.11,Geïnstalleerd,added,Trajectcontrole Iepersteenweg (N369) (Diksmuide) (estimate),man-est-n369-diksmuide-4-11-beide,weak,50,True,True,50.991332,2.870267,51.0274,2.863918,234,0.73,0.15,0.98,2,0.11,ref
+N369,Diksmuide,beide,1.6,Geïnstalleerd,added,Trajectcontrole Woumenweg (N369) (Diksmuide) (estimate),man-est-n369-diksmuide-1-6-beide,good,50,True,True,51.00653779,2.8698943,50.992359,2.870168,3659,1.0,0.68,0.99,2,0.63,ref
+N376,Brugge,beide,1.4,Geïnstalleerd,added,Trajectcontrole Havenstraat (N376) (Brugge) (estimate),man-est-n376-brugge-1-4-beide,good,50,True,True,51.2236318,3.2271585,51.2355,3.231764,1435,0.92,0.01,0.97,1,,ref
+N382,Anzegem,beide,1.2,Geïnstalleerd,added,Trajectcontrole Bevrijdingslaan (N382) (Anzegem) (estimate),man-est-n382-anzegem-1-2-beide,fair,70,True,True,50.82498068,3.49135697,50.815894,3.492326,3142,0.66,1.0,0.84,2,0.6,ref
+N382,Anzegem,beide,0.55,Geïnstalleerd,added,Trajectcontrole Bevrijdingslaan (N382) (Anzegem) (estimate),man-est-n382-anzegem-0-55-beide,good,50,True,True,50.81203807,3.493984136,50.815955,3.492293,3149,1.0,1.0,0.82,1,,ref
+N399,Meulebeke,beide,,Installatie bezig,skipped: no section length in the source,,,,,,,50.95666754,3.289584984,,,,,,,,,
+N403,Sint-Niklaas,beide,1.65,Geïnstalleerd,added,Trajectcontrole Plezantstraat (N403) (Sint-Niklaas) (estimate),man-est-n403-sint-niklaas-1-65-beide,good,50,True,True,51.16826637,4.131785978,51.175415,4.114296,1970,1.0,0.4,0.88,1,,ref
+N405,Ninove,beide,2.3,Geïnstalleerd,added,Trajectcontrole Steenweg / Aalstersesteenweg (N405) (Ninove) (estimate),man-est-n405-ninove-2-3-beide,weak,50,True,True,50.8688743,4.0565652,50.887898,4.063111,1892,1.0,0.0,0.94,6,0.03,all major roads
+N415,Brakel,beide,6.5,Geïnstalleerd,added,Trajectcontrole Gentsestraat (N415) (Brakel) (estimate),man-est-n415-brakel-6-5-beide,good,70,True,True,50.8140312,3.7356168,50.869481,3.734603,5656,1.0,0.53,0.95,1,,ref
+N419,Zwijndrecht,beide,1.4,Geïnstalleerd,added,Trajectcontrole Krijgsbaan (N419) (Zwijndrecht) (estimate),man-est-n419-zwijndrecht-1-4-beide,good,70,True,True,51.215226,4.3097715,51.204764,4.317022,3541,1.0,1.0,0.91,1,,ref
+N434,Eeklo,beide,4.55,Geïnstalleerd,skipped: road not found in OSM,,,,,,,51.20445687,3.572238915,,,,,,,,,
+N437,Waregem,beide,,Installatie bezig,skipped: no section length in the source,,,,,,,50.89204953,3.451097216,,,,,,,,,
+N444,Merelbeke,beide,1.56,Geïnstalleerd,added,Trajectcontrole Hundelgemsesteenweg (N444) (Merelbeke) (estimate),man-est-n444-merelbeke-1-56-beide,good,70,True,True,50.982745,3.745368,50.97053,3.735378,3673,1.0,1.0,0.98,2,1.0,ref
+N445,Laarne,beide,,Geïnstalleerd,skipped: no section length in the source,,,,,,,51.04305745,3.879383054,,,,,,,,,
+N448,Evergem,beide,,Geïnstalleerd,skipped: no section length in the source,,,,,,,51.18119357,3.734667325,,,,,,,,,
+N449,Lochristi,beide,2.7,Geïnstalleerd,added,Trajectcontrole Dam (N449) (Lochristi) (estimate),man-est-n449-lochristi-2-7-beide,good,70,True,True,51.13920549,3.866651112,51.161699,3.861136,3523,1.0,0.36,0.94,2,1.07,ref
+N449,Lochristi,beide,1.6,Geïnstalleerd,added,Trajectcontrole Slagmanstraat (N449) (Lochristi) (estimate),man-est-n449-lochristi-1-6-beide,good,70,True,True,51.1058813,3.868854051,51.119701,3.863218,1799,1.0,1.0,0.99,1,,ref
+N453,Wortegem-Petegem,beide,0.7,Geïnstalleerd,added,Trajectcontrole Kortrijkstraat (N453) (Wortegem-Petegem) (estimate),man-est-n453-wortegem-petegem-0-7-beide,weak,70,True,True,50.83339952,3.562980071,50.829565,3.555675,1787,1.0,1.0,0.95,2,0.04,ref
+N456,Evergem,beide,4.9,Geïnstalleerd,added,Trajectcontrole Zwaantje (N456) (Evergem) (estimate),man-est-n456-evergem-4-9-beide,good,70,True,True,51.1442059,3.6738876,51.182446,3.650282,3588,1.0,0.26,0.93,2,0.67,ref
+N456,Kaprijke,beide,5.5,Geïnstalleerd,added,Trajectcontrole Molenstraat (N456) (Kaprijke) (estimate),man-est-n456-kaprijke-5-5-beide,weak,70,True,True,51.2249223,3.6187773,51.272558,3.623082,2314,1.0,0.51,0.96,3,0.02,ref
+N458,Evergem,beide,0.7,Geïnstalleerd,added,Trajectcontrole Noordlaan (N458) (Evergem) (estimate),man-est-n458-evergem-0-7-beide,good,70,True,True,51.153132,3.73465,51.147732,3.732181,889,1.0,0.95,0.89,2,0.47,ref
+N459,Kruisem,beide,6.7,Geïnstalleerd,added,Trajectcontrole Oudenaardsesteenweg (N459) (Kruisem) (estimate),man-est-n459-kruisem-6-7-beide,good,70,True,True,50.8977568,3.5319148,50.853738,3.593476,2051,1.0,0.35,0.97,1,,ref
+N460,Aalst,beide,3,Geïnstalleerd,added,Trajectcontrole Hoogstraat (N460) (Aalst) (estimate),man-est-n460-aalst-3-beide,fair,70,True,True,50.90021368,4.004394293,50.882807,3.97648,2741,0.0,0.28,0.92,1,,ref
+N460,Idegem,beide,1.45,Geïnstalleerd,added,Trajectcontrole Aalstsesteenweg (N460) (Idegem) (estimate),man-est-n460-idegem-1-45-beide,fair,70,True,True,50.811741,3.930648,50.805024,3.914571,2961,1.0,1.0,0.93,2,0.18,ref
+N461,Aalter,beide,,Geïnstalleerd,skipped: no section length in the source,,,,,,,51.13533331,3.424752837,,,,,,,,,
+N493,Geraardsbergen,beide,3.94,Geïnstalleerd,added,Trajectcontrole Oudenaardsestraat (N493) (Geraardsbergen) (estimate),man-est-n493-geraardsbergen-3-94-beide,good,70,True,True,50.77499654,3.857176792,50.777827,3.805917,3659,1.0,0.95,0.92,1,,ref
+N495,Geraardsbergen,beide,7.4,Geïnstalleerd,added,Trajectcontrole Edingseweg (N495) (Geraardsbergen) (estimate),man-est-n495-geraardsbergen-7-4-beide,fair,70,True,True,50.739406,3.9479483,50.703738,4.030248,1788,0.0,0.1,0.95,1,,ref
+N496,Geraardsbergen,beide,,Geïnstalleerd,skipped: no section length in the source,,,,,,,50.76787181,3.878915433,,,,,,,,,
+N627,Voeren,beide,0.97,Geïnstalleerd,added,Trajectcontrole Batticestraat (N627) (Voeren) (estimate),man-est-n627-voeren-0-97-beide,good,50,True,True,50.75622816,5.726031756,50.764391,5.721219,2154,1.0,0.9,1.0,2,1.19,ref
+N712,Lommel,beide,0.957,Installatie bezig,added,Trajectcontrole Norbert Neeckxlaan (N712) (Lommel) (estimate),man-est-n712-lommel-0-957-beide,weak,50,True,False,51.22368966,5.33708904,51.226561,5.323577,3000,1.0,1.0,1.0,3,0.15,ref
+N715,Hechtel-Eksel,beide,7.85,Geïnstalleerd,added,Trajectcontrole Lommelsebaan (N715) (Hechtel-Eksel) (estimate),man-est-n715-hechtel-eksel-7-85-beide,fair,70,True,True,51.1298624,5.3663955,51.200355,5.363044,1569,1.0,0.12,1.0,2,0.19,ref
+N716,Herk-De-Stad,beide,1.8,Geïnstalleerd,added,Trajectcontrole Sint-Truidersteenweg (N716) (Herk-De-Stad) (estimate),man-est-n716-herk-de-stad-1-8-beide,weak,70,True,True,50.915581,5.1764707,50.931156,5.170321,5257,1.0,1.0,0.99,3,0.07,ref
+N719,Peer,beide,7.4,Geïnstalleerd,added,Trajectcontrole Kazernelaan (N719) (Peer) (estimate),man-est-n719-peer-7-4-beide,good,70,True,True,51.0692452,5.4210129,51.097273,5.514072,2724,1.0,0.11,0.97,1,,ref
+N721,Bree,beide,3.9,Geïnstalleerd,added,Trajectcontrole Molenweg (N721) (Bree) (estimate),man-est-n721-bree-3-9-beide,good,70,True,True,51.1010208,5.6950731,51.116463,5.650908,4959,1.0,0.0,0.9,1,,ref
+N722,Alken,beide,5.01,Geïnstalleerd,added,Trajectcontrole Steenweg (N722) (Alken) (estimate),man-est-n722-alken-5-01-beide,good,70,True,True,50.888772,5.28978,50.858345,5.24211,490,0.99,0.8,0.95,1,,ref
+N726,Genk,beide,2.75,Geïnstalleerd,added,Trajectcontrole Wagemanskeel (N726) (Genk) (estimate),man-est-n726-genk-2-75-beide,good,70,True,True,50.9804573,5.4317084,50.996218,5.457129,3153,1.0,1.0,0.91,2,1.04,ref
+N729,Hasselt,beide,2.3,Geïnstalleerd,added,Trajectcontrole Stokrooieweg (N729) (Hasselt) (estimate),man-est-n729-hasselt-2-3-beide,fair,70,True,True,50.9660481,5.2736235,50.983098,5.274934,5710,0.77,0.67,0.83,1,,ref
+N744,Zutendaal,beide,2.2,Installatie bezig,added,Trajectcontrole Noordlaan (N744) (Zutendaal) (estimate),man-est-n744-zutendaal-2-2-beide,good,70,True,False,50.95412967,5.557758676,50.970421,5.552335,2674,0.95,0.53,0.84,1,,ref
+N745,Bilzen,beide,2,Geïnstalleerd,added,Trajectcontrole Riemsterweg (N745) (Bilzen) (estimate),man-est-n745-bilzen-2-beide,good,70,True,True,50.8363595,5.5567614,50.828367,5.578487,2704,1.0,0.38,0.88,1,,ref
+N746,Lommel,beide,4.1,Geïnstalleerd,added,Trajectcontrole Kerkhovensesteenweg (N746) (Lommel) (estimate),man-est-n746-lommel-4-1-beide,good,70,True,True,51.1682273,5.2778122,51.199845,5.30226,7,1.0,0.67,0.95,3,0.1,ref
+N747,Bocholt,beide,3.3,Installatie bezig,added,Trajectcontrole Steenweg op Kleine Brogel (N747) (Bocholt) (estimate),man-est-n747-bocholt-3-3-beide,good,70,True,False,51.19096783,5.508342607,51.176902,5.468136,5043,1.0,0.63,0.97,2,0.43,ref
+N747,Hechtel-Eksel,beide,0.5,Geïnstalleerd,added,Trajectcontrole Hoofdstraat (N747) (Hechtel-Eksel) (estimate),man-est-n747-hechtel-eksel-0-5-beide,fair,30,True,True,51.152325,5.39048,51.148701,5.387019,2395,0.7,0.8,0.94,2,0.94,ref
+N755,Gingelom,beide,1,Geïnstalleerd,added,Trajectcontrole Abdijstraat (N755) (Gingelom) (estimate),man-est-n755-gingelom-1-beide,weak,70,True,True,50.706295,5.153,50.705048,5.163375,1753,1.0,0.64,0.74,2,0.05,ref
+N757,Maaseik,beide,5.1,Geïnstalleerd,added,Trajectcontrole Kinrooiersteenweg (N757) (Maaseik) (estimate),man-est-n757-maaseik-5-1-beide,fair,70,True,True,51.112268,5.704176,51.07359,5.718875,4197,0.77,0.27,0.87,1,,ref
+N765,Gingelom,beide,1.8,Geïnstalleerd,added,Trajectcontrole Abdijstraat (N765) (Gingelom) (estimate),man-est-n765-gingelom-1-8-beide,fair,70,True,True,50.706295,5.153,50.705748,5.177487,799,0.76,0.35,0.96,1,,same name or ref as nearest road
+N775,Dilsen-Stokkem,beide,1.8,Geïnstalleerd,added,Trajectcontrole Fabrieksweg (N775) (Dilsen-Stokkem) (estimate),man-est-n775-dilsen-stokkem-1-8-beide,good,70,True,True,51.0462868,5.679837,51.03794,5.69635,78,1.0,0.0,0.82,4,0.95,all major roads
+N789,Gingelom,beide,4.6,Geïnstalleerd,added,Trajectcontrole Houtstraat (N789) (Gingelom) (estimate),man-est-n789-gingelom-4-6-beide,good,70,True,True,50.7386,5.21199,50.777682,5.206458,3908,1.0,0.14,0.95,1,,ref
+R000,Machelen,positief,2.85,Geïnstalleerd,skipped: already covered by Trajectcontrole R000 Machelen,,,,,,,50.906507,4.430933,,,,,,,,,
+R002,BERENDRECHT,negatief,11.8,Geïnstalleerd,added,Trajectcontrole R002 (BERENDRECHT) (estimate),man-est-r002-berendrecht-11-8-negatief,weak,70,False,True,51.31651,4.344057,51.253547,4.388516,1453,0.81,0.08,0.65,27,0.07,all major roads
+R002,BERENDRECHT,positief,11.8,Geïnstalleerd,added,Trajectcontrole Tijsmanstunnel-West (R002) (BERENDRECHT) (estimate),man-est-r002-berendrecht-11-8-positief,fair,100,False,True,51.304682,4.308399,51.264505,4.404379,191,0.56,0.0,0.68,31,0.27,all major roads
+R002,Beveren,negatief,1.9,Geïnstalleerd,added,Trajectcontrole R002 (Beveren) (estimate),man-est-r002-beveren-1-9-negatief,weak,100,False,True,51.270627,4.276976,51.281163,4.285962,1322,1.0,1.0,0.7,3,0.04,ref
+R004,Evergem,beide,3,Geïnstalleerd,added,Trajectcontrole Christoffel Columbuslaan (R004) (Evergem) (estimate),man-est-r004-evergem-3-beide,good,50,True,True,51.15096309,3.74392976,51.166592,3.771199,1898,1.0,1.0,0.86,2,0.44,same name or ref as nearest road
+R004,Zelzate,beide,0.5,Geïnstalleerd,added,Trajectcontrole Kanaalstraat (R004) (Zelzate) (estimate),man-est-r004-zelzate-0-5-beide,good,50,True,True,51.2009587,3.805103,51.200417,3.79813,510,1.0,1.0,0.98,1,,ref
+R013,Turnhout,beide,0.74,Geïnstalleerd,added,Trajectcontrole Noord-Brabantlaan (R013) (Turnhout) (estimate),man-est-r013-turnhout-0-74-beide,good,70,True,True,51.3378477,4.9478169,51.336816,4.954199,449,1.0,1.0,0.62,1,,ref
+R013,Turnhout,positief,3.79,Geïnstalleerd,added,Trajectcontrole Parklaan (R013) (Turnhout) (estimate),man-est-r013-turnhout-3-79-positief,good,70,False,True,51.314058,4.954594,51.337972,4.946805,81,1.0,0.32,0.72,3,0.71,ref
+R013,Turnhout,beide,3.05,Geïnstalleerd,added,Trajectcontrole Parklaan (R013) (Turnhout) (estimate),man-est-r013-turnhout-3-05-beide,good,70,True,True,51.3177783,4.9635505,51.314992,4.923298,74,1.0,0.92,0.92,3,0.41,ref
+R013,Turnhout,beide,2.41,Geïnstalleerd,added,Trajectcontrole Kempenlaan (R013) (Turnhout) (estimate),man-est-r013-turnhout-2-41-beide,good,70,True,True,51.31522237,4.922479111,51.334393,4.914638,76,1.0,0.22,0.91,3,0.04,ref
+R013,Turnhout,beide,8.91,Geïnstalleerd,added,Trajectcontrole Nassaulaan (R013) (Turnhout) (estimate),man-est-r013-turnhout-8-91-beide,good,70,True,True,51.333842,4.914019,51.309086,5.004939,11,0.76,0.2,0.77,15,0.14,all major roads
+R025,Aarschot,beide,1.6,Geïnstalleerd,added,Trajectcontrole Westelijke Ring (R025) (Aarschot) (estimate),man-est-r025-aarschot-1-6-beide,good,90,True,True,50.982173,4.811092,50.976617,4.82778,85,0.97,0.91,0.83,5,1.17,all major roads
+R031,Oostende,beide,1.1,Geïnstalleerd,added,Trajectcontrole Elisabethlaan (R031) (Oostende) (estimate),man-est-r031-oostende-1-1-beide,good,50,True,True,51.21574092,2.892067653,51.214173,2.907417,921,1.0,1.0,0.98,1,,ref
+A002,Halen,negatief,"8,2",flitspalen.be,skipped: already covered by Trajectcontrole OSM 16251379,,,,,,,50.96454212,5.087777515,,,,,,,,,
+A017,Roeselare,negatief,,flitspalen.be,skipped: no section length in the source,,,,,,,50.8933748,3.174998684,,,,,,,,,
+N174,Laakdal,beide,,flitspalen.be,skipped: no section length in the source,,,,,,,51.10470601,5.019684501,,,,,,,,,
+N103,Mol,beide,,flitspalen.be,skipped: no section length in the source,,,,,,,51.18831066,5.121077329,,,,,,,,,
+N001,Mechelen,beide,,flitspalen.be,skipped: no section length in the source,,,,,,,51.05692812,4.462451503,,,,,,,,,
+N003,Sint-Truiden,beide,3,flitspalen.be,skipped: already covered by Trajectcontrole Luikersteenweg (N3) (Sint-Truiden) (estimate),,,,,,,50.77465625,5.252261627,,,,,,,,,
+N223,Lubbeek,beide,"3,55",flitspalen.be,added,Trajectcontrole Tiensesteenweg (N223) (Lubbeek) (estimate),man-est-n223-lubbeek-3-55-beide,fair,70,True,True,50.86427119,4.891285235,50.838826,4.916543,204,0.94,0.38,0.94,3,0.3,ref
+R023,Leuven,beide,,flitspalen.be,skipped: no section length in the source,,,,,,,50.88533365,4.710502653,,,,,,,,,
+N017,Dendermonde,beide,"1,35",flitspalen.be,added,Trajectcontrole Mechelsesteenweg (N17) (Dendermonde) (estimate),man-est-n017-dendermonde-1-35-beide,good,50,True,True,51.03716282,4.124435665,51.034026,4.112339,439,0.93,1.0,0.68,2,0.55,ref
+N077,Lanaken,beide,"3,55",flitspalen.be,skipped: already covered by Trajectcontrole Maastrichterweg (N77) (Lanaken) (estimate),,,,,,,50.9193003,5.609234789,,,,,,,,,
+R030,Brugge,beide,,flitspalen.be,skipped: no section length in the source,,,,,,,51.2201804,3.235289743,,,,,,,,,
+R001,Antwerpen,beide,,flitspalen.be,skipped: no section length in the source,,,,,,,51.19217071,4.426307973,,,,,,,,,
+R035,Waregem,beide,"0,7",flitspalen.be,added,Trajectcontrole Oosterlaan (R035) (Waregem) (estimate),man-est-r035-waregem-0-7-beide,weak,50,True,True,50.895945,3.43929,50.894937,3.430385,1704,1.0,1.0,0.91,2,0.0,ref
+N018,Oud-Turnhout,beide,"2,9",flitspalen.be,skipped: already covered by Trajectcontrole Nassaulaan (R013) (Turnhout) (estimate),,,,,,,51.31262662,4.993649507,,,,,,,,,
+N453,Wortegem-Petegem,beide,"0,7",flitspalen.be,skipped: already covered by Trajectcontrole Kortrijkstraat (N453) (Wortegem-Petegem) (estimate),,,,,,,50.82957113,3.555678834,,,,,,,,,
+R031,Oostende,beide,"0,6",flitspalen.be,added,Trajectcontrole Elisabethlaan (R031) (Oostende) (estimate),man-est-r031-oostende-0-6-beide,good,70,True,True,51.214363,2.915879,51.21457,2.924536,141,1.0,1.0,1.0,2,2.02,ref
+N743,Heers,beide,1,flitspalen.be,added,Trajectcontrole Bovelingenstraat (N743) (Heers) (estimate),man-est-n743-heers-1-beide,good,70,True,True,50.74162773,5.264117588,50.748648,5.271758,6654,1.0,1.0,0.95,1,,ref
+N032,Lichtervelde,beide,"2,1",flitspalen.be,added,Trajectcontrole Brugsebaan (N32) (Lichtervelde) (estimate),man-est-n032-lichtervelde-2-1-beide,fair,70,True,True,51.03126207,3.109716015,51.012703,3.114386,3723,1.0,0.42,0.99,2,0.18,ref
+N133,Kalmthout,beide,"1,6",flitspalen.be,skipped: already covered by Trajectcontrole Wuustwezelsteenweg (N133) (Kalmthout) (estimate),,,,,,,51.42913228,4.519789686,,,,,,,,,
+N009,Asse,beide,,flitspalen.be,skipped: no section length in the source,,,,,,,50.91984213,4.182296877,,,,,,,,,
+N014,Hoogstraten,beide,"4,9",flitspalen.be,added,Trajectcontrole Voort (N14) (Hoogstraten) (estimate),man-est-n014-hoogstraten-4-9-beide,good,70,True,True,51.46737816,4.795531955,51.431578,4.766968,6116,0.97,0.48,0.91,1,,ref
+N405,Denderleeuw,beide,"1,4",flitspalen.be,skipped: already covered by Trajectcontrole Steenweg / Aalstersesteenweg (N405) (Ninove) (estimate),,,,,,,50.87725816,4.060808452,,,,,,,,,
+N036,Anzegem,beide,"0,8",flitspalen.be,added,Trajectcontrole Klijtberg (N36) (Anzegem) (estimate),man-est-n036-anzegem-0-8-beide-2,fair,70,True,True,50.83026784,3.41626066,50.824243,3.422615,3984,1.0,0.0,1.0,2,0.19,ref
+N614,Herstappe,beide,"4,1",flitspalen.be,skipped: road not found in OSM,,,,,,,50.72288435,5.416459516,,,,,,,,,
+N758,Tongeren,beide,"0,7",flitspalen.be,added,Trajectcontrole Elderenstraat (N758) (Tongeren) (estimate),man-est-n758-tongeren-0-7-beide,weak,50,True,True,50.81112736,5.504677723,50.816166,5.510769,1085,1.0,1.0,1.0,2,0.0,ref
+N078,Dilsen-Stokkem,beide,"10,3",flitspalen.be,added,Trajectcontrole Steenweg (N78) (Dilsen-Stokkem) (estimate),man-est-n078-dilsen-stokkem-10-3-beide,weak,70,True,True,50.9316217,5.6892982,51.017261,5.725927,1511,0.87,0.05,0.96,2,0.1,ref
+N754,Wellen,beide,1,flitspalen.be,added,Trajectcontrole Vloeiherkstraat (N754) (Wellen) (estimate),man-est-n754-wellen-1-beide,weak,50,True,True,50.84143278,5.330437973,50.845991,5.320557,4688,1.0,0.0,0.86,2,0.05,ref
+N042,Geraardsbergen,beide,"1,86",flitspalen.be,added,Trajectcontrole Groteweg (N42) (Geraardsbergen) (estimate),man-est-n042-geraardsbergen-1-86-beide,good,50,True,True,50.750414,3.844976,50.762741,3.861519,1397,0.96,1.0,0.97,2,0.35,ref
+N123,Retie,beide,"3,163",flitspalen.be,added,Trajectcontrole Retiesebaan (N123) (Retie) (estimate),man-est-n123-retie-3-163-beide,good,70,True,True,51.25605598,5.0312248,51.244248,4.991171,3028,1.0,1.0,0.97,2,0.49,ref
+N039,Koksijde,beide,"3,1",flitspalen.be,added,Trajectcontrole Veurnekeiweg (N39) (Koksijde) (estimate),man-est-n039-koksijde-3-1-beide,good,70,True,True,51.10051332,2.691975763,51.081386,2.671099,3123,0.97,0.61,0.83,1,,ref
+A012,Antwerpen,positief,"3,5",flitspalen.be,added,Trajectcontrole A12 (Antwerpen) (estimate),man-est-a012-antwerpen-3-5-positief,fair,90,False,True,51.1602712,4.384244764,51.186984,4.401625,930,0.59,0.91,0.92,2,0.25,ref
+N020,Kortessem,beide,"0,75",flitspalen.be,added,Trajectcontrole Tongersesteenweg (N20) (Kortessem) (estimate),man-est-n020-kortessem-0-75-beide,fair,50,True,True,50.856761,5.387603,50.861462,5.381724,2961,1.0,0.09,0.89,2,0.2,ref
+N447,Melle,beide,1,flitspalen.be,skipped: already covered by Trajectcontrole R4,,,,,,,51.0280545,3.785816971,,,,,,,,,
+N008,Avelgem,beide,3,flitspalen.be,added,Trajectcontrole Oudenaardsesteenweg (N8) (Avelgem) (estimate),man-est-n008-avelgem-3-beide,fair,50,True,True,50.798087,3.500083,50.783956,3.466109,3151,0.84,1.0,0.95,3,0.73,ref
+N006,Sint-Pieters-Leeuw,beide,"0,8",flitspalen.be,added,Trajectcontrole Bergensesteenweg (N6) (Sint-Pieters-Leeuw) (estimate),man-est-n006-sint-pieters-leeuw-0-8-beide,good,30,True,True,50.8000894,4.2883815,50.807225,4.288926,111,0.94,1.0,0.99,2,0.14,ref
+N033,Oostende,beide,"2,1",flitspalen.be,added,Trajectcontrole Molenaarsstraat (N33) (Oostende) (estimate),man-est-n033-oostende-2-1-beide,good,50,True,True,51.211603,2.905796,51.19527,2.901456,1869,0.98,0.0,0.88,1,,ref
+N141,Ham,beide,"1,3",flitspalen.be,skipped: already covered by Trajectcontrole Heppensesteenweg (N141) (Leopoldsburg) (estimate),,,,,,,51.1068583,5.201202264,,,,,,,,,
+N049,Antwerpen,beide,"1,95",flitspalen.be,added,Trajectcontrole Charles de Costerlaan (N49) (Antwerpen) (estimate),man-est-n049-antwerpen-1-95-beide,weak,30,True,True,51.227306,4.384861,51.226671,4.412662,1167,0.99,0.0,0.99,2,0.06,same name or ref as nearest road
+N012,Turnhout,beide,"1,50",flitspalen.be,added,Trajectcontrole Steenweg op Ravels (N12) (Turnhout) (estimate),man-est-n012-turnhout-1-50-beide,fair,70,True,True,51.342624,4.973162,51.35106,4.983648,2881,0.73,1.0,0.79,1,,ref
+A003,Boutersem,negatief,"6,7",flitspalen.be,added,Trajectcontrole A3 (Boutersem) (estimate),man-est-a003-boutersem-6-7-negatief,weak,120,False,True,50.82715691,4.81236268,50.79708,4.8911,1055,1.0,0.0,0.96,3,0.0,ref
+N771,Dilsen-Stokkem,beide,"1,8",flitspalen.be,skipped: already covered by Trajectcontrole Fabrieksweg (N775) (Dilsen-Stokkem) (estimate),,,,,,,51.0378842,5.6958114,,,,,,,,,
+N118,Geel,beide,,flitspalen.be,skipped: no section length in the source,,,,,,,51.163726,5.002148479,,,,,,,,,
+N444,Gavere,beide,5,flitspalen.be,added,Trajectcontrole Hundelgemsesteenweg (N444) (Gavere) (estimate),man-est-n444-gavere-5-beide,good,70,True,True,50.93193751,3.732640906,50.974078,3.738034,3689,0.91,1.0,0.94,1,,ref
+N035,Torhout,beide,"1,4",flitspalen.be,added,Trajectcontrole Langenhoekstraat (N35) (Torhout) (estimate),man-est-n035-torhout-1-4-beide,good,70,True,True,51.02780701,3.087117672,51.027491,3.071114,1950,1.0,0.0,0.8,2,1.0,ref
+N029,Tienen,beide,,flitspalen.be,skipped: no section length in the source,,,,,,,50.81434417,4.93536741,,,,,,,,,
+A010,Merelbeke,negatief,"4,48",flitspalen.be,skipped: already covered by Trajectcontrole E40 (Gent),,,,,,,50.99848707,3.772893875,,,,,,,,,
+N010,Aarschot,beide,"3,33",flitspalen.be,added,Trajectcontrole Liersesteenweg (N10) (Aarschot) (estimate),man-est-n010-aarschot-3-33-beide,good,70,True,True,51.00036655,4.830313034,51.018594,4.796945,79,0.93,1.0,0.93,1,,ref
+A014,Kortrijk,negatief,,flitspalen.be,skipped: no section length in the source,,,,,,,50.80113264,3.254606189,,,,,,,,,
+N368,Oostkamp,beide,"1,2",flitspalen.be,added,Trajectcontrole Proosdijstraat (N368) (Oostkamp) (estimate),man-est-n368-oostkamp-1-2-beide,good,70,True,True,51.10167857,3.225178264,51.105922,3.239546,1175,1.0,1.0,0.92,2,1.39,ref
+N058,Wervik,beide,1,flitspalen.be,added,Trajectcontrole N58 (Wervik) (estimate),man-est-n058-wervik-1-beide,good,90,True,True,50.7934461,3.0253486,50.787869,3.013783,174,1.0,1.0,1.0,2,0.54,ref
+N719,Heusden-Zolder,beide,,flitspalen.be,skipped: no section length in the source,,,,,,,51.03505794,5.285848836,,,,,,,,,
+N485,Kruibeke,beide,3,flitspalen.be,added,Trajectcontrole Bergstraat (N485) (Kruibeke) (estimate),man-est-n485-kruibeke-3-beide,weak,50,True,True,51.1768839,4.2357122,51.152494,4.252412,2709,0.64,0.37,0.98,2,0.0,ref
+N132,Merksplas,beide,"6,6",flitspalen.be,added,Trajectcontrole Steenweg op Weelde (N132) (Merksplas) (estimate),man-est-n132-merksplas-6-6-beide,weak,70,True,True,51.3637382,4.8647816,51.391812,4.933746,3635,1.0,0.73,0.87,2,0.04,ref
+N415,Oosterzele,beide,4,flitspalen.be,added,Trajectcontrole Staatsbaan (N415) (Oosterzele) (estimate),man-est-n415-oosterzele-4-beide,good,70,True,True,50.91385687,3.727141029,50.932081,3.770165,3469,1.0,0.11,0.91,1,,ref
+N070,Lokeren,beide,"0,94",flitspalen.be,added,Trajectcontrole Gentse Steenweg (N70) (Lokeren) (estimate),man-est-n070-lokeren-0-94-beide,weak,50,True,True,51.10786572,3.904792433,51.110737,3.917303,2477,0.6,1.0,0.99,2,0.06,ref
+N050,Oostkamp,beide,"0,7",flitspalen.be,added,Trajectcontrole Kortrijksestraat (N50) (Oostkamp) (estimate),man-est-n050-oostkamp-0-7-beide,good,50,True,True,51.11310115,3.219467308,51.10782,3.221928,702,1.0,1.0,0.87,2,0.59,ref
+N748,Pelt,beide,"3,8",flitspalen.be,added,Trajectcontrole Peerderbaan (N748) (Pelt) (estimate),man-est-n748-pelt-3-8-beide,good,70,True,True,51.189527,5.4599241,51.218644,5.477102,5017,1.0,1.0,0.91,3,0.75,ref
+R025,Aarschot,beide,"1,60",flitspalen.be,skipped: already covered by Trajectcontrole Westelijke Ring (R025) (Aarschot) (estimate),,,,,,,50.978157,4.82555,,,,,,,,,
+N755,Gingelom,beide,"1,00",flitspalen.be,skipped: already covered by Trajectcontrole Abdijstraat (N755) (Gingelom) (estimate),,,,,,,50.704409,5.166835,,,,,,,,,
+N043,Kortrijk,beide,,flitspalen.be,skipped: no section length in the source,,,,,,,50.83783891,3.28422153,,,,,,,,,

@@ -43,6 +43,10 @@ python3 tools/zone-editor/zone_editor.py --port 9000 --no-browser
   unsaved changes.
 - **Save file** (or Ctrl+S) checks every zone, writes the CSV and keeps the previous version as
   `builtin-zones.csv.bak`. Zones are sorted by name, like the generator does.
+- **Estimates**: zones whose second camera is guessed (ids `man-est-`, see below) are drawn as
+  orange dashed lines and marked *estimate* in the list. The list filter shows all zones,
+  confirmed ones only or estimates only. Tick or untick **Estimate, not confirmed** in a zone to
+  change the flag; `(estimate)` is added to or removed from the name with it.
 - The layer button at the top right of the map switches to satellite imagery, handy for spotting
   camera poles and gantries.
 
@@ -61,6 +65,17 @@ it in OpenStreetMap.
 
 Phones pick up the edited list with the next app version (the built-in list is merged once per
 version), so bump `versionCode` when you ship a changed list.
+
+## Estimated zones
+
+`tools/zones/estimate_zones.py` adds zones for the AWV list entries (and zones listed on
+flitspalen.be) that could not be placed from OpenStreetMap: one camera is known, the other is put
+at the AWV section length along the road, on the side where an OSM camera is, the speed limit
+stays the same and the road continues. They carry `estimate=true` (a 12th CSV column, written only
+when true), `(estimate)` in the name and an id starting with `man-est-`, so a rebuild keeps them.
+The possible ends come from the *Estimate unplaced zones* workflow
+(`tools/zones/estimate-candidates.json`); `tools/zones/estimate-report.csv` lists the choice and a
+confidence (good, fair, weak) per zone.
 
 ## Tests
 

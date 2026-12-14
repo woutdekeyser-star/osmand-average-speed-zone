@@ -37,6 +37,15 @@ class CsvTest(unittest.TestCase):
         out = ze.write_csv([], zones)
         self.assertIn('"A, B",51.100000,4.400000,51.200000,4.500000,50,1200,true,man-ab,false,51.150000 4.450000|51.160000 4.460000', out)
 
+    def test_estimate_flag(self):
+        text = ",".join(ze.HEADER) + "\nA,51.1,4.4,51.2,4.5,70,,true,man-est-a,true,,true\nB,51.1,4.4,51.2,4.5,70,,true,man-b,false,\n"
+        _, zones, errors = ze.parse_csv(text)
+        self.assertEqual([], errors)
+        self.assertEqual([True, False], [z["estimate"] for z in zones])
+        out = ze.write_csv([], zones)
+        self.assertIn("man-est-a,true,,true\n", out)
+        self.assertIn("man-b,false,\n", out)  # confirmed zones keep 11 fields
+
     def test_validation(self):
         self.assertEqual([], ze.validate([zone()]))
         problems = ze.validate([zone(id="z1"), zone(cameras=[[51, 4]]), zone(maxspeed=200), zone(name="a;b", id="man-x"),

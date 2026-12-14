@@ -6,9 +6,6 @@ name: Estimate unplaced zones
 # list lacks (tools/zones/flitspalen-extra.csv). Then run tools/zones/estimate_zones.py locally.
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-xh7y1a]
-    paths: [tools/zones/estimate_candidates.py, tools/zones/fetch_flitspalen.py, .github/workflows/zone-estimates.yml]
 
 permissions:
   contents: write

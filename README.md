@@ -123,6 +123,11 @@ GitHub Actions workflow):
   `tools/zones/awv-missing-in-osm.csv`: mapping those in OSM is the way to get them in the app.
 - Zones run by municipal police and not mapped in OSM are not in the list.
 
+On top of those, 149 **estimated** zones (name ending in "(estimate)", ids `man-est-`) cover AWV
+entries and zones listed on flitspalen.be that OSM cannot place yet: one camera is the listed
+position, the other is put at the listed section length along the road. They are not confirmed;
+`tools/zones/estimate-report.csv` gives a confidence per zone.
+
 To add, fix or remove built-in zones by hand, run the local zone editor:
 `python3 tools/zone-editor/zone_editor.py` (map view, OSM cameras, see
 [tools/zone-editor/README.md](tools/zone-editor/README.md)). Hand-added zones get a `man-` id and
