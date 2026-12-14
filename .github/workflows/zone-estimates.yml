@@ -1,0 +1,48 @@
+name: Estimate unplaced zones
+
+# Computes the possible other ends of the AWV zones the app could not place
+# (tools/zones/awv-missing-in-osm.csv) from the latest OpenStreetMap data and commits
+# tools/zones/estimate-candidates.json. Then run tools/zones/estimate_zones.py locally.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-xh7y1a]
+    paths: [tools/zones/estimate_candidates.py, .github/workflows/zone-estimates.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch OpenStreetMap roads and cameras
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          curl -sfL -m 1200 https://download.geofabrik.de/europe/belgium-latest.osm.pbf -o /tmp/be.pbf
+          osmium tags-filter -R /tmp/be.pbf nw/man_made=surveillance nw/highway=speed_camera n/enforcement -o /tmp/surv.pbf
+          osmium tags-filter /tmp/be.pbf w/highway=motorway,trunk,primary,secondary,tertiary,motorway_link,trunk_link,primary_link,secondary_link,tertiary_link,unclassified,residential -o /tmp/roads.pbf
+          # Ways tagged as cameras need their nodes too.
+          osmium tags-filter /tmp/be.pbf nw/man_made=surveillance nw/highway=speed_camera n/enforcement -o /tmp/surv-full.pbf
+          osmium cat /tmp/surv-full.pbf -o /tmp/surveillance.osm
+          osmium export /tmp/roads.pbf -f geojsonseq -a id --geometry-types=linestring -o /tmp/roads.geojsonseq
+          python3 - <<'PY'
+          import gzip, json
+          with gzip.open('/tmp/roads.jsonl.gz', 'wt') as out:
+              for line in open('/tmp/roads.geojsonseq'):
+                  line = line.strip().lstrip('\x1e')
+                  if not line:
+                      continue
+                  f = json.loads(line); p = f['properties']
+                  out.write(json.dumps({'id': p.get('@id'), 'ref': p.get('ref'), 'hw': p.get('highway'), 'ms': p.get('maxspeed'),
+                                        'name': p.get('name'), 'ow': p.get('oneway'),
+                                        'c': [[round(x, 6), round(y, 6)] for x, y in f['geometry']['coordinates']]}) + '\n')
+          PY
+      - name: Compute candidate ends
+        run: python3 tools/zones/estimate_candidates.py /tmp/roads.jsonl.gz /tmp/surveillance.osm tools/zones/awv-missing-in-osm.csv tools/zones/estimate-candidates.json
+      - name: Commit result
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add tools/zones/estimate-candidates.json
+          git commit -m "Update estimate candidates from OpenStreetMap" && git push || echo "nothing to commit"
