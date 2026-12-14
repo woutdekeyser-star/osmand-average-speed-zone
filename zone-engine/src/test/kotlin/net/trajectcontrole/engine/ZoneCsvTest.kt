@@ -74,4 +74,12 @@ class ZoneCsvTest {
         assertEquals(emptyList(), result.errors)
         assertEquals(1, result.zones.size)
     }
+
+    @Test
+    fun estimateColumnIsAccepted() {
+        val result = ZoneCsv.parse("${ZoneCsv.HEADER},estimate\nA (estimate),51.0,4.0,51.01,4.0,70,1100,true,man-est-a,true,,true\n")
+        assertEquals(emptyList(), result.errors)
+        assertEquals("man-est-a", result.zones.single().id)
+        assertTrue(result.zones.single().bidirectional)
+    }
 }

@@ -36,6 +36,11 @@
   .badge { display: inline-block; font-size: 11px; padding: 0 5px; border-radius: 8px; margin-left: 4px; vertical-align: 1px; }
   .badge.changed { background: #ffe08a; }
   .badge.new { background: #b7ebc6; }
+  .badge.est { background: #ffd8b5; color: #8a3b00; }
+  .zone.est { border-left: 4px solid #e07a00; padding-left: 4px; }
+  #list select { padding: 3px; }
+  .estbox { background: #fff4e8; border: 1px solid #f5c28f; border-radius: 4px; padding: 6px 8px; margin-top: 10px; font-size: 12px; }
+  .estbox label { font-size: 14px !important; color: inherit !important; margin: 0 !important; }
   #map { grid-row: 2; min-height: 0; }
   #edit { grid-row: 2; overflow-y: auto; border-left: 1px solid #d0d7e2; padding: 10px 12px; }
   #edit h2 { font-size: 15px; margin: 0 0 8px; }
@@ -82,6 +87,13 @@
     <input type="search" id="search" placeholder="Search name, road or id">
     <button id="new" title="Create a zone, then click the map to place its cameras">New zone</button>
   </div>
+  <div class="tools">
+    <select id="kind" title="Which zones to list">
+      <option value="all">All zones</option>
+      <option value="confirmed">Confirmed only</option>
+      <option value="estimate">Estimates only</option>
+    </select>
+  </div>
   <div class="count" id="count"></div>
   <div id="zones"></div>
 </section>
@@ -93,6 +105,8 @@
 
 <script>
 "use strict";
+const EST_COLOR = "#e07a00";
+const EST_SUFFIX = " (estimate)";
 // ---------- state ----------
 let zones = [];          // working copy: {key, name, cameras:[[lat,lon]], maxspeed, length_m, enabled, id, bidirectional}
 let original = new Map(); // key -> JSON of the zone as read from the file
@@ -107,7 +121,7 @@ const camLabel = (i, n) => n === 2 ? (i === 0 ? "Start" : "End") : `Camera ${i +
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const sel = () => zones.find(z => z.key === selKey);
-const snapshot = z => JSON.stringify({n: z.name, c: z.cameras, s: z.maxspeed, l: z.length_m, e: z.enabled, i: z.id, b: z.bidirectional});
+const snapshot = z => JSON.stringify({n: z.name, c: z.cameras, s: z.maxspeed, l: z.length_m, e: z.enabled, i: z.id, b: z.bidirectional, x: !!z.estimate});
 const isNew = z => !original.has(z.key);
 const isChanged = z => !isNew(z) && original.get(z.key) !== snapshot(z);
 const dirty = () => deleted.length > 0 || zones.some(z => isNew(z) || isChanged(z));
@@ -178,6 +192,11 @@ const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Wo
 const map = L.map("map", {layers: [osm]}).setView([51.05, 4.4], 9);
 L.control.layers({"OpenStreetMap": osm, "Satellite (Esri)": sat}).addTo(map);
 L.control.scale({imperial: false}).addTo(map);
+const legend = L.control({position: "bottomright"});
+legend.onAdd = () => { const d = L.DomUtil.create("div"); d.style.cssText = "background:#fff;padding:4px 8px;border-radius:4px;font-size:12px;box-shadow:0 0 3px rgba(0,0,0,.3)";
+  d.innerHTML = `<span style="display:inline-block;width:22px;border-top:3px solid #5b6576;vertical-align:middle"></span> confirmed &nbsp;
+    <span style="display:inline-block;width:22px;border-top:3px dashed ${EST_COLOR};vertical-align:middle"></span> estimate`; return d; };
+legend.addTo(map);
 const allLayer = L.layerGroup().addTo(map);
 const selLayer = L.layerGroup().addTo(map);
 const osmLayer = L.layerGroup().addTo(map);
@@ -193,12 +212,13 @@ function drawAll() {
   allLayer.clearLayers();
   for (const z of zones) {
     if (z.key === selKey || z.cameras.length < 2) continue;
-    const style = {color: z.enabled ? "#5b6576" : "#b0b7c3", weight: 3, opacity: .7, dashArray: z.enabled ? null : "4 6"};
+    const style = {color: z.estimate ? EST_COLOR : z.enabled ? "#5b6576" : "#b0b7c3", weight: z.estimate ? 4 : 3,
+                   opacity: z.enabled ? .8 : .5, dashArray: z.enabled ? (z.estimate ? "10 6" : null) : "4 6"};
     const line = z.cameras.length > 2 ? L.polygon(z.cameras, {...style, fillOpacity: .05}) : L.polyline(z.cameras, style);
-    line.bindTooltip(`${esc(z.name)} (${z.maxspeed} km/h)`, {sticky: true}).on("click", () => select(z.key, false));
+    line.bindTooltip(`${esc(z.name)} (${z.maxspeed} km/h)${z.estimate ? "<br><b>Estimate, not confirmed</b>" : ""}`, {sticky: true}).on("click", () => select(z.key, false));
     line.addTo(allLayer);
     for (const c of z.cameras)
-      L.circleMarker(c, {radius: 3, color: "#24324a", weight: 1, fillOpacity: .8}).on("click", () => select(z.key, false)).addTo(allLayer);
+      L.circleMarker(c, {radius: 3, color: z.estimate ? EST_COLOR : "#24324a", weight: 1, fillOpacity: .8}).on("click", () => select(z.key, false)).addTo(allLayer);
   }
 }
 
@@ -208,13 +228,13 @@ function drawSel() {
   if (!z) return;
   const n = z.cameras.length;
   if (n >= 2) {
-    const style = {color: "#1f6feb", weight: 5, opacity: .8};
+    const style = {color: z.estimate ? EST_COLOR : "#1f6feb", weight: 5, opacity: .85, dashArray: z.estimate ? "12 8" : null};
     (n > 2 ? L.polygon(z.cameras, {...style, fillOpacity: .08}) : L.polyline(z.cameras, style)).addTo(selLayer);
     if (n === 2 && !z.bidirectional) {
       const [a, b] = z.cameras, mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
       const ang = Math.atan2(b[0] - a[0], (b[1] - a[1]) * Math.cos(mid[0] * Math.PI / 180)) * 180 / Math.PI;
       L.marker(mid, {interactive: false, icon: L.divIcon({className: "", iconSize: [20, 20], iconAnchor: [10, 10],
-        html: `<div style="transform:rotate(${-ang}deg);color:#1f6feb;font:700 20px/20px system-ui;text-shadow:0 0 3px #fff">&#10148;</div>`})}).addTo(selLayer);
+        html: `<div style="transform:rotate(${-ang}deg);color:${z.estimate ? EST_COLOR : "#1f6feb"};font:700 20px/20px system-ui;text-shadow:0 0 3px #fff">&#10148;</div>`})}).addTo(selLayer);
     }
   }
   z.cameras.forEach((c, i) => {
@@ -362,14 +382,17 @@ async function measureRoad() {
 // ---------- list ----------
 function renderList() {
   const q = $("search").value.trim().toLowerCase();
-  const shown = zones.filter(z => !q || z.name.toLowerCase().includes(q) || z.id.toLowerCase().includes(q));
+  const kind = $("kind").value;
+  const shown = zones.filter(z => (!q || z.name.toLowerCase().includes(q) || z.id.toLowerCase().includes(q)) &&
+    (kind === "all" || (kind === "estimate") === !!z.estimate));
   $("zones").innerHTML = shown.map(z => `
-    <div class="zone ${z.key === selKey ? "sel" : ""} ${z.enabled ? "" : "off"}" data-key="${z.key}">
-      <div class="n">${esc(z.name || "(no name)")}${isNew(z) ? '<span class="badge new">new</span>' : isChanged(z) ? '<span class="badge changed">edited</span>' : ""}</div>
+    <div class="zone ${z.key === selKey ? "sel" : ""} ${z.enabled ? "" : "off"} ${z.estimate ? "est" : ""}" data-key="${z.key}">
+      <div class="n">${esc(z.name || "(no name)")}${z.estimate ? '<span class="badge est">estimate</span>' : ""}${isNew(z) ? '<span class="badge new">new</span>' : isChanged(z) ? '<span class="badge changed">edited</span>' : ""}</div>
       <div class="m">${z.maxspeed} km/h · ${z.cameras.length} camera${z.cameras.length === 1 ? "" : "s"}${z.bidirectional ? " · both ways" : ""} · ${esc(z.id)}</div>
     </div>`).join("");
   const changed = zones.filter(z => isNew(z) || isChanged(z)).length;
-  $("count").textContent = `${shown.length} of ${zones.length} zones` +
+  const nEst = zones.filter(z => z.estimate).length;
+  $("count").textContent = `${shown.length} of ${zones.length} zones (${nEst} estimates)` +
     (changed || deleted.length ? ` · unsaved: ${changed} new/edited, ${deleted.length} deleted` : "");
   $("save").disabled = !dirty();
   const el = $("zones").querySelector(".sel");
@@ -377,6 +400,7 @@ function renderList() {
 }
 $("zones").addEventListener("click", e => { const d = e.target.closest(".zone"); if (d) select(+d.dataset.key, true); });
 $("search").addEventListener("input", renderList);
+$("kind").addEventListener("change", renderList);
 
 // ---------- editor panel ----------
 function renderEdit() {
@@ -405,6 +429,9 @@ function renderEdit() {
       <label><input type="checkbox" id="f-on" ${z.enabled ? "checked" : ""}> Enabled</label>
       <label><input type="checkbox" id="f-bi" ${z.bidirectional ? "checked" : ""}> Both directions</label>
     </div>
+    <div class="estbox"><label><input type="checkbox" id="f-est" ${z.estimate ? "checked" : ""}> Estimate, not confirmed</label>
+      <div class="hint">Tick when a camera position is guessed (for example the end found by following the road for the
+        AWV length). Untick once both cameras are checked; "${EST_SUFFIX.trim()}" is added to or removed from the name.</div></div>
     <label for="f-id">Id ${isNew(z) ? "(made from the name; must start with man-)" : "(kept, so phones keep their on/off choice)"}</label>
     <input type="text" id="f-id" value="${esc(z.id)}" ${isNew(z) ? "" : "readonly"}>
 
@@ -446,6 +473,12 @@ function renderEdit() {
   on("f-len", "input", e => { z.length_m = e.target.value === "" ? null : +e.target.value; renderList(); });
   on("f-on", "change", e => { z.enabled = e.target.checked; refresh(); });
   on("f-bi", "change", e => { z.bidirectional = e.target.checked; refresh(); });
+  on("f-est", "change", e => {
+    z.estimate = e.target.checked;
+    const base = z.name.endsWith(EST_SUFFIX) ? z.name.slice(0, -EST_SUFFIX.length) : z.name;
+    z.name = z.estimate ? base + EST_SUFFIX : base;
+    refresh();
+  });
   on("f-id", "input", e => { z.id = e.target.value.trim(); renderList(); showProblems(); });
   on("measure", "click", measureRoad);
   on("addcam", "click", () => { pick = z.cameras.length; renderEdit(); });
@@ -496,7 +529,7 @@ function zoneProblems(z) {
 }
 function showProblems() { const z = sel(), el = $("problems"); if (z && el) el.innerHTML = zoneProblems(z).map(p => `<li>${esc(p)}</li>`).join(""); }
 
-function unsnap(s) { const o = JSON.parse(s); return {name: o.n, cameras: o.c, maxspeed: o.s, length_m: o.l, enabled: o.e, id: o.i, bidirectional: o.b}; }
+function unsnap(s) { const o = JSON.parse(s); return {name: o.n, cameras: o.c, maxspeed: o.s, length_m: o.l, enabled: o.e, id: o.i, bidirectional: o.b, estimate: o.x}; }
 
 function refresh() { renderList(); renderEdit(); drawAll(); drawSel(); }
 
@@ -514,7 +547,7 @@ function select(key, zoom) {
 }
 
 function createZone(fields) {
-  const z = {name: "New zone", cameras: [], maxspeed: 70, length_m: null, enabled: true, bidirectional: false, ...fields, key: nextKey++};
+  const z = {name: "New zone", cameras: [], maxspeed: 70, length_m: null, enabled: true, bidirectional: false, estimate: false, ...fields, key: nextKey++};
   z.id = newId(z.name, z);
   zones.push(z);
   $("search").value = "";
