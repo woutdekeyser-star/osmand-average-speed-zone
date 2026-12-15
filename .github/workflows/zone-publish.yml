@@ -1,0 +1,53 @@
+name: Publish approved zone
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  issues: write
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Only people with triage or write access can add labels, so only moderators reach this.
+    if: github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'zone-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Add zone to zones.json
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          SUBMITTER: ${{ github.event.issue.user.login }}
+        run: python3 community/registry.py apply > result.md
+      - name: Commit
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "zone-registry-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add community/zones.json
+          git commit -m "Publish zone from #$NUMBER"
+          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
+          git push
+      - name: Close issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file result.md
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "Publishing failed, see the workflow log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label approved

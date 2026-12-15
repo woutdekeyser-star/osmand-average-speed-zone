@@ -17,9 +17,9 @@ import android.view.WindowManager
 import kotlin.math.abs
 
 /**
- * A large arrow floating over OsmAnd while you drive through a zone: red and pointing up when the
- * zone average is above the limit, green and pointing down when it is below, with the difference
- * in km/h written inside. It can be dragged anywhere; the position is remembered.
+ * A large arrow floating over OsmAnd while you drive through a zone: pointing up when the zone
+ * average is above the limit and down when it is below, with the difference in km/h written
+ * inside. It is red while you drive faster than the limit right now, green otherwise. It can be dragged anywhere; the position is remembered.
  *
  * Needs Android's "Display over other apps" permission; without it nothing is shown.
  */
@@ -30,11 +30,12 @@ class ArrowOverlay(private val context: Context) {
     private var view: ArrowView? = null
     private var params: WindowManager.LayoutParams? = null
 
-    /** Shows the arrow, or updates it. [over] true: average above the limit. */
-    fun show(over: Boolean, label: String) {
+    /** Shows the arrow, or updates it. [over]: average above the limit; [red]: driving above it now. */
+    fun show(over: Boolean, red: Boolean, label: String) {
         if (!canShow(context)) return
         val v = view ?: create() ?: return
         v.over = over
+        v.red = red
         v.label = label
         v.invalidate()
     }
@@ -111,6 +112,7 @@ class ArrowOverlay(private val context: Context) {
 
     private class ArrowView(context: Context) : View(context) {
         var over = false
+        var red = false
         var label = ""
         private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
         private val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -152,7 +154,7 @@ class ArrowOverlay(private val context: Context) {
                 path.lineTo(shaftL, h - headH)
             }
             path.close()
-            fill.color = if (over) Color.rgb(211, 47, 47) else Color.rgb(46, 125, 50)
+            fill.color = if (red) Color.rgb(211, 47, 47) else Color.rgb(46, 125, 50)
             outline.strokeWidth = w * 0.03f
             c.drawPath(path, fill)
             c.drawPath(path, outline)

@@ -19,20 +19,32 @@ android {
         versionName = "0.3.$build"
     }
 
-    // A fixed debug key, kept in the repository, so every CI build is signed the same way and
-    // installs over the previous one. It is the standard public debug setup, not a secret.
     signingConfigs {
+        // A fixed debug key, kept in the repository, so every debug build is signed the same way.
+        // It is the standard public debug setup, not a secret: debug builds are for testing only.
         getByName("debug") {
             storeFile = file("debug.keystore")
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // The private release key. CI writes it from the repository secrets (see README, "Release
+        // signing"); it is never committed. Without it, release builds are left unsigned.
+        val releaseStore = System.getenv("RELEASE_KEYSTORE_FILE")?.let { file(it) }
+        if (releaseStore != null && releaseStore.exists()) {
+            create("release") {
+                storeFile = releaseStore
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 

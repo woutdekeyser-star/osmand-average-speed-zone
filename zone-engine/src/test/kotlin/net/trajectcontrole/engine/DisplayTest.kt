@@ -56,4 +56,17 @@ class DisplayTest {
         assertEquals("2", over.deviationLabel)
         assertEquals(null, Display.idle().overLimit)
     }
+
+    @Test
+    fun `arrow colour follows the current speed, direction the average`() {
+        // Average below the limit (arrow down) while driving too fast now: red.
+        val under = Display.of(status(Advice.SPEED_UP, 70.0, avg = 61.0))
+        assertEquals(false, under.overLimit)
+        assertEquals(true, under.speedingNow)
+        // Average above the limit (arrow up) after slowing down below the limit: green.
+        val slowedDown = Display.of(status(Advice.SLOW_DOWN, 66.2).copy(currentSpeedKmh = 65.0))
+        assertEquals(true, slowedDown.overLimit)
+        assertEquals(false, slowedDown.speedingNow)
+        assertEquals(null, Display.idle().speedingNow)
+    }
 }

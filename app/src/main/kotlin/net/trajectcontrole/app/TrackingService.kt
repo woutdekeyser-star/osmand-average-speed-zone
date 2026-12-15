@@ -170,7 +170,7 @@ class TrackingService : Service() {
         state?.let {
             bridge.show(it)
             val over = it.overLimit
-            if (over == null) overlay.hide() else overlay.show(over, it.deviationLabel)
+            if (over == null) overlay.hide() else overlay.show(over, it.speedingNow ?: over, it.deviationLabel)
             val title = if (tracker.activeZone != null) {
                 "${tracker.activeZone?.name}: ${it.advice.value}  avg ${it.average.value} / ${it.limit.value}"
             } else {

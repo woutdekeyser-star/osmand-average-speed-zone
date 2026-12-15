@@ -18,6 +18,12 @@ data class DisplayState(
     val adviceIcon: AdviceIcon,
     /** For the arrow pop-up: true when the zone average is above the limit, null outside a zone. */
     val overLimit: Boolean? = null,
+    /**
+     * For the arrow pop-up's colour: true (red) while the current speed is above the limit, false
+     * (green) while at or below it, null outside a zone. The arrow's direction and number follow
+     * the zone average instead ([overLimit], [deviationLabel]).
+     */
+    val speedingNow: Boolean? = null,
     /** For the arrow pop-up: how far the average is from the limit, without sign, e.g. "1,4" or "6". */
     val deviationLabel: String = "",
 )
@@ -76,6 +82,7 @@ object Display {
             ),
             adviceIcon = icon,
             overLimit = s.deviationKmh > 0.0,
+            speedingNow = s.currentSpeedKmh > s.zone.maxSpeedKmh,
             deviationLabel = deviationLabel(s.deviationKmh),
         )
     }

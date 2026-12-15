@@ -1,0 +1,25 @@
+name: Check zone submission
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check:
+    if: contains(github.event.issue.labels.*.name, 'zone-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 community/registry.py check > result.md || true
+      - name: Comment result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file result.md --edit-last --create-if-none

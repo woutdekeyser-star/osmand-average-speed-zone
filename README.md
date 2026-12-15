@@ -42,8 +42,28 @@ the `app` configuration on a phone with OsmAnd installed, or build an APK:
 ./gradlew :app:assembleDebug
 ```
 
-Every push and pull request is built by GitHub Actions; the debug APK is attached to each run as
-the `trajectcontrole-debug-apk` artifact.
+Every push and pull request is built by GitHub Actions. Each run has two artifacts:
+
+- `trajectcontrole-release-apk`: the APK to install and share, signed with the private release key.
+- `trajectcontrole-debug-apk`: signed with the public debug key in the repository, for testing only.
+  Anyone can sign an APK with that key, so don't hand debug builds to other people.
+
+The two are signed differently, so Android won't install one over the other: switching between them
+needs an uninstall (export your zones first).
+
+### Release signing
+
+The release key lives only in the repository's Actions secrets, never in the code:
+
+| Secret | Contents |
+| --- | --- |
+| `RELEASE_KEYSTORE_BASE64` | the keystore file (`.jks`), base64-encoded on one line |
+| `RELEASE_KEYSTORE_PASSWORD` | keystore password |
+| `RELEASE_KEY_ALIAS` | key alias |
+| `RELEASE_KEY_PASSWORD` | key password |
+
+Without them, CI only builds the debug APK. Keep an offline backup of the keystore and passwords:
+if the key is lost, installed copies can't be updated any more, only uninstalled and reinstalled.
 
 ## Using the app
 
@@ -51,6 +71,8 @@ the `trajectcontrole-debug-apk` artifact.
 2. Add zones: tap **Add zone** and type the start and end camera coordinates and the limit, or in
    OsmAnd long-press the start camera, tap **Share** and pick *Add to trajectcontrole*, then do the
    same for the end camera. **Import** reads a CSV file (see below).
+   **Community zones** downloads the shared list of zones checked by a moderator, and can submit
+   one of your zones for review (see [community/README.md](community/README.md)).
 3. Tap **Start monitoring** and allow location access.
 4. In OsmAnd, open **Menu, Plugins** and switch on **Trajectcontrole**. OsmAnd lists every app that
    uses its API there, switched off until you allow it, and ignores the app's widgets until then.

@@ -1,0 +1,15 @@
+name: Test registry scripts
+
+on:
+  push:
+    paths: ["community/**", ".github/workflows/zone-*.yml", ".github/ISSUE_TEMPLATE/**"]
+  pull_request:
+    paths: ["community/**", ".github/workflows/zone-*.yml", ".github/ISSUE_TEMPLATE/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s community/tests -v
+      - run: python3 community/registry.py lint

@@ -93,6 +93,11 @@ class MainActivity : Activity() {
             addView(button("Import") { pickImport() })
             addView(button("Export") { pickExport() })
         }
+        val community = Community(this, store) { refresh() }
+        val communityButton = Button(this).apply {
+            text = "Community zones: download or submit"
+            setOnClickListener { community.show() }
+        }
         adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, mutableListOf())
         val list = ListView(this).apply {
             adapter = this@MainActivity.adapter
@@ -108,6 +113,7 @@ class MainActivity : Activity() {
         root.addView(overlayButton)
         root.addView(draft)
         root.addView(buttons)
+        root.addView(communityButton)
         root.addView(TextView(this).apply {
             text = "Zones (tap to edit, long-press for a simulated drive)"
             setPadding(0, pad, 0, pad / 4)

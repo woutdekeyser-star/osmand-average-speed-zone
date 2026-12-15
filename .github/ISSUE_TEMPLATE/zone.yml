@@ -1,0 +1,59 @@
+name: Submit or correct a zone
+description: Propose a new trajectcontrole (average speed zone), or a correction to one already in the list.
+title: "Zone: "
+labels: ["zone-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. A moderator checks every submission before it is published.
+        The app fills this form in for you; you can also fill it in by hand.
+  - type: input
+    id: zone_id
+    attributes:
+      label: Zone id
+      description: Leave empty for a new zone. To correct a published zone, give its id.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Road and place, for example "N9 Aalter - Maria-Aalter".
+    validations:
+      required: true
+  - type: input
+    id: maxspeed
+    attributes:
+      label: Speed limit (km/h)
+    validations:
+      required: true
+  - type: textarea
+    id: cameras
+    attributes:
+      label: Cameras
+      description: |
+        One camera per line: `latitude, longitude`, in driving order.
+        Two cameras: a section zone, measured from the first camera to the second.
+        Three or more: a village-centre zone, list every camera on every road in or out; the
+        average counts from whichever camera you pass first to whichever you leave by.
+      placeholder: |
+        51.07312, 3.44201
+        51.08990, 3.39876
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: bidirectional
+    attributes:
+      label: Both directions
+      description: For a two-camera zone, "yes" if it is also enforced from the second camera back to the first.
+      placeholder: "no"
+  - type: input
+    id: length_m
+    attributes:
+      label: Official length (metres)
+      description: Optional, only if known and the zone has exactly two cameras.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Source or notes
+      description: How you know about this zone, e.g. a news article, a sign, or "I drove it".

@@ -3,7 +3,9 @@ name: Build
 on:
   push:
     branches: [main]
+    paths-ignore: ["community/**"]
   pull_request:
+    paths-ignore: ["community/**"]
   workflow_dispatch:
 
 jobs:
@@ -24,9 +26,37 @@ jobs:
       - name: Test and build debug APK
         run: ./gradlew --no-daemon :zone-engine:test :app:assembleDebug
 
-      - name: Upload APK
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: trajectcontrole-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      # The release APK is signed with the private key from the repository secrets. Secrets are not
+      # given to pull requests from forks, so there this step is skipped.
+      - name: Build signed release APK
+        id: release
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ]; then
+            echo "::warning::No release signing secrets; only the debug APK was built."
+            exit 0
+          fi
+          export RELEASE_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$RELEASE_KEYSTORE_FILE"
+          ./gradlew --no-daemon :app:assembleRelease
+          rm -f "$RELEASE_KEYSTORE_FILE"
+          echo "built=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload release APK
+        if: steps.release.outputs.built == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trajectcontrole-release-apk
+          path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
