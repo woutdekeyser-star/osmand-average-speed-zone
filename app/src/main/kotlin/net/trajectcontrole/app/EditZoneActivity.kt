@@ -121,8 +121,8 @@ class EditZoneActivity : Activity() {
             textSize = 18f
             setPadding(0, 0, 0, pad / 2)
         })
-        root.addView(bigButton("New zone, while driving: tap at each camera") { explainOneTap() })
-        root.addView(bigButton("New zone, now: enter it or take photos at the cameras") {
+        root.addView(bigButton("New zone: register while driving by tapping the screen when passing a camera") { explainOneTap() })
+        root.addView(bigButton("New zone: register manually") {
             open(this)
             finish()
         })
@@ -276,13 +276,12 @@ class EditZoneActivity : Activity() {
             text = "Enabled"
             isChecked = true
         }
-        notes = field(ID_NOTES, "Notes for the moderator, if you send it (optional)", multi)
+        notes = field(ID_NOTES, "Notes for the moderator", multi)
         form.addView(name)
         if (kind != ZoneReport.Kind.REMOVED) {
             listOf(limit, cameras, bothWays, length).forEach { form.addView(it) }
             if (original != null) form.addView(enabled)
         }
-        form.addView(notes)
 
         form.addView(TextView(this).apply {
             text = "Photos"
@@ -290,8 +289,8 @@ class EditZoneActivity : Activity() {
             setPadding(0, pad, 0, pad / 4)
         })
         form.addView(TextView(this).apply {
-            text = "Only needed when you send it. Take them here, not from your gallery, so the app records where " +
-                "and when. Stand near the camera or sign and aim at it; keep faces and number plates out of the picture."
+            text = "Only needed when you send the zone. Take the photos using the buttons below, not from your " +
+                "gallery, so the app records where and when. Stand near the camera or sign and aim at it; keep faces and number plates out of the picture."
         })
         val cameraCount = if (kind == ZoneReport.Kind.REMOVED) original?.cameras?.size ?: 2 else 2
         for (i in 0 until cameraCount.coerceAtMost(4)) {
@@ -314,9 +313,11 @@ class EditZoneActivity : Activity() {
             setOnClickListener { save() }
         })
         form.addView(TextView(this).apply {
-            text = "Save keeps it in your own zone list only. Send also reports it, so it can go in the built-in list for everyone."
+            text = "Save keeps the zone in your own list only. Send also reports the zone to the moderator, so it " +
+                "can go in the built-in list for everyone."
             setPadding(0, 0, 0, pad / 4)
         })
+        form.addView(notes)
         form.addView(Button(this).apply {
             text = "Send by email"
             setOnClickListener { send() }
@@ -358,7 +359,8 @@ class EditZoneActivity : Activity() {
         pending != null -> {
             val p = pending!!
             "Recorded while driving: camera 1 and camera 2 and ${ZoneReports.length(p.track).toInt()} m of road " +
-                "in between. Add the name and the speed limit, then save it or send it. Photos of both cameras " +
+                "in between. Add the name and the speed limit. Then save the zone or send the zone to the " +
+                "moderator so it can go in the built-in list for everyone. Photos of both cameras " +
                 "and the sign help the moderator approve it."
         }
         change == CHANGE_SPEED -> "Enter the new speed limit and take a photo of the speed sign."
@@ -370,7 +372,8 @@ class EditZoneActivity : Activity() {
             "This zone's end camera was estimated. Take a photo at each camera; correct a camera's position " +
                 "if it is somewhere else."
         original != null -> "Tap Save to keep your changes in your zone list."
-        else -> "Enter the zone, or take a photo at each camera to fill in its position. Then save it or send it."
+        else -> "Enter the zone, or take a photo at each camera to fill in its position. Then save the zone or " +
+            "send the zone to the moderator so it can go in the built-in list for everyone."
     }
 
     private fun prefill() {

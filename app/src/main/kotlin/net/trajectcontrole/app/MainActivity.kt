@@ -154,6 +154,10 @@ class MainActivity : Activity() {
             TrackingService.isRunning && OsmAndBridge.refusedByOsmAnd ->
                 "OsmAnd is blocking this app. In OsmAnd, open Menu, Plugins, and switch on Trajectcontrole. " +
                     "The arrow widget then appears under Menu, Configure screen."
+            // OsmAnd took the widget but it is on no panel yet: say how to add it.
+            TrackingService.isRunning && OsmAndBridge.widgetOnPanel == false ->
+                "Monitoring. OsmAnd accepted the arrow widget, but it is not on the screen yet. In OsmAnd, open " +
+                    "Menu, Configure screen, Left panel, tap Add widget and choose Trajectcontrole, Zone arrow."
             // Once OsmAnd took the widget, the user knows where to find it: no need to explain again.
             TrackingService.isRunning && OsmAndBridge.widgetAccepted(this) -> "Monitoring."
             TrackingService.isRunning ->

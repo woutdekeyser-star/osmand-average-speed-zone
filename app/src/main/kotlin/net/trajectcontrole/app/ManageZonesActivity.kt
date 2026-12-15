@@ -18,7 +18,7 @@ import net.trajectcontrole.engine.BuiltinZones
 import net.trajectcontrole.engine.ZoneCsv
 
 /**
- * The Manage zones screen: import and export the zone list as CSV, get the newest built-in zones
+ * The Manage zones screen: back up and restore the zone list as CSV (export and import), get the newest built-in zones
  * from GitHub, and add or change a zone (the edit zone screen, [EditZoneActivity]).
  */
 class ManageZonesActivity : Activity() {
@@ -47,12 +47,12 @@ class ManageZonesActivity : Activity() {
                 setPadding(pad / 4, 0, pad / 4, pad)
             })
         }
-        entry("Add or change a zone", "Add a new zone, or report or save a change to a zone.") {
+        entry("Add or change a zone", "Add, change or delete a zone, save the change or report it to the moderator so it can go into the built-in list for everyone.") {
             EditZoneActivity.openChooser(this)
         }
         entry("Built-in", "Get the newest list of known trajectcontroles in Flanders from GitHub.") { confirmBuiltin() }
-        entry("Import", "Add zones from a CSV file.") { pickImport() }
-        entry("Export", "Save all your zones as a CSV file.") { pickExport() }
+        entry("Create backup", "Save all your zones as a CSV file on your phone.") { pickExport() }
+        entry("Restore backup", "Add zones from a CSV file on your phone.") { pickImport() }
         return ScrollView(this).apply { addView(root) }
     }
 
@@ -120,7 +120,7 @@ class ManageZonesActivity : Activity() {
         val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
             .addCategory(Intent.CATEGORY_OPENABLE)
             .setType("text/csv")
-            .putExtra(Intent.EXTRA_TITLE, "trajectcontroles.csv")
+            .putExtra(Intent.EXTRA_TITLE, "trajectcontrole-backup.csv")
         startActivityForResult(intent, REQ_EXPORT)
     }
 
@@ -134,23 +134,30 @@ class ManageZonesActivity : Activity() {
                 REQ_IMPORT -> {
                     val text = contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
                     val result = ZoneCsv.parse(text)
-                    // Imported zones get fresh ids so they never overwrite existing ones, except built-in
-                    // zones already in the list (an older export holds them too): those are skipped.
+                    // A backup never overwrites a zone in the list: zones already there (same id) are
+                    // skipped, so restoring the same backup twice adds nothing. Own zones keep their id
+                    // unless another zone already has it with other details; then they get a fresh one.
                     val current = store.load()
-                    val have = current.map { it.id }.toSet()
-                    val imported = result.zones
-                        .filterNot { BuiltinZones.isBuiltin(it.id) && it.id in have }
-                        .map { if (BuiltinZones.isBuiltin(it.id)) it else it.copy(id = store.newId() + "-" + it.id) }
+                    val byId = current.associateBy { it.id }
+                    val imported = result.zones.mapNotNull { z ->
+                        val there = byId[z.id]
+                        when {
+                            there == null -> z
+                            BuiltinZones.isBuiltin(z.id) || there == z -> null
+                            else -> z.copy(id = store.newId() + "-" + z.id)
+                        }
+                    }
                     store.save(current + imported)
                     message(
-                        "Imported ${imported.size} zones." +
+                        "Restored ${imported.size} zones from the backup" +
+                            (if (imported.size < result.zones.size) "; ${result.zones.size - imported.size} were already in your list." else ".") +
                             if (result.errors.isEmpty()) "" else "\nSkipped:\n" + result.errors.take(5).joinToString("\n"),
                     )
                 }
                 REQ_EXPORT -> {
                     val zones = store.load()
                     contentResolver.openOutputStream(uri)!!.bufferedWriter().use { it.write(ZoneCsv.write(zones)) }
-                    Toast.makeText(this, "Exported ${zones.size} zones.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Backup created: ${zones.size} zones.", Toast.LENGTH_LONG).show()
                 }
             }
         } catch (e: Exception) {

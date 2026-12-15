@@ -62,6 +62,8 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
             // OsmAnd may have restarted: (re)create everything.
             markerShown = false
             addWidgets()
+            lastPanelCheck = 0L
+            if (!refusedByOsmAnd) checkWidgetOnPanel()
             showZones(zones)
             lastState?.let { show(it, lastPosition) }
         }
@@ -96,11 +98,38 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         bound = false
         api = null
         refusedByOsmAnd = false
+        widgetOnPanel = null
         connectionInfo = null
+    }
+
+    private var lastPanelCheck = 0L
+
+    /**
+     * Asks OsmAnd, off the main thread, whether the arrow widget is on one of its panels, and
+     * keeps the answer in [widgetOnPanel]. OsmAnd versions without this call, or a closed map,
+     * leave it unknown (null).
+     */
+    private fun checkWidgetOnPanel() {
+        val now = System.currentTimeMillis()
+        val a = api ?: return
+        if (now - lastPanelCheck < PANEL_CHECK_MILLIS) return
+        lastPanelCheck = now
+        Thread {
+            widgetOnPanel = try {
+                val widgets = ArrayList<net.osmand.aidlapi.info.AMapWidgetValue>()
+                if (a.getMapWidgetValues(widgets)) widgets.any { it.id?.contains(ARROW_ID) == true } else null
+            } catch (e: Exception) {
+                // RemoteException, or an OsmAnd too old to know the call.
+                null
+            } catch (e: LinkageError) {
+                null
+            }
+        }.start()
     }
 
     /** Pushes the arrow to the widget and the map marker. Called once per GPS fix. */
     fun show(state: DisplayState, position: GeoPoint? = null) {
+        if (!refusedByOsmAnd) checkWidgetOnPanel()
         lastState = state
         if (position != null) lastPosition = position
         call { a ->
@@ -259,6 +288,13 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         @Volatile
         var connectionInfo: String? = null
             private set
+
+        /** Whether the arrow widget is on one of OsmAnd's panels; null when OsmAnd can't tell. */
+        @Volatile
+        var widgetOnPanel: Boolean? = null
+            private set
+
+        private const val PANEL_CHECK_MILLIS = 15_000L
 
         /** Whether OsmAnd ever accepted the arrow widget, i.e. this app is switched on in its Plugins list. */
         fun widgetAccepted(context: Context): Boolean =
