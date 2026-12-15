@@ -102,8 +102,11 @@ if the key is lost, installed copies can't be updated any more, only uninstalled
   gallery under *Pictures/Trajectcontrole*.
 - **A change.** Long-press a zone (or use *Something changed in a zone near me*): speed limit
   changed, a camera in another place, cameras gone, or, for estimated zones, the estimate is right.
-- **Sending** opens the prefilled GitHub issue form; attach the photos there from the gallery and
-  tap Create. A free GitHub account is needed.
+- **Sending** opens the email app with the report written out (zone, camera map links, what the
+  app recorded) and the photos attached, to the moderator's address (`ZoneReports.REPORT_EMAIL`).
+  The email ends with the prefilled GitHub issue link, so the moderator can put it through the
+  community registry. People with a GitHub account can choose GitHub instead and attach the photos
+  there themselves.
 
 ### Android Auto
 

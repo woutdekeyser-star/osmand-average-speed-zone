@@ -29,6 +29,10 @@ it at the next download. You can also delete a zone from `zones.json` in a norma
 
 ### Reports from the app
 
+By default the app sends a report by email (address in `ZoneReports.REPORT_EMAIL`), with the photos
+attached. The email ends with a prefilled issue link: open it, attach the photos, tap Create and add
+`approved` to publish. Reporters with a GitHub account can open the issue themselves instead.
+
 The app fills in the form, including **App evidence**: for every photo taken in the app, where and
 when it was taken and how far from the camera it shows (⚠️ when more than 150 m), and for a zone
 recorded with the one-tap button, the length and a simplified track of the road driven between the

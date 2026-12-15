@@ -77,6 +77,28 @@ class ZoneReportTest {
     }
 
     @Test
+    fun emailExplainsTheReportAndCarriesTheIssueLink() {
+        val report = ZoneReport(
+            ZoneReport.Kind.CORRECTION, zone.copy(maxSpeedKmh = 50.0), targetId = "osm-1", reason = "speed limit changed",
+            notes = "New signs since last week",
+            photos = listOf(ReportPhoto("TC_1_sign.jpg", null, GeoPoint(51.001, 3.4), 4.0, 0L)),
+        )
+        assertEquals("Trajectcontrole report: correction, N9 Aalter", ZoneReports.emailSubject(report))
+        val body = ZoneReports.emailBody(report, "0.3.9")
+        assertTrue("(speed limit changed)" in body, body)
+        assertTrue("Zone id: osm-1\nZone: N9 Aalter\nSpeed limit: 50 km/h\nBoth directions: yes\n" in body, body)
+        assertTrue("1. 51.0, 3.4  https://www.openstreetmap.org/?mlat=51.0&mlon=3.4" in body, body)
+        assertTrue("Notes: New signs since last week" in body)
+        assertTrue("TC_1_sign.jpg: speed sign" in body)
+        assertTrue("The 1 photo(s) are attached" in body)
+        assertTrue("https://github.com/${CommunityZones.REPO}/issues/new?template=zone.yml" in body)
+
+        val gone = ZoneReports.emailBody(ZoneReport(ZoneReport.Kind.REMOVED, zone, targetId = "osm-1"), "x")
+        assertTrue("cameras of a trajectcontrole" in gone)
+        assertFalse("Speed limit" in gone)
+    }
+
+    @Test
     fun communityRemovalsAreParsedAndDeleted() {
         val json = """{"format": 1, "zones": [], "removed": [{"id": "osm-1", "source": "issue #9"}]}"""
         val r = CommunityZones.parse(json)

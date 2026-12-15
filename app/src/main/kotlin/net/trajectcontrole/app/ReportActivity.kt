@@ -40,7 +40,9 @@ import net.trajectcontrole.engine.ZoneReports
  * Finishes and sends a zone report: a zone recorded with the one-tap button, a new zone entered
  * by hand, or a change to a known zone (speed limit, camera position, cameras gone, estimate
  * confirmed). Photos are taken here with the phone's camera (not picked from the gallery), so the
- * app knows where and when each one was taken. Sending opens the prefilled GitHub issue form.
+ * app knows where and when each one was taken. Sending opens the email app with the report
+ * written out and the photos attached, addressed to [ZoneReports.REPORT_EMAIL]; the prefilled
+ * GitHub issue form is the alternative for people with a GitHub account.
  */
 class ReportActivity : Activity() {
     private lateinit var reports: ReportStore
@@ -165,7 +167,7 @@ class ReportActivity : Activity() {
         form.addView(photoList)
 
         form.addView(Button(this).apply {
-            text = "Send report (opens GitHub)"
+            text = "Send report by email"
             setOnClickListener { send() }
         })
         if (pending != null) {
@@ -456,32 +458,61 @@ class ReportActivity : Activity() {
         } catch (e: PackageManager.NameNotFoundException) {
             "?"
         }
-        val url = ZoneReports.issueUrl(report, version)
         val steps = buildString {
-            append("GitHub opens with your report filled in. A free GitHub account is needed.\n\n")
-            if (photos.isEmpty()) {
-                append("You took no photos. Without them the moderator may not be able to check the report.\n\n")
-            } else {
-                append("In the Photos box, tap to attach files and pick these photos from Pictures/${ReportPhotos.ALBUM}:\n")
-                photos.forEach { append("• ${it.fileName}\n") }
-                append("\n")
-            }
-            append("Then tap Create. The report, its positions and the photos are public.")
+            append("Your email app opens with the report written out")
+            append(if (photos.isEmpty()) "." else " and your ${photos.size} photo(s) attached.")
+            append(" Check it and tap Send. It goes to ${ZoneReports.REPORT_EMAIL}, who checks reports before they go in the shared list.")
+            if (photos.isEmpty()) append("\n\nYou took no photos. Without them the report may be hard to check.")
+            append("\n\nHave a GitHub account? You can file it there instead; then attach the photos from Pictures/${ReportPhotos.ALBUM} yourself.")
         }
         AlertDialog.Builder(this)
             .setTitle("Send report")
             .setMessage(steps)
-            .setPositiveButton("Open GitHub") { _, _ ->
+            .setPositiveButton("Email") { _, _ -> if (sendEmail(report, version)) done() }
+            .setNeutralButton("GitHub") { _, _ ->
                 try {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                    pending?.let { reports.remove(it.id) }
-                    finish()
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ZoneReports.issueUrl(report, version))))
+                    done()
                 } catch (e: ActivityNotFoundException) {
                     toast("No browser found to open GitHub.")
                 }
             }
             .setNegativeButton("Cancel", null)
             .show()
+    }
+
+    /**
+     * Opens an email app with the report and the photos attached. Only email apps are offered
+     * (the mailto: selector), so the photos can't end up in a chat app by mistake.
+     */
+    private fun sendEmail(report: ZoneReport, version: String): Boolean {
+        val uris = ArrayList(report.photos.mapNotNull { p ->
+            ReportPhotos.sharedFile(this, p.fileName)?.let { FileProvider.getUriForFile(this, "$packageName.fileprovider", it) }
+        })
+        val intent = Intent(if (uris.isEmpty()) Intent.ACTION_SEND else Intent.ACTION_SEND_MULTIPLE)
+            .setType(if (uris.isEmpty()) "text/plain" else "image/jpeg")
+            .putExtra(Intent.EXTRA_EMAIL, arrayOf(ZoneReports.REPORT_EMAIL))
+            .putExtra(Intent.EXTRA_SUBJECT, ZoneReports.emailSubject(report))
+            .putExtra(Intent.EXTRA_TEXT, ZoneReports.emailBody(report, version))
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        if (uris.isNotEmpty()) {
+            intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+            intent.clipData = ClipData.newRawUri("photo", uris[0]).apply { uris.drop(1).forEach { addItem(ClipData.Item(it)) } }
+        }
+        intent.selector = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+        if (uris.size < report.photos.size) toast("Some photos were cleared from the app's cache: attach them from the gallery.")
+        return try {
+            startActivity(intent)
+            true
+        } catch (e: ActivityNotFoundException) {
+            toast("No email app found. Use GitHub instead, or email ${ZoneReports.REPORT_EMAIL} yourself.")
+            false
+        }
+    }
+
+    private fun done() {
+        pending?.let { reports.remove(it.id) }
+        finish()
     }
 
     // --- State ----------------------------------------------------------------------------------

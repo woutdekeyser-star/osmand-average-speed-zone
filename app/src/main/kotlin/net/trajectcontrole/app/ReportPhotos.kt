@@ -27,8 +27,8 @@ import kotlin.math.abs
  *   moderator still sees them after GitHub strips the file's metadata;
  * - only GPS position and time written as EXIF data: everything else the camera app stored
  *   (phone model, settings, its own location) is dropped;
- * - saved in the gallery under Pictures/Trajectcontrole, where the browser's file picker finds it
- *   to attach it to the GitHub issue.
+ * - saved in the gallery under Pictures/Trajectcontrole, and a copy kept in the app's cache
+ *   ([sharedFile]) to attach to the report email.
  */
 object ReportPhotos {
     const val ALBUM = "Trajectcontrole"
@@ -51,10 +51,13 @@ object ReportPhotos {
         bitmap.recycle()
         writeExif(out, location, timeMillis)
         val saved = saveToGallery(context, out, name)
-        out.delete()
         raw.delete()
         return saved
     }
+
+    /** The processed photo kept for attaching to the email, or null when the cache was cleared. */
+    fun sharedFile(context: Context, name: String): File? =
+        File(File(context.cacheDir, "photos"), name).takeIf { it.exists() }
 
     private fun decodeUpright(raw: File): Bitmap? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }

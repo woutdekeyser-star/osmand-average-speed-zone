@@ -165,6 +165,56 @@ object ZoneReports {
             .joinToString("&") { (k, v) -> k + "=" + URLEncoder.encode(v, "UTF-8").replace("+", "%20") }
     }
 
+    /** Where the app sends reports by email; the moderator puts approved ones in the community list. */
+    const val REPORT_EMAIL = "woutdekeyser@gmail.com"
+
+    fun emailSubject(report: ZoneReport): String = "Trajectcontrole report: ${report.kind.label}, ${report.zone.name}"
+
+    /**
+     * The email body: a short explanation for the sender, the zone, the app's evidence, and for
+     * the moderator the prefilled issue link that puts the report through the community registry.
+     */
+    fun emailBody(report: ZoneReport, appVersion: String): String = buildString {
+        val z = report.zone
+        append("Hello,\n\n")
+        append(
+            when (report.kind) {
+                ZoneReport.Kind.NEW ->
+                    "I'd like to report a trajectcontrole (average speed check) that is not yet in the Trajectcontrole app, " +
+                        "so it can be added to the shared zone list after a check."
+                ZoneReport.Kind.CORRECTION ->
+                    "Something has changed in a trajectcontrole in the Trajectcontrole app (${report.reason.ifBlank { "correction" }}). " +
+                        "Below is the zone as it is now, so the shared zone list can be corrected after a check."
+                ZoneReport.Kind.REMOVED ->
+                    "The cameras of a trajectcontrole in the Trajectcontrole app are gone. Could it be removed from the shared zone list after a check?"
+            },
+        )
+        append("\n\n")
+        append("Report: ${report.kind.label}\n")
+        report.targetId?.let { append("Zone id: $it\n") }
+        append("Zone: ${z.name}\n")
+        if (report.kind != ZoneReport.Kind.REMOVED) {
+            append("Speed limit: ${num(z.maxSpeedKmh)} km/h\n")
+            append(if (z.isArea) "Village zone: enter and leave by any camera\n" else "Both directions: ${if (z.bidirectional) "yes" else "no"}\n")
+            z.lengthMeters?.let { append("Official length: ${num(it)} m\n") }
+        }
+        append("Cameras (latitude, longitude, in driving order):\n")
+        z.cameras.forEachIndexed { i, c ->
+            append("${i + 1}. ${c.lat}, ${c.lon}  https://www.openstreetmap.org/?mlat=${c.lat}&mlon=${c.lon}#map=18/${c.lat}/${c.lon}\n")
+        }
+        if (report.notes.isNotBlank()) append("\nNotes: ${report.notes.trim()}\n")
+        append("\nRecorded by the app:\n")
+        append(evidence(report, appVersion))
+        if (report.photos.isNotEmpty()) {
+            append("\nThe ${report.photos.size} photo(s) are attached; each shows where and when it was taken along the bottom.\n")
+        }
+        append("\nThank you!\n\n")
+        append("---\nFor the moderator: this link opens the report as a prefilled GitHub issue for the community list ")
+        append("(attach the photos there, then add the label approved):\n")
+        append(issueUrl(report, appVersion))
+        append("\n")
+    }
+
     /** The name of an estimated built-in zone without its "(estimate)" mark. */
     fun confirmedName(name: String): String = name.replace(Regex("""\s*\(estimate\)"""), "").trim()
 
