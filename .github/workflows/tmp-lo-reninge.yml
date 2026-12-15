@@ -11,25 +11,34 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
-          curl -sfL -m 1200 https://download.geofabrik.de/europe/belgium-latest.osm.pbf -o /tmp/be.pbf
-          osmium extract -b 2.66,50.90,2.90,51.03 /tmp/be.pbf -o /tmp/lo.pbf
-          osmium tags-filter /tmp/lo.pbf w/highway nw/man_made=surveillance nw/highway=speed_camera n/enforcement r/type=enforcement -o /tmp/lo-f.pbf
           mkdir -p tmp
-          osmium export /tmp/lo-f.pbf -f geojsonseq -a id -o tmp/lo-reninge.geojsonseq
+          i=0
+          # Lo, Reninge, Noordschote village centres (OSM API, small boxes)
+          for b in 2.725,50.970,2.770,50.995 2.770,50.935,2.810,50.962 2.805,50.940,2.845,50.968; do
+            i=$((i+1)); curl -s -m 180 -w "$b %{http_code}\n" "https://api.openstreetmap.org/api/0.6/map?bbox=$b" -o /tmp/box$i.osm
+          done
           python3 - <<'PY'
-          import json
-          keep=[]
-          for line in open('tmp/lo-reninge.geojsonseq'):
-              line=line.strip().lstrip('\x1e')
-              if not line: continue
-              f=json.loads(line); p=f['properties']
-              n=p.get('name') or ''
-              if n in ('Ooststraat','Zuidstraat','Ieperstraat','Dorpplaats','Middelstraat','Noordschoteplein','Markt','Lostraat','Sint-Maarten','Peperstraat') or p.get('man_made')=='surveillance' or p.get('highway')=='speed_camera' or 'enforcement' in p:
-                  keep.append(f)
-          json.dump(keep, open('tmp/lo-reninge.json','w'))
-          print(len(keep))
+          import json, xml.etree.ElementTree as ET
+          names={'Ooststraat','Zuidstraat','Ieperstraat','Dorpplaats','Middelstraat','Noordschoteplein','Markt','Lostraat','Sint-Maarten','Peperstraat','Westra','Weststraat','Noordstraat'}
+          out=[]
+          for i in (1,2,3):
+              r=ET.parse(f'/tmp/box{i}.osm').getroot()
+              nodes={n.get('id'):(float(n.get('lat')),float(n.get('lon'))) for n in r.findall('node')}
+              tag=lambda e:{t.get('k'):t.get('v') for t in e.findall('tag')}
+              for n in r.findall('node'):
+                  t=tag(n)
+                  if t.get('man_made')=='surveillance' or t.get('highway')=='speed_camera' or 'enforcement' in t:
+                      out.append({'box':i,'type':'node','id':n.get('id'),'tags':t,'pts':[nodes[n.get('id')]]})
+              for w in r.findall('way'):
+                  t=tag(w)
+                  if 'highway' in t and (t.get('name') in names or t.get('man_made')=='surveillance'):
+                      out.append({'box':i,'type':'way','id':w.get('id'),'tags':{k:t[k] for k in t if k in ('name','highway','maxspeed','oneway','zone:maxspeed','ref')},'pts':[nodes[x.get('ref')] for x in w.findall('nd') if x.get('ref') in nodes]})
+              for rel in r.findall('relation'):
+                  t=tag(rel)
+                  if t.get('type')=='enforcement':
+                      out.append({'box':i,'type':'relation','id':rel.get('id'),'tags':t,'members':[(m.get('type'),m.get('ref'),m.get('role'),nodes.get(m.get('ref'))) for m in rel.findall('member')]})
+          json.dump(out,open('tmp/lo-reninge.json','w'),indent=0)
+          print(len(out))
           PY
-          rm tmp/lo-reninge.geojsonseq
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
           git add tmp/lo-reninge.json; git commit -m "tmp Lo-Reninge streets"; git push
