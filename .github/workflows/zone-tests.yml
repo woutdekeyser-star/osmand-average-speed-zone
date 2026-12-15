@@ -2,9 +2,9 @@ name: Test registry scripts
 
 on:
   push:
-    paths: ["community/**", ".github/workflows/zone-*.yml", ".github/ISSUE_TEMPLATE/**"]
+    paths: ["community/**", "tools/zone-editor/**", "app/src/main/assets/builtin-zones.csv", ".github/workflows/zone-*.yml", ".github/ISSUE_TEMPLATE/**"]
   pull_request:
-    paths: ["community/**", ".github/workflows/zone-*.yml", ".github/ISSUE_TEMPLATE/**"]
+    paths: ["community/**", "tools/zone-editor/**", "app/src/main/assets/builtin-zones.csv", ".github/workflows/zone-*.yml", ".github/ISSUE_TEMPLATE/**"]
 
 jobs:
   test:
@@ -13,3 +13,4 @@ jobs:
       - uses: actions/checkout@v5
       - run: python3 -m unittest discover -s community/tests -v
       - run: python3 community/registry.py lint
+      - run: python3 -m unittest tools/zone-editor/test_zone_editor.py -v

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zone editor: builtin-zones.csv</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 14px/1.35 system-ui, sans-serif; color: #1d2430; }
+  body { display: grid; grid-template-columns: 320px 1fr 380px; grid-template-rows: auto 1fr; height: 100vh; }
+  header { grid-column: 1 / 4; display: flex; gap: 8px; align-items: center; padding: 6px 10px;
+           background: #24324a; color: #fff; }
+  header h1 { font-size: 15px; margin: 0 12px 0 0; font-weight: 600; }
+  header .path { opacity: .7; font-size: 12px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button { font: inherit; padding: 4px 10px; border: 1px solid #9aa6b8; border-radius: 4px; background: #fff; cursor: pointer; }
+  button:hover { background: #eef2f8; }
+  button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  button.primary:hover { background: #185ac0; }
+  button.danger { color: #b42318; border-color: #e3a7a1; }
+  button.small { padding: 1px 6px; font-size: 12px; }
+  button.active { background: #ffe08a; border-color: #c99a00; }
+  button:disabled { opacity: .45; cursor: default; }
+  #list { grid-row: 2; display: flex; flex-direction: column; border-right: 1px solid #d0d7e2; min-height: 0; }
+  #list .tools { padding: 8px; display: flex; gap: 6px; border-bottom: 1px solid #d0d7e2; }
+  #list input[type=search] { flex: 1; padding: 4px 6px; }
+  #list .count { padding: 4px 8px; font-size: 12px; color: #5b6576; border-bottom: 1px solid #eef0f4; }
+  #zones { overflow-y: auto; flex: 1; }
+  .zone { padding: 6px 8px; border-bottom: 1px solid #eef0f4; cursor: pointer; }
+  .zone:hover { background: #f4f7fb; }
+  .zone.sel { background: #dbe8ff; }
+  .zone .n { font-weight: 500; }
+  .zone .m { font-size: 12px; color: #5b6576; }
+  .zone.off .n { color: #8a93a3; text-decoration: line-through; }
+  .badge { display: inline-block; font-size: 11px; padding: 0 5px; border-radius: 8px; margin-left: 4px; vertical-align: 1px; }
+  .badge.changed { background: #ffe08a; }
+  .badge.new { background: #b7ebc6; }
+  .badge.est { background: #ffd8b5; color: #8a3b00; }
+  .zone.est { border-left: 4px solid #e07a00; padding-left: 4px; }
+  #list select { padding: 3px; }
+  .estbox { background: #fff4e8; border: 1px solid #f5c28f; border-radius: 4px; padding: 6px 8px; margin-top: 10px; font-size: 12px; }
+  .estbox label { font-size: 14px !important; color: inherit !important; margin: 0 !important; }
+  #map { grid-row: 2; min-height: 0; }
+  #edit { grid-row: 2; overflow-y: auto; border-left: 1px solid #d0d7e2; padding: 10px 12px; }
+  #edit h2 { font-size: 15px; margin: 0 0 8px; }
+  #edit label { display: block; margin: 8px 0 2px; font-size: 12px; color: #4a5465; }
+  #edit input[type=text], #edit input[type=number] { width: 100%; padding: 4px 6px; font: inherit; }
+  #edit .row { display: flex; gap: 8px; }
+  #edit .row > div { flex: 1; }
+  #edit .checks { display: flex; gap: 16px; margin-top: 10px; }
+  #edit .checks label { display: inline; margin: 0; font-size: 14px; color: inherit; }
+  .hint { font-size: 12px; color: #5b6576; margin-top: 3px; }
+  .cams { margin-top: 4px; }
+  .cam { display: grid; grid-template-columns: 22px 1fr auto; gap: 4px; align-items: center; margin-bottom: 4px; }
+  .cam .dot { width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 700;
+              display: flex; align-items: center; justify-content: center; }
+  .cam input { font-family: ui-monospace, monospace; font-size: 12px; padding: 3px 5px; width: 100%; }
+  .cam input.bad { border-color: #d92d20; background: #fff1f0; }
+  .cam .btns { display: flex; gap: 2px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .sep { border-top: 1px solid #e3e8ef; margin: 14px 0 8px; }
+  #status { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); background: #24324a; color: #fff;
+            padding: 6px 14px; border-radius: 6px; font-size: 13px; display: none; z-index: 1000; max-width: 70vw; }
+  #status.err { background: #b42318; }
+  .empty { color: #5b6576; padding: 20px 4px; }
+  .pickmode #map { cursor: crosshair; }
+  .pickmode .leaflet-container { cursor: crosshair; }
+  .num-icon { border-radius: 50%; color: #fff; font: 700 12px/24px system-ui; text-align: center;
+              border: 2px solid #fff; box-shadow: 0 0 3px rgba(0,0,0,.6); }
+  .osm-pop button { margin: 2px 2px 0 0; }
+  .osm-pop .tags { font-family: ui-monospace, monospace; font-size: 11px; max-height: 120px; overflow: auto; margin: 4px 0; }
+  .leaflet-container path:focus { outline: none; }
+  ul.problems { color: #b42318; padding-left: 18px; margin: 6px 0; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Zone editor</h1>
+  <span class="path" id="path"></span>
+  <button id="reload" title="Discard unsaved changes and read the file again">Reload file</button>
+  <button id="save" class="primary">Save file</button>
+</header>
+
+<section id="list">
+  <div class="tools">
+    <input type="search" id="search" placeholder="Search name, road or id">
+    <button id="new" title="Create a zone, then click the map to place its cameras">New zone</button>
+  </div>
+  <div class="tools">
+    <select id="kind" title="Which zones to list">
+      <option value="all">All zones</option>
+      <option value="confirmed">Confirmed only</option>
+      <option value="estimate">Estimates only</option>
+    </select>
+  </div>
+  <div class="count" id="count"></div>
+  <div id="zones"></div>
+</section>
+
+<div id="map"></div>
+
+<section id="edit"></section>
+<div id="status"></div>
+
+<script>
+"use strict";
+const EST_COLOR = "#e07a00";
+const EST_SUFFIX = " - estimate";
+const OLD_EST_SUFFIX = " (estimate)";
+// ---------- state ----------
+let zones = [];          // working copy: {key, name, cameras:[[lat,lon]], maxspeed, length_m, enabled, id, bidirectional}
+let original = new Map(); // key -> JSON of the zone as read from the file
+let deleted = [];        // zones removed since the last save
+let selKey = null;
+let pick = null;         // index of the camera the next map click places, or null
+let nextKey = 1;
+const COLORS = ["#12a150", "#d92d20", "#1f6feb", "#7a3cf0", "#e07a00", "#0e9384", "#c11574"];
+const camColor = i => i < 2 ? COLORS[i] : COLORS[2 + (i - 2) % (COLORS.length - 2)];
+const camLabel = (i, n) => n === 2 ? (i === 0 ? "Start" : "End") : `Camera ${i + 1}`;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const sel = () => zones.find(z => z.key === selKey);
+const snapshot = z => JSON.stringify({n: z.name, c: z.cameras, s: z.maxspeed, l: z.length_m, e: z.enabled, i: z.id, b: z.bidirectional, x: !!z.estimate});
+const isNew = z => !original.has(z.key);
+const isChanged = z => !isNew(z) && original.get(z.key) !== snapshot(z);
+const dirty = () => deleted.length > 0 || zones.some(z => isNew(z) || isChanged(z));
+
+function status(msg, err = false, ms = 3500) {
+  const s = $("status");
+  s.textContent = msg; s.className = err ? "err" : ""; s.style.display = "block";
+  clearTimeout(status.t); if (ms) status.t = setTimeout(() => s.style.display = "none", ms);
+}
+
+function dist(a, b) {
+  const r = 6371000, rad = Math.PI / 180;
+  const x = (b[1] - a[1]) * rad * Math.cos((a[0] + b[0]) / 2 * rad), y = (b[0] - a[0]) * rad;
+  return r * Math.hypot(x, y);
+}
+
+function slug(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "zone"; }
+function newId(name, self) {
+  const used = new Set(zones.filter(z => z !== self).map(z => z.id));
+  let base = "man-" + slug(name), id = base, n = 2;
+  while (used.has(id)) id = `${base}-${n++}`;
+  return id;
+}
+
+// ---------- coordinates from pasted text or links ----------
+// Returns [lat, lon], a Promise of it (for OSM node/way links), or null.
+function parseCoords(text) {
+  const t = text.trim();
+  if (!t) return null;
+  let m;
+  const ok = (lat, lon) => {
+    lat = parseFloat(String(lat).replace(",", ".")); lon = parseFloat(String(lon).replace(",", "."));
+    return isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? [lat, lon] : null;
+  };
+  if ((m = t.match(/openstreetmap\.org\/(node|way)\/(\d+)/))) return osmObject(m[1], m[2]);
+  if ((m = t.match(/[?&]mlat=(-?[\d.]+)&mlon=(-?[\d.]+)/))) return ok(m[1], m[2]);
+  if ((m = t.match(/[?&]pin=(-?[\d.]+),(-?[\d.]+)/))) return ok(m[1], m[2]);             // OsmAnd share link
+  if ((m = t.match(/[?&]lat=(-?[\d.]+)&lon=(-?[\d.]+)/))) return ok(m[1], m[2]);
+  if ((m = t.match(/!3d(-?[\d.]+)!4d(-?[\d.]+)/))) return ok(m[1], m[2]);                // Google place
+  if ((m = t.match(/@(-?[\d.]+),(-?[\d.]+)/))) return ok(m[1], m[2]);                    // Google map view
+  if ((m = t.match(/#map=\d+(?:\.\d+)?\/(-?[\d.]+)\/(-?[\d.]+)/))) return ok(m[1], m[2]); // OSM map view
+  if ((m = t.match(/^geo:(-?[\d.]+),(-?[\d.]+)/))) return ok(m[1], m[2]);
+  if ((m = t.match(/^(-?\d+,\d+)[\s;]+(-?\d+,\d+)$/))) return ok(m[1], m[2]);            // decimal commas
+  if ((m = t.match(/(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)/))) return ok(m[1], m[2]);
+  return null;
+}
+
+async function osmObject(type, id) {
+  const url = type === "node"
+    ? `https://api.openstreetmap.org/api/0.6/node/${id}.json`
+    : `https://api.openstreetmap.org/api/0.6/way/${id}/full.json`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`OpenStreetMap ${type} ${id}: HTTP ${r.status}`);
+  const nodes = (await r.json()).elements.filter(e => e.type === "node");
+  return [nodes.reduce((s, n) => s + n.lat, 0) / nodes.length, nodes.reduce((s, n) => s + n.lon, 0) / nodes.length];
+}
+
+async function resolveCoords(text) {
+  const v = parseCoords(text);
+  return v && typeof v.then === "function" ? await v : v;
+}
+
+// ---------- map ----------
+const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
+const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics"});
+const map = L.map("map", {layers: [osm]}).setView([51.05, 4.4], 9);
+L.control.layers({"OpenStreetMap": osm, "Satellite (Esri)": sat}).addTo(map);
+L.control.scale({imperial: false}).addTo(map);
+const legend = L.control({position: "bottomright"});
+legend.onAdd = () => { const d = L.DomUtil.create("div"); d.style.cssText = "background:#fff;padding:4px 8px;border-radius:4px;font-size:12px;box-shadow:0 0 3px rgba(0,0,0,.3)";
+  d.innerHTML = `<span style="display:inline-block;width:22px;border-top:3px solid #5b6576;vertical-align:middle"></span> confirmed &nbsp;
+    <span style="display:inline-block;width:22px;border-top:3px dashed ${EST_COLOR};vertical-align:middle"></span> estimate`; return d; };
+legend.addTo(map);
+const allLayer = L.layerGroup().addTo(map);
+const selLayer = L.layerGroup().addTo(map);
+const osmLayer = L.layerGroup().addTo(map);
+const routeLayer = L.layerGroup().addTo(map);
+
+function numIcon(i, n) {
+  const label = n === 2 ? (i === 0 ? "S" : "E") : String(i + 1);
+  return L.divIcon({className: "", iconSize: [28, 28], iconAnchor: [14, 14],
+    html: `<div class="num-icon" style="background:${camColor(i)};width:28px;height:28px;line-height:24px">${label}</div>`});
+}
+
+function drawAll() {
+  allLayer.clearLayers();
+  for (const z of zones) {
+    if (z.key === selKey || z.cameras.length < 2) continue;
+    const style = {color: z.estimate ? EST_COLOR : z.enabled ? "#5b6576" : "#b0b7c3", weight: z.estimate ? 4 : 3,
+                   opacity: z.enabled ? .8 : .5, dashArray: z.enabled ? (z.estimate ? "10 6" : null) : "4 6"};
+    const line = z.cameras.length > 2 ? L.polygon(z.cameras, {...style, fillOpacity: .05}) : L.polyline(z.cameras, style);
+    line.bindTooltip(`${esc(z.name)} (${z.maxspeed} km/h)${z.estimate ? "<br><b>Estimate, not confirmed</b>" : ""}`, {sticky: true}).on("click", () => select(z.key, false));
+    line.addTo(allLayer);
+    for (const c of z.cameras)
+      L.circleMarker(c, {radius: 3, color: z.estimate ? EST_COLOR : "#24324a", weight: 1, fillOpacity: .8}).on("click", () => select(z.key, false)).addTo(allLayer);
+  }
+}
+
+function drawSel() {
+  selLayer.clearLayers();
+  const z = sel();
+  if (!z) return;
+  const n = z.cameras.length;
+  if (n >= 2) {
+    const style = {color: z.estimate ? EST_COLOR : "#1f6feb", weight: 5, opacity: .85, dashArray: z.estimate ? "12 8" : null};
+    (n > 2 ? L.polygon(z.cameras, {...style, fillOpacity: .08}) : L.polyline(z.cameras, style)).addTo(selLayer);
+    if (n === 2 && !z.bidirectional) {
+      const [a, b] = z.cameras, mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const ang = Math.atan2(b[0] - a[0], (b[1] - a[1]) * Math.cos(mid[0] * Math.PI / 180)) * 180 / Math.PI;
+      L.marker(mid, {interactive: false, icon: L.divIcon({className: "", iconSize: [20, 20], iconAnchor: [10, 10],
+        html: `<div style="transform:rotate(${-ang}deg);color:${z.estimate ? EST_COLOR : "#1f6feb"};font:700 20px/20px system-ui;text-shadow:0 0 3px #fff">&#10148;</div>`})}).addTo(selLayer);
+    }
+  }
+  z.cameras.forEach((c, i) => {
+    const m = L.marker(c, {draggable: true, icon: numIcon(i, n), zIndexOffset: 1000})
+      .bindTooltip(`${camLabel(i, n)}<br>${c[0].toFixed(6)}, ${c[1].toFixed(6)}<br><i>drag to move</i>`);
+    m.on("dragend", e => { const p = e.target.getLatLng(); setCamera(i, [p.lat, p.lng]); });
+    m.addTo(selLayer);
+  });
+}
+
+map.on("click", e => {
+  if (pick === null) return;
+  setCamera(pick, [e.latlng.lat, e.latlng.lng]);
+});
+
+function setCamera(i, ll, keepPick = false) {
+  const z = sel();
+  if (!z) return;
+  ll = [+ll[0].toFixed(6), +ll[1].toFixed(6)];
+  if (i >= z.cameras.length) z.cameras.push(ll); else z.cameras[i] = ll;
+  if (!keepPick) {
+    // While creating a zone, go on to place the end camera.
+    pick = (pick === 0 && z.cameras.length < 2) ? 1 : null;
+  }
+  routeLayer.clearLayers();
+  refresh();
+}
+
+// ---------- OSM cameras via Overpass ----------
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+                  "https://maps.mail.ru/osm/tools/overpass/api/interpreter"];
+
+async function loadOsmCameras() {
+  if (map.getZoom() < 12) { status("Zoom in further (to a town or closer) to look up OSM cameras.", true); return; }
+  const b = map.getBounds();
+  const bbox = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(v => v.toFixed(5)).join(",");
+  const q = `[out:json][timeout:25][bbox:${bbox}];
+(
+  nw["highway"="speed_camera"];
+  nw["man_made"="surveillance"]["surveillance:type"="ALPR"];
+  nw["man_made"="surveillance"]["surveillance:zone"="traffic"];
+  node["enforcement"];
+);
+out center tags;
+rel["type"="enforcement"];
+out geom tags;`;
+  status("Looking up cameras in OpenStreetMap...", false, 0);
+  let data = null, lastErr = "";
+  for (const url of OVERPASS) {
+    try {
+      const r = await fetch(url, {method: "POST", body: new URLSearchParams({data: q})});
+      if (r.ok) { data = await r.json(); break; }
+      lastErr = `HTTP ${r.status} from ${new URL(url).host}`;
+    } catch (e) { lastErr = `${new URL(url).host}: ${e.message}`; }
+  }
+  if (!data) { status(`Overpass lookup failed (${lastErr}). Try again in a minute.`, true, 6000); return; }
+  osmLayer.clearLayers();
+  let cams = 0, rels = 0;
+  for (const el of data.elements) {
+    if (el.type === "relation") { drawRelation(el); rels++; continue; }
+    const ll = el.center ? [el.center.lat, el.center.lon] : [el.lat, el.lon];
+    if (ll[0] === undefined) continue;
+    const t = el.tags || {};
+    const isSpeed = t.highway === "speed_camera" || t.enforcement;
+    const m = L.circleMarker(ll, {radius: 8, color: "#fff", weight: 2, fillColor: isSpeed ? "#e07a00" : "#7a3cf0", fillOpacity: .95,
+                                  bubblingMouseEvents: false});
+    // While placing a camera, a click on an OSM camera puts it exactly there; otherwise it shows the choices.
+    m.on("click", () => pick !== null ? setCamera(pick, ll) : L.popup().setLatLng(ll).setContent(cameraPopup(el, ll)).openOn(map));
+    m.bindTooltip(t.highway === "speed_camera" ? "OSM speed camera" : t["surveillance:type"] === "ALPR" ? "OSM ANPR camera" : "OSM traffic camera");
+    m.addTo(osmLayer);
+    cams++;
+  }
+  status(`OpenStreetMap: ${cams} camera${cams === 1 ? "" : "s"} and ${rels} enforcement relation${rels === 1 ? "" : "s"} in view. Click one to use it.`);
+}
+
+function cameraPopup(el, ll) {
+  const z = sel(), d = document.createElement("div");
+  d.className = "osm-pop";
+  const tags = Object.entries(el.tags || {}).map(([k, v]) => `${esc(k)}=${esc(v)}`).join("<br>");
+  d.innerHTML = `<b>OSM ${el.type} <a href="https://www.openstreetmap.org/${el.type}/${el.id}" target="_blank" rel="noopener">${el.id}</a></b>
+    <div class="tags">${tags || "(no tags)"}</div><div>${ll[0].toFixed(6)}, ${ll[1].toFixed(6)}</div><div class="b"></div>`;
+  const box = d.querySelector(".b");
+  const add = (label, fn) => { const b = document.createElement("button"); b.className = "small"; b.textContent = label;
+                               b.onclick = () => { fn(); map.closePopup(); }; box.appendChild(b); };
+  if (!z) { box.textContent = "Select or create a zone to use this camera."; return d; }
+  const n = z.cameras.length;
+  add(n === 2 || n < 2 ? "Use as start" : "Use as camera 1", () => setCamera(0, ll, true));
+  if (n >= 1) add(n <= 2 ? "Use as end" : "Use as camera 2", () => setCamera(1, ll, true));
+  if (n >= 2) add("Add as extra camera", () => setCamera(n, ll, true));
+  return d;
+}
+
+function drawRelation(rel) {
+  const t = rel.tags || {};
+  const pts = {from: [], to: [], device: [], other: []};
+  for (const m of rel.members || []) {
+    let ll = null;
+    if (m.type === "node" && m.lat !== undefined) ll = [m.lat, m.lon];
+    else if (m.geometry && m.geometry.length) ll = [m.geometry.reduce((s, p) => s + p.lat, 0) / m.geometry.length,
+                                                    m.geometry.reduce((s, p) => s + p.lon, 0) / m.geometry.length];
+    if (ll) (pts[m.role] || pts.other).push(ll);
+  }
+  const cams = pts.device.length >= 2 ? pts.device : [...pts.from, ...pts.to];
+  if (cams.length < 1) return;
+  const line = L.polyline(cams.length > 1 ? cams : [cams[0], cams[0]], {color: "#7a3cf0", weight: 4, dashArray: "8 6", bubblingMouseEvents: false});
+  line.bindTooltip(`OSM enforcement relation ${rel.id}${t.enforcement ? " (" + esc(t.enforcement) + ")" : ""}`, {sticky: true});
+  line.bindPopup(() => {
+    const d = document.createElement("div");
+    d.className = "osm-pop";
+    d.innerHTML = `<b>OSM relation <a href="https://www.openstreetmap.org/relation/${rel.id}" target="_blank" rel="noopener">${rel.id}</a></b>
+      <div class="tags">${Object.entries(t).map(([k, v]) => `${esc(k)}=${esc(v)}`).join("<br>")}</div>`;
+    const b = document.createElement("button"); b.className = "small"; b.textContent = "New zone from this relation";
+    b.onclick = () => {
+      const limit = parseInt(t.maxspeed, 10);
+      const name = t.name || (t.ref ? `Trajectcontrole ${t.ref}` : `Trajectcontrole OSM ${rel.id}`);
+      createZone({name, cameras: cams.map(c => [+c[0].toFixed(6), +c[1].toFixed(6)]), maxspeed: isFinite(limit) ? limit : 70});
+      map.closePopup();
+    };
+    d.appendChild(b);
+    return d;
+  });
+  line.addTo(osmLayer);
+  line.bringToBack();  // keep the camera dots clickable on top of the relation line
+}
+
+// ---------- road length via OSRM ----------
+async function measureRoad() {
+  const z = sel();
+  if (!z || z.cameras.length !== 2) return;
+  const [a, b] = z.cameras;
+  status("Measuring along the road...", false, 0);
+  try {
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`);
+    const j = await r.json();
+    if (j.code !== "Ok") throw new Error(j.message || j.code);
+    const route = j.routes[0];
+    routeLayer.clearLayers();
+    L.geoJSON(route.geometry, {style: {color: "#0e9384", weight: 4, opacity: .8}}).addTo(routeLayer);
+    z.length_m = Math.round(route.distance);
+    refresh();
+    status(`Road distance start to end: ${z.length_m} m (route shown in teal; check it follows the right road).`, false, 6000);
+  } catch (e) { status(`Road measurement failed: ${e.message}`, true); }
+}
+
+// ---------- list ----------
+function renderList() {
+  const q = $("search").value.trim().toLowerCase();
+  const kind = $("kind").value;
+  const shown = zones.filter(z => (!q || z.name.toLowerCase().includes(q) || z.id.toLowerCase().includes(q)) &&
+    (kind === "all" || (kind === "estimate") === !!z.estimate));
+  $("zones").innerHTML = shown.map(z => `
+    <div class="zone ${z.key === selKey ? "sel" : ""} ${z.enabled ? "" : "off"} ${z.estimate ? "est" : ""}" data-key="${z.key}">
+      <div class="n">${esc(z.name || "(no name)")}${z.estimate ? '<span class="badge est">estimate</span>' : ""}${isNew(z) ? '<span class="badge new">new</span>' : isChanged(z) ? '<span class="badge changed">edited</span>' : ""}</div>
+      <div class="m">${z.maxspeed} km/h · ${z.cameras.length} camera${z.cameras.length === 1 ? "" : "s"}${z.bidirectional ? " · both ways" : ""} · ${esc(z.id)}</div>
+    </div>`).join("");
+  const changed = zones.filter(z => isNew(z) || isChanged(z)).length;
+  const nEst = zones.filter(z => z.estimate).length;
+  $("count").textContent = `${shown.length} of ${zones.length} zones (${nEst} estimates)` +
+    (changed || deleted.length ? ` · unsaved: ${changed} new/edited, ${deleted.length} deleted` : "");
+  $("save").disabled = !dirty();
+  const el = $("zones").querySelector(".sel");
+  if (el && renderList.scroll) { el.scrollIntoView({block: "nearest"}); renderList.scroll = false; }
+}
+$("zones").addEventListener("click", e => { const d = e.target.closest(".zone"); if (d) select(+d.dataset.key, true); });
+$("search").addEventListener("input", renderList);
+$("kind").addEventListener("change", renderList);
+
+// ---------- editor panel ----------
+function renderEdit() {
+  const z = sel(), box = $("edit");
+  document.body.classList.toggle("pickmode", pick !== null);
+  if (!z) {
+    box.innerHTML = `<div class="empty"><p>Select a zone in the list or on the map, or click <b>New zone</b>.</p>
+      <p>To use cameras that are already in OpenStreetMap, zoom in and click <b>Show OSM cameras</b>.</p></div>
+      <div class="actions"><button id="osmcams">Show OSM cameras in view</button></div>`;
+    $("osmcams").onclick = loadOsmCameras;
+    return;
+  }
+  const n = z.cameras.length;
+  const straight = n >= 2 ? Math.round(dist(z.cameras[0], z.cameras[1])) : null;
+  box.innerHTML = `
+    <h2>${isNew(z) ? "New zone" : "Edit zone"}</h2>
+    <label for="f-name">Name</label>
+    <input type="text" id="f-name" value="${esc(z.name)}">
+    <div class="row">
+      <div><label for="f-speed">Limit (km/h)</label><input type="number" id="f-speed" min="20" max="120" step="10" value="${z.maxspeed}"></div>
+      <div><label for="f-len">Length (m, optional)</label><input type="number" id="f-len" min="0" step="10" value="${z.length_m ?? ""}"></div>
+    </div>
+    <div class="hint">${n === 2 ? `Straight line start to end: ${straight} m. <button class="small" id="measure">Measure along road</button>`
+                                : n > 2 ? "Area zone: the length is not used." : ""}</div>
+    <div class="checks">
+      <label><input type="checkbox" id="f-on" ${z.enabled ? "checked" : ""}> Enabled</label>
+      <label><input type="checkbox" id="f-bi" ${z.bidirectional ? "checked" : ""}> Both directions</label>
+    </div>
+    <div class="estbox"><label><input type="checkbox" id="f-est" ${z.estimate ? "checked" : ""}> Estimate, not confirmed</label>
+      <div class="hint">Tick when a camera position is guessed (for example the end found by following the road for the
+        AWV length). Untick once both cameras are checked; "${EST_SUFFIX.trim()}" is added to or removed from the name.</div></div>
+    <label for="f-id">Id ${isNew(z) ? "(made from the name; must start with man-)" : "(kept, so phones keep their on/off choice)"}</label>
+    <input type="text" id="f-id" value="${esc(z.id)}" ${isNew(z) ? "" : "readonly"}>
+
+    <div class="sep"></div>
+    <b>Cameras</b>
+    <div class="hint">${n <= 2 ? "Two cameras: a section from start to end." : "Three or more: an area (village) zone."}
+      Paste coordinates or a link (OSM, OsmAnd, Google Maps, <code>51.18, 4.41</code>), click the map after
+      <b>Pick</b>, drag a marker, or use an OSM camera.</div>
+    <div class="cams" id="cams">${z.cameras.map((c, i) => `
+      <div class="cam">
+        <div class="dot" style="background:${camColor(i)}" title="${camLabel(i, n)}">${n === 2 ? (i ? "E" : "S") : i + 1}</div>
+        <input type="text" data-i="${i}" value="${c[0].toFixed(6)}, ${c[1].toFixed(6)}" title="${camLabel(i, n)}">
+        <div class="btns">
+          <button class="small ${pick === i ? "active" : ""}" data-pick="${i}" title="Click the map to place this camera">Pick</button>
+          <button class="small" data-up="${i}" title="Move up" ${i === 0 ? "disabled" : ""}>&uarr;</button>
+          <button class="small" data-del="${i}" title="Remove this camera">&times;</button>
+        </div>
+      </div>`).join("")}
+      ${pick !== null && pick >= n ? `<div class="hint"><b>Click the map to place ${n === 0 ? "the start camera" : n === 1 ? "the end camera" : "the new camera"}.</b>
+        <button class="small" id="cancelpick">Cancel</button></div>` : ""}
+    </div>
+    <div class="actions">
+      <button id="addcam">Add camera</button>
+      <button id="reverse" ${n < 2 ? "disabled" : ""} title="Swap the order of the cameras (driving direction)">Reverse direction</button>
+      <button id="osmcams">Show OSM cameras in view</button>
+    </div>
+    <div class="sep"></div>
+    <div class="actions">
+      <button id="zoom">Zoom to zone</button>
+      <button id="dup" title="New zone with the same settings and the cameras in reverse order">Copy for other direction</button>
+      ${isChanged(z) ? '<button id="revert">Undo changes</button>' : ""}
+      <button id="delete" class="danger">Delete zone</button>
+    </div>
+    <ul class="problems" id="problems"></ul>`;
+
+  const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+  on("f-name", "input", e => { z.name = e.target.value; if (isNew(z)) { z.id = newId(z.name, z); $("f-id").value = z.id; } renderList(); drawAll(); });
+  on("f-speed", "input", e => { z.maxspeed = e.target.value === "" ? "" : +e.target.value; renderList(); showProblems(); });
+  on("f-len", "input", e => { z.length_m = e.target.value === "" ? null : +e.target.value; renderList(); });
+  on("f-on", "change", e => { z.enabled = e.target.checked; refresh(); });
+  on("f-bi", "change", e => { z.bidirectional = e.target.checked; refresh(); });
+  on("f-est", "change", e => {
+    z.estimate = e.target.checked;
+    const suffix = [EST_SUFFIX, OLD_EST_SUFFIX].find(s => z.name.endsWith(s));
+    const base = suffix ? z.name.slice(0, -suffix.length) : z.name;
+    z.name = z.estimate ? base + EST_SUFFIX : base;
+    refresh();
+  });
+  on("f-id", "input", e => { z.id = e.target.value.trim(); renderList(); showProblems(); });
+  on("measure", "click", measureRoad);
+  on("addcam", "click", () => { pick = z.cameras.length; renderEdit(); });
+  on("cancelpick", "click", () => { pick = null; renderEdit(); });
+  on("reverse", "click", () => { z.cameras.reverse(); routeLayer.clearLayers(); refresh(); });
+  on("osmcams", "click", loadOsmCameras);
+  on("zoom", "click", () => zoomTo(z));
+  on("dup", "click", () => { createZone({...JSON.parse(JSON.stringify(z)), cameras: [...z.cameras].reverse().map(c => [...c])});
+    status("Copy made with the cameras in reverse order, for the other direction. Check the name and cameras."); });
+  on("revert", "click", () => { Object.assign(z, unsnap(original.get(z.key))); refresh(); });
+  on("delete", "click", () => {
+    if (!confirm(`Delete "${z.name}"? It is removed from the file when you save.`)) return;
+    zones = zones.filter(x => x !== z);
+    if (!isNew(z)) deleted.push(z);
+    selKey = null; pick = null; refresh();
+    status(`Deleted "${z.name}". Reload file to undo before saving.`);
+  });
+  $("cams").addEventListener("click", e => {
+    const t = e.target;
+    if (t.dataset.pick !== undefined) { const i = +t.dataset.pick; pick = pick === i ? null : i; renderEdit(); }
+    else if (t.dataset.up !== undefined) { const i = +t.dataset.up; [z.cameras[i - 1], z.cameras[i]] = [z.cameras[i], z.cameras[i - 1]]; refresh(); }
+    else if (t.dataset.del !== undefined) { z.cameras.splice(+t.dataset.del, 1); pick = null; refresh(); }
+  });
+  $("cams").addEventListener("change", async e => {
+    const t = e.target;
+    if (t.dataset.i === undefined) return;
+    try {
+      const ll = await resolveCoords(t.value);
+      if (!ll) { t.classList.add("bad"); status("Could not read coordinates from that text.", true); return; }
+      setCamera(+t.dataset.i, ll, true);
+    } catch (err) { t.classList.add("bad"); status(err.message, true); }
+  });
+  $("cams").addEventListener("paste", e => {  // apply a paste straight away
+    if (e.target.dataset.i !== undefined) setTimeout(() => e.target.dispatchEvent(new Event("change", {bubbles: true})), 0);
+  });
+  showProblems();
+}
+
+function zoneProblems(z) {
+  const p = [];
+  if (!z.name.trim()) p.push("Name is empty.");
+  if (/[;\n]/.test(z.name)) p.push("Name may not contain ';'.");
+  if (z.cameras.length < 2) p.push("Place at least two cameras.");
+  if (!(z.maxspeed >= 20 && z.maxspeed <= 120)) p.push("Limit must be between 20 and 120 km/h.");
+  if (!/^(osm|awv|man)-/.test(z.id)) p.push("Id must start with man- (or osm-/awv-).");
+  if (zones.some(o => o !== z && o.id === z.id)) p.push("Another zone already has this id.");
+  return p;
+}
+function showProblems() { const z = sel(), el = $("problems"); if (z && el) el.innerHTML = zoneProblems(z).map(p => `<li>${esc(p)}</li>`).join(""); }
+
+function unsnap(s) { const o = JSON.parse(s); return {name: o.n, cameras: o.c, maxspeed: o.s, length_m: o.l, enabled: o.e, id: o.i, bidirectional: o.b, estimate: o.x}; }
+
+function refresh() { renderList(); renderEdit(); drawAll(); drawSel(); }
+
+function zoomTo(z) {
+  if (z.cameras.length) map.fitBounds(L.latLngBounds(z.cameras).pad(0.4), {maxZoom: 17});
+}
+
+function select(key, zoom) {
+  if (selKey !== key) { pick = null; routeLayer.clearLayers(); }
+  selKey = key;
+  renderList.scroll = true;
+  refresh();
+  const z = sel();
+  if (z && zoom) zoomTo(z);
+}
+
+function createZone(fields) {
+  const z = {name: "New zone", cameras: [], maxspeed: 70, length_m: null, enabled: true, bidirectional: false, estimate: false, ...fields, key: nextKey++};
+  z.id = newId(z.name, z);
+  zones.push(z);
+  $("search").value = "";
+  select(z.key, z.cameras.length > 0);
+  if (z.cameras.length === 0) { pick = 0; renderEdit(); status("Click the map where the start camera is, then where the end camera is."); }
+  setTimeout(() => { const f = $("f-name"); if (f && z.cameras.length === 0) f.select(); }, 0);
+}
+$("new").onclick = () => createZone({});
+
+// ---------- file ----------
+async function load() {
+  const r = await fetch("/api/zones");
+  const j = await r.json();
+  if (j.error) { status(j.error, true, 0); return; }
+  $("path").textContent = j.path;
+  zones = j.zones.map(z => ({key: nextKey++, ...z}));
+  original = new Map(zones.map(z => [z.key, snapshot(z)]));
+  deleted = []; selKey = null; pick = null;
+  refresh();
+  if (zones.length) map.fitBounds(L.latLngBounds(zones.flatMap(z => z.cameras)).pad(0.05));
+  if (j.errors.length) status(`${j.errors.length} line(s) could not be read and will be dropped on save: ${j.errors.join("; ")}`, true, 0);
+}
+
+$("reload").onclick = () => { if (!dirty() || confirm("Discard all unsaved changes?")) load(); };
+$("save").onclick = async () => {
+  const bad = zones.map(z => [z, zoneProblems(z)]).filter(([, p]) => p.length);
+  if (bad.length) { select(bad[0][0].key, true); status(`Fix "${bad[0][0].name}" first: ${bad[0][1].join(" ")}`, true, 6000); return; }
+  const payload = zones.map(({key, ...z}) => z);
+  const r = await fetch("/api/zones", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({zones: payload})});
+  const j = await r.json();
+  if (!j.ok) { status("Not saved: " + (j.problems || [j.error]).join("; "), true, 0); return; }
+  original = new Map(zones.map(z => [z.key, snapshot(z)]));
+  deleted = [];
+  refresh();
+  status(`Saved ${j.count} zones. The previous file is kept as .bak.`);
+};
+window.addEventListener("beforeunload", e => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && pick !== null) { pick = null; renderEdit(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); $("save").click(); }
+});
+
+load();
+</script>
+</body>
+</html>
