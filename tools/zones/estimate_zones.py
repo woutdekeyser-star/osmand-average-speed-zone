@@ -12,7 +12,7 @@ and does not loop back.
 
 The zones are added with an id starting with "man-est-", "(estimate)" at the end of the name and
 estimate=true. Existing zones are left as they are; estimated zones from an earlier run (man-est-
-ids) are replaced. A zone is skipped when the AWV list gives no length, when it is already covered
+ids still flagged estimate) are replaced; ones whose flag was switched off are kept. A zone is skipped when the AWV list gives no length, when it is already covered
 by a zone in the list, or when it is in SKIP below.
 """
 import csv
@@ -132,7 +132,8 @@ def main(cand_path, csv_path, report_path):
         comments, zones, errors = ze.parse_csv(f.read())
     if errors:
         sys.exit(f"{csv_path} has errors: {errors}")
-    kept = [z for z in zones if not z["id"].startswith("man-est-")]
+    # Estimates someone has since checked (estimate flag switched off) are kept as they are.
+    kept = [z for z in zones if not (z["id"].startswith("man-est-") and z.get("estimate"))]
     existing = list(kept)
     added, report = [], []
     used_ids = {z["id"] for z in kept}
@@ -176,11 +177,14 @@ def main(cand_path, csv_path, report_path):
         limit = dominant_limit(site) or item.get("start_maxspeed") or default_limit(item["road"])
         length = round(float(str(item["length_km"]).replace(",", ".")) * 1000)
         zid = "man-est-" + slug(f"{item['road']}-{item['municipality']}-{item['length_km']}-{item['direction']}")
+        if zid in used_ids and any(z["id"] == zid and z["id"].startswith("man-est-") for z in kept):
+            row["result"] = "skipped: checked by hand already"
+            continue
         while zid in used_ids:
             zid += "-2"
         used_ids.add(zid)
         z = {"name": zone_name(item), "cameras": [[round(start[0], 6), round(start[1], 6)], [round(end[0], 6), round(end[1], 6)]],
-             "maxspeed": limit, "length_m": length, "enabled": item["status"] != "Installatie bezig", "id": zid,
+             "maxspeed": limit, "length_m": length, "enabled": True, "id": zid,
              "bidirectional": bidirectional, "estimate": True}
         added.append(z)
         margin = 1.0 if why["margin"] is None else why["margin"]  # None: the road gave only one possible end

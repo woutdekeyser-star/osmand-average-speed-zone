@@ -71,8 +71,7 @@ version), so bump `versionCode` when you ship a changed list.
 `tools/zones/estimate_zones.py` adds zones for the AWV list entries (and zones listed on
 flitspalen.be) that could not be placed from OpenStreetMap: one camera is known, the other is put
 at the AWV section length along the road, on the side where an OSM camera is, the speed limit
-stays the same and the road continues. They carry `estimate=true` (a 12th CSV column, written only
-when true), `(estimate)` in the name and an id starting with `man-est-`, so a rebuild keeps them.
+stays the same and the road continues. They carry `estimate=true` (12th CSV column), `(estimate)` in the name and an id starting with `man-est-`, so a rebuild keeps them.
 The possible ends come from the *Estimate unplaced zones* workflow
 (`tools/zones/estimate-candidates.json`); `tools/zones/estimate-report.csv` lists the choice and a
 confidence (good, fair, weak) per zone.

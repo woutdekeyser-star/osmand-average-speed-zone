@@ -348,7 +348,7 @@ def main():
         rows.append([
             name, f"{cams[0][0]:.6f}", f"{cams[0][1]:.6f}", f"{cams[1][0]:.6f}", f"{cams[1][1]:.6f}",
             str(z["speed"]), length, "true", zone_id(z),
-            "true" if z["bi"] else "false", extra,
+            "true" if z["bi"] else "false", extra, "false",
         ])
     # Zones added by hand with tools/zone-editor (ids starting with "man-") are not in OSM or the AWV
     # list; carry them over from the current file so a rebuild does not drop them.
@@ -357,8 +357,9 @@ def main():
         with open(OUT, encoding="utf-8", newline="") as f:
             for rec in csv.reader(line for line in f if line.strip() and not line.startswith("#")):
                 if len(rec) > 8 and rec[8].startswith("man-"):
-                    # Keep the 12th column (estimate) only when set, as the zone editor writes it.
-                    manual.append(rec[:12] if len(rec) > 11 and rec[11] else (rec + [""] * 11)[:11])
+                    rec = (rec + [""] * 12)[:12]
+                    rec[11] = rec[11] or "false"
+                    manual.append(rec)
     except FileNotFoundError:
         pass
     rows += manual
