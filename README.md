@@ -62,10 +62,25 @@ the `trajectcontrole-debug-apk` artifact.
 6. Navigate in OsmAnd as usual. The widgets appear only inside a zone and hide outside it. The
    app's notification shows the same numbers and has a Stop button.
 
+### Arrow pop-up
+
+While you are inside a zone, a large arrow floats over OsmAnd: red and pointing up when your zone
+average is above the limit, green and pointing down when it is below, with the difference in km/h
+inside (one decimal below 2 km/h). Drag it where you want it. It needs Android's *Display over other
+apps* permission: tap **Allow the arrow pop-up over OsmAnd** in the app. The OsmAnd widgets remain
+available but are optional.
+
+### Village zones (three or more cameras)
+
+Some zones cover every road into a village centre. Add the extra cameras in the zone editor (one
+`lat, lon` per line) or share them from OsmAnd as *Extra camera*. The average then counts from the
+camera you enter by to whichever other camera you leave by; leaving by the same camera gives no
+result.
+
 ### Trying it without driving
 
 Long-press a zone in the app's list and pick **Start to end** (or **End to start** for a
-bidirectional zone). The app then replays a made-up drive along the straight line through that
+bidirectional zone, or an entry and exit camera for a village zone). The app then replays a made-up drive along the straight line through that
 zone: 15% over the limit for the first part, 15% under after that, so the widgets show every advice
 state. Real GPS is ignored meanwhile. For OsmAnd's map to follow the simulated drive, give
 Trajectcontrole the **System** permission in OsmAnd's **Menu, Plugins** screen; without it only the

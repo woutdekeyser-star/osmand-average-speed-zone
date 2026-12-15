@@ -37,6 +37,7 @@ class TrackingService : Service() {
     private lateinit var store: ZoneStore
     private lateinit var tracker: ZoneTracker
     private lateinit var bridge: OsmAndBridge
+    private lateinit var overlay: ArrowOverlay
     private lateinit var locationManager: LocationManager
     private var lastFixMillis = 0L
     private var summary: String? = null
@@ -64,6 +65,7 @@ class TrackingService : Service() {
         store = ZoneStore(this)
         tracker = ZoneTracker(store.load())
         bridge = OsmAndBridge(this, IconFactory(this))
+        overlay = ArrowOverlay(this)
         locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
     }
 
@@ -73,8 +75,10 @@ class TrackingService : Service() {
             return START_NOT_STICKY
         }
         val simulateZone = intent?.getStringExtra(EXTRA_SIMULATE_ZONE)
+        val entryCamera = intent?.getIntExtra(EXTRA_ENTRY_CAMERA, 0) ?: 0
+        val exitCamera = intent?.getIntExtra(EXTRA_EXIT_CAMERA, 1) ?: 1
         if (isRunning) {
-            simulateZone?.let { startSimulation(it) }
+            simulateZone?.let { startSimulation(it, entryCamera, exitCamera) }
             return START_STICKY
         }
 
@@ -93,7 +97,7 @@ class TrackingService : Service() {
         bridge.showZones(store.load())
         bridge.show(Display.idle())
         isRunning = true
-        simulateZone?.let { startSimulation(it) }
+        simulateZone?.let { startSimulation(it, entryCamera, exitCamera) }
         return START_STICKY
     }
 
@@ -102,6 +106,7 @@ class TrackingService : Service() {
         locationManager.removeUpdates(listener)
         ZoneStore.listeners -= zonesChanged
         bridge.disconnect()
+        overlay.hide()
         isRunning = false
         super.onDestroy()
     }
@@ -126,14 +131,15 @@ class TrackingService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private var simulating = false
 
-    private fun startSimulation(zoneId: String) {
+    private fun startSimulation(zoneId: String, entryCamera: Int, exitCamera: Int) {
         val zone = store.load().flatMap { if (it.bidirectional) listOf(it, it.reversed()) else listOf(it) }
             .firstOrNull { it.id == zoneId } ?: return
         handler.removeCallbacksAndMessages(null)
         simulating = true
         tracker.reset()
         summary = null
-        val fixes = DriveSimulator.drive(zone, System.currentTimeMillis())
+        if (entryCamera !in zone.cameras.indices || exitCamera !in zone.cameras.indices || entryCamera == exitCamera) return
+        val fixes = DriveSimulator.drive(zone, System.currentTimeMillis(), entryCamera, exitCamera)
         fixes.forEachIndexed { i, sim ->
             handler.postDelayed({
                 val f = sim.fix
@@ -163,6 +169,8 @@ class TrackingService : Service() {
         if (state == null && tracker.activeZone == null) state = Display.idle()
         state?.let {
             bridge.show(it)
+            val over = it.overLimit
+            if (over == null) overlay.hide() else overlay.show(over, it.deviationLabel)
             val title = if (tracker.activeZone != null) {
                 "${tracker.activeZone?.name}: ${it.advice.value}  avg ${it.average.value} / ${it.limit.value}"
             } else {
@@ -204,6 +212,8 @@ class TrackingService : Service() {
     companion object {
         const val ACTION_STOP = "net.trajectcontrole.app.STOP"
         const val EXTRA_SIMULATE_ZONE = "simulate_zone"
+        const val EXTRA_ENTRY_CAMERA = "entry_camera"
+        const val EXTRA_EXIT_CAMERA = "exit_camera"
         private const val CHANNEL_ID = "monitor"
         private const val NOTIFICATION_ID = 1
         private const val GPS_GAP_MILLIS = 30_000L
@@ -216,10 +226,14 @@ class TrackingService : Service() {
             ContextCompat.startForegroundService(context, Intent(context, TrackingService::class.java))
 
         /** Runs a made-up drive through the zone (starts monitoring first if needed). */
-        fun simulate(context: Context, zoneId: String) = ContextCompat.startForegroundService(
-            context,
-            Intent(context, TrackingService::class.java).putExtra(EXTRA_SIMULATE_ZONE, zoneId),
-        )
+        fun simulate(context: Context, zoneId: String, entryCamera: Int = 0, exitCamera: Int = 1) =
+            ContextCompat.startForegroundService(
+                context,
+                Intent(context, TrackingService::class.java)
+                    .putExtra(EXTRA_SIMULATE_ZONE, zoneId)
+                    .putExtra(EXTRA_ENTRY_CAMERA, entryCamera)
+                    .putExtra(EXTRA_EXIT_CAMERA, exitCamera),
+            )
 
         fun stop(context: Context) = context.stopService(Intent(context, TrackingService::class.java))
     }

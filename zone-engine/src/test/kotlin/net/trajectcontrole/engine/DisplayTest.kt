@@ -44,4 +44,16 @@ class DisplayTest {
         val d = Display.of(status(Advice.SLOW_DOWN, 66.2))
         assertEquals(WidgetText("72 / 70", "avg / limit, \u25BC 66 max, +2 km/h"), d.summary)
     }
+
+    @Test
+    fun `arrow pop-up shows one decimal below 2 km per hour`() {
+        assertEquals("1,4", Display.deviationLabel(1.44))
+        assertEquals("0,3", Display.deviationLabel(-0.3))
+        assertEquals("6", Display.deviationLabel(-6.2))
+        assertEquals("13", Display.deviationLabel(12.6))
+        val over = Display.of(status(Advice.SLOW_DOWN, 66.2))
+        assertEquals(true, over.overLimit)
+        assertEquals("2", over.deviationLabel)
+        assertEquals(null, Display.idle().overLimit)
+    }
 }

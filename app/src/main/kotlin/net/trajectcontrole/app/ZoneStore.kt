@@ -40,6 +40,16 @@ class ZoneStore(context: Context) {
         get() = readPoint("end")
         set(value) = writePoint("end", value)
 
+    /** Extra cameras picked for a new village zone. */
+    var draftExtra: List<GeoPoint>
+        get() = prefs.getString("extra", null).orEmpty().split('|').filter { it.isNotBlank() }.mapNotNull { s ->
+            val p = s.split(' ')
+            val lat = p.getOrNull(0)?.toDoubleOrNull()
+            val lon = p.getOrNull(1)?.toDoubleOrNull()
+            if (lat != null && lon != null) GeoPoint(lat, lon) else null
+        }
+        set(value) = prefs.edit().putString("extra", value.joinToString("|") { "${it.lat} ${it.lon}" }).apply()
+
     private fun readPoint(key: String): GeoPoint? {
         val lat = prefs.getString("${key}_lat", null)?.toDoubleOrNull() ?: return null
         val lon = prefs.getString("${key}_lon", null)?.toDoubleOrNull() ?: return null

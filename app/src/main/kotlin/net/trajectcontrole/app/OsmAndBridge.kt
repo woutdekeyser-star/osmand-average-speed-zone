@@ -128,12 +128,19 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
             a.removeMapLayer(RemoveMapLayerParams(LAYER_ID))
             val points = list.filter { it.enabled }.flatMap { z ->
                 val limit = "${z.maxSpeedKmh.toInt()} km/h" + if (z.bidirectional) ", both directions" else ""
-                listOf(
-                    AMapPoint("${z.id}-s", "S", z.name, "Trajectcontrole start, $limit", LAYER_ID,
-                        Color.rgb(46, 125, 50), ALatLon(z.start.lat, z.start.lon), null, null),
-                    AMapPoint("${z.id}-e", "E", z.name, "Trajectcontrole end, $limit", LAYER_ID,
-                        Color.rgb(198, 40, 40), ALatLon(z.end.lat, z.end.lon), null, null),
-                )
+                if (z.isArea) {
+                    z.cameras.mapIndexed { i, c ->
+                        AMapPoint("${z.id}-c$i", "C", z.name, "Village zone camera ${i + 1}, $limit", LAYER_ID,
+                            Color.rgb(21, 101, 192), ALatLon(c.lat, c.lon), null, null)
+                    }
+                } else {
+                    listOf(
+                        AMapPoint("${z.id}-s", "S", z.name, "Trajectcontrole start, $limit", LAYER_ID,
+                            Color.rgb(46, 125, 50), ALatLon(z.start.lat, z.start.lon), null, null),
+                        AMapPoint("${z.id}-e", "E", z.name, "Trajectcontrole end, $limit", LAYER_ID,
+                            Color.rgb(198, 40, 40), ALatLon(z.end.lat, z.end.lon), null, null),
+                    )
+                }
             }
             a.addMapLayer(AddMapLayerParams(AMapLayer(LAYER_ID, "Trajectcontroles", 5.5f, points)))
         }

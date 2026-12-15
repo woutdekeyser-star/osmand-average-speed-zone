@@ -7,11 +7,15 @@ import kotlin.math.min
 /**
  * Follows GPS fixes and reports when the driver enters, drives through and leaves a zone.
  *
- * A zone starts when the track crosses the line through the start camera, square to the
- * start-end direction, heading towards the end camera (or the other way round for a
- * [Zone.bidirectional] zone). It completes when the track crosses the
- * matching line through the end camera. Crossing times are interpolated between fixes, so 1 Hz
- * GPS at motorway speed is enough. Driving the other way only triggers bidirectional zones.
+ * Every camera is a gate: a short line through the camera, square to the direction of travel it
+ * measures. Crossing times are interpolated between fixes, so 1 Hz GPS at motorway speed is enough.
+ *
+ * - A **section** zone (two cameras) starts when the track crosses the start camera heading towards
+ *   the end camera, and completes at the end camera. Driving the other way only counts for a
+ *   [Zone.bidirectional] zone.
+ * - An **area** zone (three or more cameras, [Zone.isArea]) starts when the track passes any camera
+ *   heading into the area (towards the middle of the cameras) and completes when it passes a
+ *   different camera heading out. Leaving by the camera you came in through ends it without a result.
  *
  * Not thread-safe: feed fixes from one thread.
  */
@@ -19,10 +23,25 @@ class ZoneTracker(
     zones: List<Zone>,
     private val config: TrackerConfig = TrackerConfig(),
 ) {
-    private class Prepared(val zone: Zone, val frame: ZoneFrame)
+    /** A camera gate. Crossing it means `along` goes from negative to zero or positive. */
+    private class Gate(val camera: Int, val frame: ZoneFrame)
+
+    private class Prepared(
+        val zone: Zone,
+        val entries: List<Gate>,
+        val exits: List<Gate>,
+        /** Section zones only: frame from start to end camera. */
+        val line: ZoneFrame?,
+        /** Middle of the cameras, and the largest camera distance from it. */
+        val center: GeoPoint,
+        val radius: Double,
+        /** Typical distance through the zone, for the timeout. */
+        val nominalLength: Double,
+    )
 
     private class Active(
         val prepared: Prepared,
+        val entryCamera: Int,
         val startMillis: Double,
         var distanceDriven: Double,
         var lastPoint: GeoPoint,
@@ -39,7 +58,8 @@ class ZoneTracker(
     fun setZones(zones: List<Zone>) {
         prepared = prepare(zones)
         val current = active ?: return
-        if (prepared.none { it.zone == current.prepared.zone }) active = null
+        val same = prepared.firstOrNull { it.zone == current.prepared.zone }
+        active = same?.let { Active(it, current.entryCamera, current.startMillis, current.distanceDriven, current.lastPoint) }
     }
 
     /** Forgets the previous fix and any zone in progress, e.g. after a long GPS outage. */
@@ -56,55 +76,72 @@ class ZoneTracker(
 
         val events = mutableListOf<ZoneEvent>()
         val current = active
-        var justCompleted: Zone? = null
+        var justEnded: Zone? = null
         if (current != null) {
             val exit = advance(current, previous, fix, events)
             if (exit != null) {
                 active = null
-                if (exit.reason == ExitReason.COMPLETED) justCompleted = exit.zone
+                justEnded = exit.zone
             }
         }
         if (active == null) {
             // Back-to-back zones: the end camera of one can be the start camera of the next.
-            tryStart(previous, fix, exclude = justCompleted, events)
+            tryStart(previous, fix, exclude = justEnded, events)
         }
         return events
     }
 
-    private fun advance(a: Active, previous: Fix, fix: Fix, events: MutableList<ZoneEvent>): ZoneEvent.Exited? {
-        val zone = a.prepared.zone
-        val frame = a.prepared.frame
-        val alongPrev = frame.along(previous.point)
-        val alongNow = frame.along(fix.point)
+    /** Fraction between the two fixes where the gate is crossed, or null when it is not. */
+    private fun crossing(gate: Gate, previous: Fix, fix: Fix): Double? {
+        val a0 = gate.frame.along(previous.point)
+        val a1 = gate.frame.along(fix.point)
+        if (!(a0 < 0.0 && a1 >= 0.0)) return null
+        val f = -a0 / (a1 - a0)
+        val at = Geo.interpolate(previous.point, fix.point, f)
+        return if (abs(gate.frame.across(at)) <= config.gateHalfWidthMeters) f else null
+    }
 
-        // End camera crossed between the two fixes?
-        if (alongPrev < frame.chordLength && alongNow >= frame.chordLength) {
-            val f = (frame.chordLength - alongPrev) / (alongNow - alongPrev)
-            val crossing = Geo.interpolate(previous.point, fix.point, f)
-            if (abs(frame.across(crossing)) <= config.gateHalfWidthMeters) {
-                val crossingMillis = previous.timeMillis + f * (fix.timeMillis - previous.timeMillis)
-                a.distanceDriven += Geo.distance(a.lastPoint, crossing)
-                val elapsed = (crossingMillis - a.startMillis) / 1000.0
-                val length = zone.lengthMeters ?: a.distanceDriven
-                val exit = ZoneEvent.Exited(zone, ExitReason.COMPLETED, elapsed, kmh(length / elapsed))
-                events += exit
-                return exit
+    private fun advance(a: Active, previous: Fix, fix: Fix, events: MutableList<ZoneEvent>): ZoneEvent.Exited? {
+        val p = a.prepared
+        val zone = p.zone
+
+        for (gate in p.exits) {
+            val f = crossing(gate, previous, fix) ?: continue
+            val at = Geo.interpolate(previous.point, fix.point, f)
+            val crossingMillis = previous.timeMillis + f * (fix.timeMillis - previous.timeMillis)
+            a.distanceDriven += Geo.distance(a.lastPoint, at)
+            val elapsed = (crossingMillis - a.startMillis) / 1000.0
+            val exit = if (gate.camera == a.entryCamera) {
+                ZoneEvent.Exited(zone, ExitReason.LEFT_ZONE, elapsed, average(a.distanceDriven, elapsed))
+            } else {
+                val length = if (zone.isArea) a.distanceDriven else zone.lengthMeters ?: a.distanceDriven
+                ZoneEvent.Exited(zone, ExitReason.COMPLETED, elapsed, kmh(length / elapsed))
             }
+            events += exit
+            return exit
         }
 
         a.distanceDriven += Geo.distance(a.lastPoint, fix.point)
         a.lastPoint = fix.point
         val elapsed = (fix.timeMillis - a.startMillis) / 1000.0
 
-        val corridor = max(config.minCorridorHalfWidthMeters, config.corridorFraction * frame.chordLength)
-        val allowedSeconds = (zone.lengthMeters ?: frame.chordLength) / mps(zone.maxSpeedKmh)
-        val reason = when {
-            abs(frame.across(fix.point)) > corridor -> ExitReason.LEFT_ZONE
-            alongNow < -config.gateHalfWidthMeters -> ExitReason.TURNED_BACK
-            alongNow > frame.chordLength + corridor -> ExitReason.LEFT_ZONE
-            elapsed > allowedSeconds * config.timeoutFactor + config.timeoutExtraSeconds -> ExitReason.TIMED_OUT
-            else -> null
+        val line = p.line
+        val outside = if (line != null) {
+            val corridor = max(config.minCorridorHalfWidthMeters, config.corridorFraction * line.chordLength)
+            val along = line.along(fix.point)
+            when {
+                abs(line.across(fix.point)) > corridor -> ExitReason.LEFT_ZONE
+                along < -config.gateHalfWidthMeters -> ExitReason.TURNED_BACK
+                along > line.chordLength + corridor -> ExitReason.LEFT_ZONE
+                else -> null
+            }
+        } else {
+            val margin = max(config.minCorridorHalfWidthMeters, config.corridorFraction * 2 * p.radius)
+            if (Geo.distance(fix.point, p.center) > p.radius + margin) ExitReason.LEFT_ZONE else null
         }
+        val allowedSeconds = p.nominalLength / mps(zone.maxSpeedKmh)
+        val reason = outside
+            ?: if (elapsed > allowedSeconds * config.timeoutFactor + config.timeoutExtraSeconds) ExitReason.TIMED_OUT else null
         if (reason != null) {
             val exit = ZoneEvent.Exited(zone, reason, elapsed, average(a.distanceDriven, elapsed))
             events += exit
@@ -118,20 +155,17 @@ class ZoneTracker(
     private fun tryStart(previous: Fix, fix: Fix, exclude: Zone?, events: MutableList<ZoneEvent>) {
         for (p in prepared) {
             if (!p.zone.enabled || p.zone == exclude) continue
-            val alongPrev = p.frame.along(previous.point)
-            val alongNow = p.frame.along(fix.point)
-            if (!(alongPrev < 0.0 && alongNow >= 0.0)) continue
-            val f = -alongPrev / (alongNow - alongPrev)
-            val crossing = Geo.interpolate(previous.point, fix.point, f)
-            if (abs(p.frame.across(crossing)) > config.gateHalfWidthMeters) continue
-
-            val startMillis = previous.timeMillis + f * (fix.timeMillis - previous.timeMillis)
-            val a = Active(p, startMillis, Geo.distance(crossing, fix.point), fix.point)
-            active = a
-            events += ZoneEvent.Entered(p.zone, startMillis.toLong())
-            val elapsed = (fix.timeMillis - startMillis) / 1000.0
-            events += ZoneEvent.Update(status(a, fix, previous, elapsed))
-            return
+            for (gate in p.entries) {
+                val f = crossing(gate, previous, fix) ?: continue
+                val at = Geo.interpolate(previous.point, fix.point, f)
+                val startMillis = previous.timeMillis + f * (fix.timeMillis - previous.timeMillis)
+                val a = Active(p, gate.camera, startMillis, Geo.distance(at, fix.point), fix.point)
+                active = a
+                events += ZoneEvent.Entered(p.zone, startMillis.toLong())
+                val elapsed = (fix.timeMillis - startMillis) / 1000.0
+                events += ZoneEvent.Update(status(a, fix, previous, elapsed))
+                return
+            }
         }
     }
 
@@ -143,25 +177,37 @@ class ZoneTracker(
                 ((fix.timeMillis - previous.timeMillis) / 1000.0)),
         )
         val driven = a.distanceDriven
-        val remaining = zone.lengthMeters?.let { max(it - driven, 0.0) } ?: Geo.distance(fix.point, zone.end)
         val averageKmh = if (elapsedSeconds >= 1.0) kmh(driven / elapsedSeconds) else currentKmh
 
-        // The legal minimum time for the whole section is driving it at exactly the limit.
-        // Whatever of that minimum is still left must be spent on the remaining distance.
-        val minimumSeconds = (driven + remaining) / mps(limitKmh)
-        val minimumSecondsLeft = minimumSeconds - elapsedSeconds
-        val rawTarget = when {
-            remaining <= 0.0 -> limitKmh
-            // Already slower than the minimum time: the average cannot end above the limit.
-            minimumSecondsLeft <= 0.0 -> Double.POSITIVE_INFINITY
-            else -> kmh(remaining / minimumSecondsLeft)
+        // Area zones: the exit camera is unknown, so there is no remaining distance.
+        val remaining = when {
+            zone.isArea -> Double.NaN
+            zone.lengthMeters != null -> max(zone.lengthMeters - driven, 0.0)
+            else -> Geo.distance(fix.point, zone.end)
         }
-        val targetKmh = if (config.capTargetAtLimit) min(rawTarget, limitKmh) else rawTarget
 
-        val projectedKmh = if (currentKmh > 0.5 && remaining > 0.0) {
-            kmh((driven + remaining) / (elapsedSeconds + remaining / mps(currentKmh)))
+        val targetKmh: Double
+        val projectedKmh: Double
+        if (remaining.isNaN()) {
+            // Without knowing the rest of the route, aim to bring the average back to the limit.
+            targetKmh = if (averageKmh > limitKmh) max(0.0, 2 * limitKmh - averageKmh) else limitKmh
+            projectedKmh = averageKmh
         } else {
-            averageKmh
+            // The legal minimum time for the whole section is driving it at exactly the limit.
+            // Whatever of that minimum is still left must be spent on the remaining distance.
+            val minimumSecondsLeft = (driven + remaining) / mps(limitKmh) - elapsedSeconds
+            val rawTarget = when {
+                remaining <= 0.0 -> limitKmh
+                // Already slower than the minimum time: the average cannot end above the limit.
+                minimumSecondsLeft <= 0.0 -> Double.POSITIVE_INFINITY
+                else -> kmh(remaining / minimumSecondsLeft)
+            }
+            targetKmh = if (config.capTargetAtLimit) min(rawTarget, limitKmh) else rawTarget
+            projectedKmh = if (currentKmh > 0.5 && remaining > 0.0) {
+                kmh((driven + remaining) / (elapsedSeconds + remaining / mps(currentKmh)))
+            } else {
+                averageKmh
+            }
         }
 
         val advice = when {
@@ -187,9 +233,37 @@ class ZoneTracker(
     }
 
     private companion object {
-        fun prepare(zones: List<Zone>) = zones
-            .flatMap { if (it.bidirectional) listOf(it, it.reversed()) else listOf(it) }
-            .map { Prepared(it, ZoneFrame(it.start, it.end)) }
+        fun prepare(zones: List<Zone>): List<Prepared> = zones
+            .flatMap { if (it.bidirectional && !it.isArea) listOf(it, it.reversed()) else listOf(it) }
+            .map { if (it.isArea) prepareArea(it) else prepareSection(it) }
+
+        fun prepareSection(z: Zone): Prepared {
+            val line = ZoneFrame(z.start, z.end)
+            // Exit gate at the end camera, facing on along the start-end direction.
+            val beyond = GeoPoint(2 * z.end.lat - z.start.lat, 2 * z.end.lon - z.start.lon)
+            return Prepared(
+                zone = z,
+                entries = listOf(Gate(0, line)),
+                exits = listOf(Gate(1, ZoneFrame(z.end, beyond))),
+                line = line,
+                center = Geo.interpolate(z.start, z.end, 0.5),
+                radius = line.chordLength / 2,
+                nominalLength = z.lengthMeters ?: line.chordLength,
+            )
+        }
+
+        fun prepareArea(z: Zone): Prepared {
+            val cams = z.cameras
+            val center = GeoPoint(cams.sumOf { it.lat } / cams.size, cams.sumOf { it.lon } / cams.size)
+            val entries = cams.mapIndexed { i, c -> Gate(i, ZoneFrame(c, center)) }
+            // Exit gates face outwards: from the camera, away from the middle.
+            val exits = cams.mapIndexed { i, c ->
+                Gate(i, ZoneFrame(c, GeoPoint(2 * c.lat - center.lat, 2 * c.lon - center.lon)))
+            }
+            val radius = cams.maxOf { Geo.distance(it, center) }
+            return Prepared(z, entries, exits, null, center, radius, 2 * radius)
+        }
+
         fun kmh(mps: Double) = mps * 3.6
         fun mps(kmh: Double) = kmh / 3.6
         fun average(meters: Double, seconds: Double) = if (seconds > 0) kmh(meters / seconds) else 0.0

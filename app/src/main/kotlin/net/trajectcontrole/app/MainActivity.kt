@@ -6,7 +6,9 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.text.InputType
 import android.view.View
 import android.view.ViewGroup
@@ -31,6 +33,7 @@ class MainActivity : Activity() {
     private lateinit var store: ZoneStore
     private lateinit var status: TextView
     private lateinit var toggle: Button
+    private lateinit var overlayButton: Button
     private lateinit var draft: TextView
     private lateinit var adapter: ArrayAdapter<String>
     private var zones: List<Zone> = emptyList()
@@ -72,6 +75,14 @@ class MainActivity : Activity() {
         }
         status = TextView(this).apply { textSize = 16f }
         toggle = Button(this).apply { setOnClickListener { onToggle() } }
+        overlayButton = Button(this).apply {
+            text = "Allow the arrow pop-up over OsmAnd"
+            setOnClickListener {
+                startActivity(
+                    Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")),
+                )
+            }
+        }
         draft = TextView(this).apply {
             setPadding(0, pad / 2, 0, pad / 2)
             setOnClickListener { onDraftClicked() }
@@ -94,6 +105,7 @@ class MainActivity : Activity() {
         }
         root.addView(status)
         root.addView(toggle)
+        root.addView(overlayButton)
         root.addView(draft)
         root.addView(buttons)
         root.addView(TextView(this).apply {
@@ -116,7 +128,11 @@ class MainActivity : Activity() {
         zones = store.load()
         adapter.clear()
         adapter.addAll(zones.map { z ->
-            val both = if (z.bidirectional) ", both directions" else ""
+            val both = when {
+                z.isArea -> ", village zone, ${z.cameras.size} cameras"
+                z.bidirectional -> ", both directions"
+                else -> ""
+            }
             val off = if (z.enabled) "" else "  (off)"
             "${z.name}: ${z.maxSpeedKmh.toInt()} km/h$both$off"
         })
@@ -134,15 +150,20 @@ class MainActivity : Activity() {
         if (TrackingService.isRunning) {
             OsmAndBridge.connectionInfo?.let { status.append("\n\nOsmAnd: $it.") }
         }
+        overlayButton.visibility = if (ArrowOverlay.canShow(this)) View.GONE else View.VISIBLE
         toggle.text = if (TrackingService.isRunning) "Stop monitoring" else "Start monitoring"
 
         val s = store.draftStart
         val e = store.draftEnd
-        draft.visibility = if (s == null && e == null) View.GONE else View.VISIBLE
-        draft.text = when {
-            s != null && e != null -> "Start and end picked. Tap to create the zone."
-            s != null -> "Start point picked. Share the end point from OsmAnd, or tap to cancel."
-            else -> "End point picked. Share the start point from OsmAnd, or tap to cancel."
+        val extra = store.draftExtra.size
+        draft.visibility = if (s == null && e == null && extra == 0) View.GONE else View.VISIBLE
+        val picked = listOfNotNull(
+            s?.let { "start" }, e?.let { "end" }, if (extra > 0) "$extra extra camera(s)" else null,
+        ).joinToString(", ")
+        draft.text = if (s != null && e != null) {
+            "Picked: $picked. Tap to create the zone."
+        } else {
+            "Picked: $picked. Share more cameras from OsmAnd (a zone needs at least a start and an end), or tap to cancel."
         }
     }
 
@@ -184,8 +205,16 @@ class MainActivity : Activity() {
     // --- Simulated drive ----------------------------------------------------------------------
 
     private fun offerSimulation(zone: Zone) {
-        val options = mutableListOf("Start to end" to zone.id)
-        if (zone.bidirectional) options += "End to start" to zone.reversed().id
+        // (label, zone id, entry camera, exit camera)
+        val options = mutableListOf<Triple<String, String, Pair<Int, Int>>>()
+        if (zone.isArea) {
+            for (i in zone.cameras.indices) for (j in zone.cameras.indices) {
+                if (i != j) options += Triple("In at camera ${i + 1}, out at camera ${j + 1}", zone.id, i to j)
+            }
+        } else {
+            options += Triple("Start to end", zone.id, 0 to 1)
+            if (zone.bidirectional) options += Triple("End to start", zone.reversed().id, 0 to 1)
+        }
         AlertDialog.Builder(this)
             .setTitle("Simulated drive through ${zone.name}")
             .setItems(options.map { it.first }.toTypedArray()) { _, which ->
@@ -193,7 +222,8 @@ class MainActivity : Activity() {
                     toast("Tap Start monitoring first to allow location access.")
                     return@setItems
                 }
-                TrackingService.simulate(this, options[which].second)
+                val (_, id, cams) = options[which]
+                TrackingService.simulate(this, id, cams.first, cams.second)
                 toast(
                     "Simulated drive started: 15% over the limit, then 15% under. Switch to OsmAnd to watch. " +
                         "The map follows only if Trajectcontrole has the System permission in OsmAnd's Plugins screen.",
@@ -204,7 +234,12 @@ class MainActivity : Activity() {
 
     // --- Zone editing -------------------------------------------------------------------------
 
-    private fun editZone(existing: Zone?, start: GeoPoint? = null, end: GeoPoint? = null) {
+    private fun editZone(
+        existing: Zone?,
+        start: GeoPoint? = null,
+        end: GeoPoint? = null,
+        extra: List<GeoPoint> = emptyList(),
+    ) {
         val pad = (16 * resources.displayMetrics.density).toInt()
         fun field(hint: String, value: String, type: Int = InputType.TYPE_CLASS_TEXT) = EditText(this).apply {
             this.hint = hint
@@ -215,8 +250,13 @@ class MainActivity : Activity() {
         val decimal = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
 
         val name = field("Name, e.g. E40 Aalter", existing?.name ?: "")
-        val startField = field("Start camera: lat, lon (or paste a link)", pt(existing?.start ?: start))
-        val endField = field("End camera: lat, lon (or paste a link)", pt(existing?.end ?: end))
+        val startField = field("Start camera (camera 1): lat, lon or a link", pt(existing?.start ?: start))
+        val endField = field("End camera (camera 2): lat, lon or a link", pt(existing?.end ?: end))
+        val extraField = field(
+            "Village zone only: more cameras, one lat, lon per line. Then you can enter and leave by any camera.",
+            (existing?.extraCameras ?: extra).joinToString("\n") { pt(it) },
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE,
+        ).apply { minLines = 2 }
         val limit = field("Limit (km/h)", existing?.maxSpeedKmh?.toInt()?.toString() ?: "", InputType.TYPE_CLASS_NUMBER)
         val length = field("Official length in metres (optional)", existing?.lengthMeters?.toInt()?.toString() ?: "", decimal)
         val enabled = CheckBox(this).apply {
@@ -230,7 +270,7 @@ class MainActivity : Activity() {
         val form = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad / 2, pad, 0)
-            listOf(name, startField, endField, limit, length, bothWays, enabled).forEach { addView(it) }
+            listOf(name, startField, endField, extraField, limit, length, bothWays, enabled).forEach { addView(it) }
         }
 
         val dialog = AlertDialog.Builder(this)
@@ -251,12 +291,16 @@ class MainActivity : Activity() {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val s = SharedLocation.parse(startField.text.toString())
                 val e = SharedLocation.parse(endField.text.toString())
+                val extraLines = extraField.text.lines().filter { it.isNotBlank() }
+                val extraPoints = extraLines.map { SharedLocation.parse(it) }
                 val kmh = limit.text.toString().toDoubleOrNull()
                 val len = length.text.toString().replace(',', '.').toDoubleOrNull()
                 val error = when {
                     name.text.isBlank() -> "Give the zone a name."
                     s == null -> "Start: enter latitude, longitude (e.g. 51.0543, 3.7251)."
                     e == null -> "End: enter latitude, longitude (e.g. 51.0612, 3.7480)."
+                    extraPoints.any { it == null } ->
+                        "More cameras: line ${extraPoints.indexOf(null) + 1} is not a lat, lon pair."
                     kmh == null || kmh <= 0 -> "Enter the speed limit in km/h."
                     else -> null
                 }
@@ -275,15 +319,17 @@ class MainActivity : Activity() {
                             lengthMeters = len?.takeIf { it > 0 },
                             enabled = enabled.isChecked,
                             bidirectional = bothWays.isChecked,
+                            extraCameras = extraPoints.filterNotNull(),
                         ),
                     )
                 } catch (ex: IllegalArgumentException) {
                     toast(ex.message ?: "Invalid zone")
                     return@setOnClickListener
                 }
-                if (existing == null && (start != null || end != null)) {
+                if (existing == null && (start != null || end != null || extra.isNotEmpty())) {
                     store.draftStart = null
                     store.draftEnd = null
+                    store.draftExtra = emptyList()
                 }
                 dialog.dismiss()
                 refresh()
@@ -306,12 +352,24 @@ class MainActivity : Activity() {
             toast("No coordinates found in the shared text.")
             return
         }
+        val choices = arrayOf(
+            "Start camera (camera 1)",
+            "End camera (camera 2)",
+            "Extra camera of a village zone (camera 3 and up)",
+        )
         AlertDialog.Builder(this)
-            .setTitle("Use this point as")
-            .setMessage("${point.lat}, ${point.lon}")
-            .setPositiveButton("Start camera") { _, _ -> pick(start = point) }
-            .setNegativeButton("End camera") { _, _ -> pick(end = point) }
-            .setNeutralButton("Cancel", null)
+            .setTitle("Use ${"%.5f".format(point.lat)}, ${"%.5f".format(point.lon)} as")
+            .setItems(choices) { _, which ->
+                when (which) {
+                    0 -> pick(start = point)
+                    1 -> pick(end = point)
+                    else -> {
+                        store.draftExtra = store.draftExtra + point
+                        refresh()
+                    }
+                }
+            }
+            .setNegativeButton("Cancel", null)
             .show()
     }
 
@@ -326,10 +384,11 @@ class MainActivity : Activity() {
         val s = store.draftStart
         val e = store.draftEnd
         if (s != null && e != null) {
-            editZone(null, s, e)
+            editZone(null, s, e, store.draftExtra)
         } else {
             store.draftStart = null
             store.draftEnd = null
+            store.draftExtra = emptyList()
             refresh()
         }
     }

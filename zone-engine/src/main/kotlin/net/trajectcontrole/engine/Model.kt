@@ -1,10 +1,13 @@
 package net.trajectcontrole.engine
 
 /**
- * One trajectcontrole (average speed section).
+ * One trajectcontrole: either a **section** between a start and an end camera, or an **area**
+ * (for example a village centre) with three or more cameras on its edge, where the average counts
+ * from whichever camera you enter by to whichever other camera you leave by.
  *
- * @property start position of the start camera, on the road.
- * @property end position of the end camera, on the road.
+ * @property start position of the start camera, on the road (camera 1 of an area zone).
+ * @property end position of the end camera, on the road (camera 2 of an area zone).
+ * @property extraCameras cameras 3 and up. Any extra camera makes this an area zone.
  * @property maxSpeedKmh the limit the average is checked against.
  * @property lengthMeters official section length along the road, if known. Without it the
  *   engine uses the distance driven according to GPS, plus the straight line to the end camera.
@@ -20,14 +23,30 @@ data class Zone(
     val lengthMeters: Double? = null,
     val enabled: Boolean = true,
     val bidirectional: Boolean = false,
+    val extraCameras: List<GeoPoint> = emptyList(),
 ) {
+    /** True for a zone with three or more cameras: enter and leave by any of them. */
+    val isArea: Boolean get() = extraCameras.isNotEmpty()
+
+    /** All cameras, in order: start (camera 1), end (camera 2), then the extra ones. */
+    val cameras: List<GeoPoint> get() = listOf(start, end) + extraCameras
+
     init {
         require(maxSpeedKmh > 0) { "maxSpeedKmh must be positive" }
         require(lengthMeters == null || lengthMeters > 0) { "lengthMeters must be positive" }
+        require(Geo.distance(start, end) > 1.0) { "start and end camera are the same point" }
+        if (extraCameras.isNotEmpty()) {
+            val all = listOf(start, end) + extraCameras
+            val mid = GeoPoint(all.sumOf { it.lat } / all.size, all.sumOf { it.lon } / all.size)
+            require(all.all { Geo.distance(it, mid) > 20.0 }) {
+                "cameras of a village zone must lie around its edge, not in the middle"
+            }
+        }
     }
 
     /** The same zone driven the other way: start and end swapped. */
-    fun reversed(): Zone = copy(id = id + REVERSE_SUFFIX, start = end, end = start, bidirectional = false)
+    fun reversed(): Zone =
+        if (isArea) this else copy(id = id + REVERSE_SUFFIX, start = end, end = start, bidirectional = false)
 
     /** Id of the zone as the user defined it, also for the reversed direction. */
     val baseId: String get() = id.removeSuffix(REVERSE_SUFFIX)

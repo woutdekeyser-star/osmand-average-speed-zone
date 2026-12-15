@@ -16,6 +16,10 @@ data class DisplayState(
     /** Everything in one widget, for drivers who want to give up only one widget's space. */
     val summary: WidgetText,
     val adviceIcon: AdviceIcon,
+    /** For the arrow pop-up: true when the zone average is above the limit, null outside a zone. */
+    val overLimit: Boolean? = null,
+    /** For the arrow pop-up: how far the average is from the limit, without sign, e.g. "1,4" or "6". */
+    val deviationLabel: String = "",
 )
 
 enum class AdviceIcon { NONE, UP, HOLD, DOWN }
@@ -58,7 +62,10 @@ object Display {
             Advice.SLOW_DOWN -> "max km/h, slow down"
         }
         return DisplayState(
-            limit = WidgetText(s.zone.maxSpeedKmh.roundToInt().toString(), "limit, ${km(s.distanceRemainingMeters)} left"),
+            limit = WidgetText(
+                s.zone.maxSpeedKmh.roundToInt().toString(),
+                if (s.distanceRemainingMeters.isNaN()) "limit" else "limit, ${km(s.distanceRemainingMeters)} left",
+            ),
             current = WidgetText(s.currentSpeedKmh.roundToInt().toString(), "km/h"),
             average = WidgetText(s.averageSpeedKmh.roundToInt().toString(), "avg km/h"),
             advice = WidgetText(adviceValue, adviceCaption),
@@ -68,7 +75,18 @@ object Display {
                 "avg / limit, $adviceValue max, ${signed(s.deviationKmh)} km/h",
             ),
             adviceIcon = icon,
+            overLimit = s.deviationKmh > 0.0,
+            deviationLabel = deviationLabel(s.deviationKmh),
         )
+    }
+
+    /**
+     * The number inside the arrow pop-up: the distance between average and limit in km/h, with one
+     * decimal (decimal comma) below 2 km/h, where it matters most, and whole numbers above.
+     */
+    fun deviationLabel(deviationKmh: Double): String {
+        val a = abs(deviationKmh)
+        return if (a < 1.95) "%.1f".format(java.util.Locale.ROOT, a).replace('.', ',') else a.roundToInt().toString()
     }
 
     /** Summary after leaving a zone, shown until the next fix outside any zone clears it. */
