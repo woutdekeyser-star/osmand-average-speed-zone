@@ -10,9 +10,9 @@ end: one with a speed or number-plate camera mapped in OSM near it, then the one
 one speed limit (the same as the road at the known camera, if possible), stays on the same road
 and does not loop back.
 
-The zones are added with an id starting with "man-est-", "(estimate)" at the end of the name and
+The zones are added with an id starting with "man-est-", "- estimate" at the end of the name and
 estimate=true. Existing zones are left as they are; estimated zones from an earlier run (man-est-
-ids) are replaced. A zone is skipped when the AWV list gives no length, when it is already covered
+ids still flagged estimate) are replaced; ones whose flag was switched off are kept. A zone is skipped when the AWV list gives no length, when it is already covered
 by a zone in the list, or when it is in SKIP below.
 """
 import csv
@@ -33,7 +33,9 @@ from awv_fill import dist  # noqa: E402
 SKIP = {("N019", "Turnhout"), ("N115", "Brecht")}
 COVERED_M = 400          # both cameras this close to cameras of one zone in the list: already covered
 CAMERA_CONFIRMS_M = 150  # an OSM camera this close to an end makes it the likely end
-SUFFIX = " (estimate)"
+SUFFIX = " - estimate"
+MOTORWAY_E = {"A1": "E19", "A2": "E314", "A3": "E40", "A4": "E411", "A7": "E42", "A8": "E429", "A10": "E40", "A13": "E313",
+              "A14": "E17", "A17": "E403", "A18": "E40", "A21": "E34", "A22": "E314", "A24": "E313", "A25": "E25"}
 
 
 def seg_dist(p, a, b):
@@ -114,16 +116,14 @@ def choose(item):
 
 
 def zone_name(item):
+    """road - municipality - street - estimate, leaving out what is unknown (motorways use the E number)."""
     way = item.get("nearest_way") or {}
-    road = re.sub(r"^([AN])0*", r"\1", item["road"])
+    road = re.sub(r"^([ANR])0*", r"\1", item["road"])
+    road = MOTORWAY_E.get(road, road)
     street = way.get("name")
-    parts = ["Trajectcontrole"]
-    if street and street.lower() != road.lower():
-        parts.append(f"{street} ({road})")
-    else:
-        parts.append(road)
-    parts.append(f"({item['municipality']})")
-    return " ".join(parts) + SUFFIX
+    if street and street.lower() == road.lower():
+        street = None
+    return " - ".join(x for x in [road, item["municipality"], street] if x) + SUFFIX
 
 
 def main(cand_path, csv_path, report_path):
@@ -132,10 +132,13 @@ def main(cand_path, csv_path, report_path):
         comments, zones, errors = ze.parse_csv(f.read())
     if errors:
         sys.exit(f"{csv_path} has errors: {errors}")
-    kept = [z for z in zones if not z["id"].startswith("man-est-")]
+    # Estimates someone has since checked (estimate flag switched off) are kept as they are.
+    kept = [z for z in zones if not (z["id"].startswith("man-est-") and z.get("estimate"))]
     existing = list(kept)
     added, report = [], []
     used_ids = {z["id"] for z in kept}
+    # Names given earlier (possibly edited by hand) stay when the same estimate is made again.
+    old_names = {z["id"]: z["name"] for z in zones}
     for item in items:
         key = (item["road"], item["municipality"])
         row = {"road": item["road"], "municipality": item["municipality"], "direction": item["direction"],
@@ -176,11 +179,14 @@ def main(cand_path, csv_path, report_path):
         limit = dominant_limit(site) or item.get("start_maxspeed") or default_limit(item["road"])
         length = round(float(str(item["length_km"]).replace(",", ".")) * 1000)
         zid = "man-est-" + slug(f"{item['road']}-{item['municipality']}-{item['length_km']}-{item['direction']}")
+        if zid in used_ids and any(z["id"] == zid and z["id"].startswith("man-est-") for z in kept):
+            row["result"] = "skipped: checked by hand already"
+            continue
         while zid in used_ids:
             zid += "-2"
         used_ids.add(zid)
-        z = {"name": zone_name(item), "cameras": [[round(start[0], 6), round(start[1], 6)], [round(end[0], 6), round(end[1], 6)]],
-             "maxspeed": limit, "length_m": length, "enabled": item["status"] != "Installatie bezig", "id": zid,
+        z = {"name": old_names.get(zid) or zone_name(item), "cameras": [[round(start[0], 6), round(start[1], 6)], [round(end[0], 6), round(end[1], 6)]],
+             "maxspeed": limit, "length_m": length, "enabled": True, "id": zid,
              "bidirectional": bidirectional, "estimate": True}
         added.append(z)
         margin = 1.0 if why["margin"] is None else why["margin"]  # None: the road gave only one possible end

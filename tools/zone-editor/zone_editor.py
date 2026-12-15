@@ -187,11 +187,9 @@ def write_csv(comments, zones):
             z["id"],
             "true" if z.get("bidirectional") else "false",
             "|".join(f"{_fmt_coord(c[0])} {_fmt_coord(c[1])}" for c in cams[2:]),
+            "true" if z.get("estimate") else "false",
         ]
-        # The estimate column is only written when set, so confirmed zones keep their 11 fields.
-        if z.get("estimate"):
-            row.append("true")
-        w.writerow(row)
+        w.writerow(row)  # always all 12 fields, so GitHub shows the file as a table
     return out.getvalue()
 
 

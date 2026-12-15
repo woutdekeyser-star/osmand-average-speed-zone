@@ -44,7 +44,7 @@ class CsvTest(unittest.TestCase):
         self.assertEqual([True, False], [z["estimate"] for z in zones])
         out = ze.write_csv([], zones)
         self.assertIn("man-est-a,true,,true\n", out)
-        self.assertIn("man-b,false,\n", out)  # confirmed zones keep 11 fields
+        self.assertIn("man-b,false,,false\n", out)  # every line has all 12 fields
 
     def test_validation(self):
         self.assertEqual([], ze.validate([zone()]))

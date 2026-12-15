@@ -7,8 +7,8 @@ package net.trajectcontrole.engine
  * Columns: `name,start_lat,start_lon,end_lat,end_lon,maxspeed[,length_m][,enabled][,id][,bidirectional][,extra_cameras]`.
  * `extra_cameras` lists cameras 3 and up of an area (village) zone as `lat lon|lat lon|...`; when it
  * is empty the zone is a section from the start to the end camera.
- * A 12th column `estimate` (true when the end camera is an unconfirmed estimate, written only on such
- * zones of the built-in list) is ignored here; the zone's name says it is an estimate.
+ * A 12th column `estimate` (true when the end camera is an unconfirmed estimate; in the built-in
+ * list) is ignored here; the zone's name says it is an estimate.
  * A header line is optional; lines starting with `#` and blank lines are ignored. Fields may be
  * double-quoted (a quote inside is written twice), so names can contain commas. A line containing a
  * semicolon is split on semicolons instead, with decimal commas allowed, as spreadsheets in Belgium

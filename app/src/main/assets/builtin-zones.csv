@@ -1,297 +1,300 @@
 name,start_lat,start_lon,end_lat,end_lon,maxspeed,length_m,enabled,id,bidirectional,extra_cameras,estimate
-N16 Puurs Oost,51.061166,4.329257,51.074089,4.303630,70,2375,true,man-n16-puurs-oost,false,
-N16 Puurs West,51.074036,4.303469,51.061049,4.329221,70,2387,true,man-n16-puurs-west,false,
-N17 Lippelo,51.050365,4.293103,51.046028,4.257143,70,2783,true,man-n17-lippelo,true,
-Trajectcontrole A1 Antwerpen,51.186995,4.415032,51.170966,4.413849,100,1800,true,osm-12791206,false,
-Trajectcontrole A10 (Wetteren) (estimate),50.964708,3.855612,50.928012,3.955043,120,8100,true,man-est-a010-wetteren-8-1-positief,false,,true
-Trajectcontrole A11 (Brugge) (estimate),51.267130,3.200725,51.292126,3.247304,120,4500,true,man-est-a011-brugge-4-5-negatief,false,,true
-Trajectcontrole A11 (Brugge) (estimate),51.306926,3.319878,51.293996,3.251110,120,5500,true,man-est-a011-brugge-5-5-positief,false,,true
-Trajectcontrole A11 (Knokke Heist) (estimate),51.300124,3.266175,51.307235,3.317553,120,3700,true,man-est-a011-knokke-heist-3-7-positief,false,,true
-Trajectcontrole A11 (Knokke Heist) (estimate),51.287057,3.235765,51.302085,3.271285,120,3000,true,man-est-a011-knokke-heist-3-negatief,false,,true
-Trajectcontrole A12 (Antwerpen) (estimate),51.160271,4.384245,51.186984,4.401625,90,3500,true,man-est-a012-antwerpen-3-5-positief,false,,true
-Trajectcontrole A12 (Meise),50.948787,4.317919,50.921933,4.339442,120,2900,true,man-est-a012-meise-2-9-positief,false,
-Trajectcontrole A12 (Meise),50.977623,4.315609,50.948782,4.317895,120,3427,true,man-est-a012-meise-3-4-negatief,true,
-Trajectcontrole A13 (Wommelgem) (estimate),51.201623,4.576080,51.211503,4.502306,120,5400,true,man-est-a013-wommelgem-5-4-positief,false,,true
-Trajectcontrole A14 (Lokeren) (estimate),51.040287,3.776371,51.086228,4.019575,120,18000,true,man-est-a014-lokeren-18-negatief,false,,true
-Trajectcontrole A14 (Waregem) (estimate),50.811608,3.280219,50.858031,3.403494,120,10050,true,man-est-a014-waregem-10-05-positief,false,,true
-Trajectcontrole A14 Gent,51.040912,3.778280,51.033875,3.753688,90,1900,true,awv-a014-gent-1-9-positief,false,
-Trajectcontrole A3 (Boutersem) (estimate),50.797080,4.891100,50.827157,4.812363,120,6700,true,man-est-a003-boutersem-6-7-negatief,false,,true
-Trajectcontrole Aalstsesteenweg (N460) (Idegem) (estimate),50.811741,3.930648,50.805024,3.914571,70,1450,true,man-est-n460-idegem-1-45-beide,true,,true
-Trajectcontrole Aalststraat (N46) (Oudenaarde) (estimate),50.835505,3.609160,50.866403,3.647383,50,4500,true,man-est-n046-oudenaarde-4-5-beide,true,,true
-Trajectcontrole Aalterstraat / Tieltsesteenweg (N37) (Ruiselede),51.052588,3.414193,51.073667,3.443895,70,3300,true,osm-17495623,true,
-Trajectcontrole Aarschotsesteenweg (N19) (Aarschot),50.953509,4.759905,50.973459,4.804602,70,3950,true,awv-n019-aarschot-3-95-beide,true,
-Trajectcontrole Aarschotsesteenweg (N19) (Herselt),51.048301,4.871152,51.014187,4.840477,70,4600,true,awv-n019-herselt-4-6-beide,true,
-Trajectcontrole Aarschotsesteenweg (N19) (Rotselaar),50.940136,4.737879,50.937123,4.732201,70,600,true,awv-n019-rotselaar-0-6-beide,true,
-Trajectcontrole Abdijstraat (N755) (Gingelom) (estimate),50.706295,5.153000,50.705048,5.163375,70,1000,true,man-est-n755-gingelom-1-beide,true,,true
-Trajectcontrole Abdijstraat (N765) (Gingelom) (estimate),50.706295,5.153000,50.705748,5.177487,70,1800,true,man-est-n765-gingelom-1-8-beide,true,,true
-Trajectcontrole Achterdiedonken,51.043779,4.539546,51.041323,4.551377,30,,true,osm-19385231,true,
-Trajectcontrole Antwerpseweg (N12) (Beerse) (estimate),51.306915,4.831993,51.301719,4.780521,70,3700,true,man-est-n012-beerse-3-7-beide,true,,true
-trajectcontrole Avekapelle N->Z,51.068905,2.732159,51.066746,2.736615,50,,true,osm-18856025-19986660,true,
-Trajectcontrole Bankstraat,51.008427,4.410799,51.012755,4.440455,70,,true,osm-17354886,false,
-Trajectcontrole Bankstraat,51.012755,4.440455,51.015049,4.448858,30,,true,osm-17354887-17354888,true,
-Trajectcontrole Bankstraat,51.012754,4.440771,51.008344,4.411032,30,,true,osm-17354889,false,
-Trajectcontrole Battelsesteenweg,51.028464,4.469515,51.037139,4.451646,50,,true,osm-16124389-16124390,true,
-Trajectcontrole Batticestraat (N627) (Voeren) (estimate),50.756228,5.726032,50.764391,5.721219,50,970,true,man-est-n627-voeren-0-97-beide,true,,true
-Trajectcontrole Beerselsestraat,50.762962,4.284929,50.768050,4.276788,50,,true,osm-21232421-21232422,true,
-Trajectcontrole Beerveldse Baan (N449) (Lochristi),51.089326,3.879005,51.104790,3.869371,70,2000,true,awv-n449-lochristi-2-beide,true,
-Trajectcontrole Berchemweg (N8) (Kluisbergen),50.828039,3.591527,50.797926,3.527518,70,5700,true,awv-n008-kluisbergen-5-7-beide,true,
-Trajectcontrole Bergensesteenweg (N6) (Sint-Pieters-Leeuw) (estimate),50.800089,4.288381,50.807225,4.288926,30,800,true,man-est-n006-sint-pieters-leeuw-0-8-beide,true,,true
-Trajectcontrole Bergstraat (N485) (Kruibeke) (estimate),51.176884,4.235712,51.152494,4.252412,50,3000,true,man-est-n485-kruibeke-3-beide,true,,true
-Trajectcontrole Bevrijdingslaan (N382) (Anzegem) (estimate),50.812038,3.493984,50.815955,3.492293,50,550,true,man-est-n382-anzegem-0-55-beide,true,,true
-Trajectcontrole Bevrijdingslaan (N382) (Anzegem) (estimate),50.824981,3.491357,50.815894,3.492326,70,1200,true,man-est-n382-anzegem-1-2-beide,true,,true
-Trajectcontrole Bieststraat,50.981244,4.533024,50.981807,4.542090,50,,true,osm-15484934-15484935,true,
-Trajectcontrole Bieststraat,50.979774,4.525033,50.981244,4.533024,30,,true,osm-15484936-15484937,true,
-Trajectcontrole Boslaan (N75) (Dilsen-Stokkem),51.010301,5.651403,51.015536,5.684279,90,2500,true,awv-n075-dilsen-stokkem-2-5-beide,true,
-Trajectcontrole Bouwelse Steenweg / Herenthoutse steenweg,51.146431,4.752935,51.157022,4.749248,70,,true,osm-20049449-20049451,true,
-Trajectcontrole Bovelingenstraat (N743) (Heers) (estimate),50.741628,5.264118,50.748648,5.271758,70,1000,true,man-est-n743-heers-1-beide,true,,true
-Trajectcontrole Brasschaatsteenweg / Essensteenweg (N117),51.355477,4.507223,51.362083,4.506328,70,,true,osm-14007796,false,
-Trajectcontrole Breeërweg (N76h),51.168273,5.583960,51.164640,5.589165,50,,true,osm-20164080-20164082,true,
-Trajectcontrole Bruggestraat (N32) (Torhout) (estimate),51.076611,3.110921,51.110850,3.141275,70,4500,false,man-est-n032-torhout-4-5-beide,true,,true
-Trajectcontrole Brugse Baan (N9) (De Haan) (estimate),51.230399,3.038801,51.234430,3.069067,70,2200,true,man-est-n009-de-haan-2-2-beide,true,,true
-Trajectcontrole Brugsebaan (N32) (Lichtervelde) (estimate),51.031262,3.109716,51.012703,3.114386,70,2100,true,man-est-n032-lichtervelde-2-1-beide,true,,true
-Trajectcontrole Brugsestraat (N368) (Zedelgem) (estimate),51.121079,3.103508,51.128750,3.148553,70,3300,true,man-est-n368-zedelgem-3-3-beide,true,,true
-Trajectcontrole Brusselsesteenweg,50.996303,4.474266,51.002868,4.473782,50,,true,osm-16278312-16278313,true,
-Trajectcontrole Brusselsesteenweg (N9) (Gent),51.031122,3.762216,51.035171,3.753999,50,750,true,awv-n009-gent-0-75-beide,true,
-Trajectcontrole Brusselsestraat (N282) (Lennik),50.810850,4.192995,50.808776,4.167242,50,2670,true,osm-17450820-17450821,true,
-Trajectcontrole Brusselsestraat (N8) (Brakel),50.806719,3.775808,50.814213,3.818287,70,3100,true,awv-n008-brakel-3-1-beide,true,
-Trajectcontrole Burggraaf Georges Terlindenlaan,50.979774,4.525033,50.979770,4.514705,50,,true,osm-15484932-15484933,true,
-Trajectcontrole Charles de Costerlaan (N49) (Antwerpen) (estimate),51.227306,4.384861,51.226671,4.412662,30,1950,true,man-est-n049-antwerpen-1-95-beide,true,,true
-Trajectcontrole Christoffel Columbuslaan (R004) (Evergem) (estimate),51.150963,3.743930,51.166592,3.771199,50,3000,true,man-est-r004-evergem-3-beide,true,,true
-Trajectcontrole Dam (N449) (Lochristi) (estimate),51.139205,3.866651,51.161699,3.861136,70,2700,true,man-est-n449-lochristi-2-7-beide,true,,true
-Trajectcontrole Dendermondse Steenweg / Heirweg (A14) (Gent),51.056269,3.847058,51.040957,3.778468,120,5200,true,awv-a014-gent-5-2-positief,false,
-Trajectcontrole Desselgemseweg,50.881099,3.404768,50.881517,3.414764,50,,true,osm-16346873,true,
-Trajectcontrole Diestersesteenweg (N29) (Beringen) (estimate),51.037293,5.168031,51.016804,5.134228,70,3341,true,man-est-n029-beringen-3-341-beide,true,,true
-Trajectcontrole Diestsebaan (N127) (Laakdal) (estimate),51.064906,4.990791,51.068586,4.988166,50,500,true,man-est-n127-laakdal-0-5-beide,true,,true
-Trajectcontrole Doornikserijksweg (N50) (Kortrijk) (estimate),50.781313,3.301048,50.763727,3.310400,70,2100,true,man-est-n050-kortrijk-2-1-beide,true,,true
-Trajectcontrole Durmstraat,51.113124,3.562423,51.103978,3.567521,50,,true,osm-14946997-14947021,true,
-Trajectcontrole E19,50.989338,4.473742,50.908428,4.450077,120,,true,osm-15659102,false,
-Trajectcontrole E40 (Aalter),51.121713,3.321394,51.076694,3.445692,120,10800,true,osm-15686130,false,
-Trajectcontrole E40 (Beernem),51.075886,3.448890,51.121937,3.321895,120,10800,true,osm-15686129,false,
-Trajectcontrole E40 (Bertem),50.869294,4.492371,50.861825,4.605029,120,,true,osm-15682532,false,
-Trajectcontrole E40 (Bertem),50.853198,4.658182,50.861825,4.605029,120,3900,true,osm-15685856,true,
-Trajectcontrole E40 (Erpe-Mere),50.996606,3.779754,50.929788,3.944476,120,,true,osm-15659457,false,
-Trajectcontrole E40 (Gent),51.007950,3.736818,50.996606,3.779754,120,3300,true,osm-15686088,true,
-Trajectcontrole E40 (Gent),51.007506,3.738844,51.041334,3.612159,120,,true,osm-15686089,false,
-Trajectcontrole E40 (Gent),51.041247,3.611941,51.007950,3.736818,120,9600,true,osm-15686090,true,
-Trajectcontrole E40 (Gent),51.041334,3.612159,51.075886,3.448890,120,,true,osm-15686121,false,
-Trajectcontrole E40 (Gent),51.076694,3.445692,51.041247,3.611941,120,,true,osm-15686122,false,
-Trajectcontrole E40 (Melle),50.929788,3.944476,50.964513,3.855685,120,,true,osm-6059754-6059755,true,
-Trajectcontrole E40: Jabbeke-Brugge,51.190684,3.092094,51.149825,3.222825,120,,true,osm-21296161,false,
-Trajectcontrole E40: Loppem-Jabbeke,51.161553,3.198964,51.190725,3.092648,120,,true,osm-21296162,false,
-Trajectcontrole E40: Nieuwpoort-Torhout,51.111058,2.752739,51.158105,2.934944,120,13900,true,osm-21296157-21296158,true,
-Trajectcontrole E40: Torhout-Jabbeke (Gistel),51.158105,2.934944,51.190684,3.092094,120,11900,true,osm-21296159-21296160,true,
-Trajectcontrole Edingseweg (N495) (Geraardsbergen) (estimate),50.739406,3.947948,50.703738,4.030248,70,7400,true,man-est-n495-geraardsbergen-7-4-beide,true,,true
-Trajectcontrole Elderenstraat (N758) (Tongeren) (estimate),50.811127,5.504678,50.816166,5.510769,50,700,true,man-est-n758-tongeren-0-7-beide,true,,true
-Trajectcontrole Elisabethlaan (R031) (Oostende) (estimate),51.214363,2.915879,51.214570,2.924536,70,600,true,man-est-r031-oostende-0-6-beide,true,,true
-Trajectcontrole Elisabethlaan (R031) (Oostende) (estimate),51.215741,2.892068,51.214173,2.907417,50,1100,true,man-est-r031-oostende-1-1-beide,true,,true
-Trajectcontrole Esenweg (N35) (Diksmuide),51.032435,2.870274,51.031255,2.878991,50,650,true,awv-n035-diksmuide-0-65-beide,true,
-Trajectcontrole Esenweg (N35) (Diksmuide) (estimate),51.027391,2.893360,51.025398,2.908499,50,1300,true,man-est-n035-diksmuide-1-3-beide,true,,true
-Trajectcontrole Essensteenweg (N117),51.331126,4.521345,51.355477,4.507223,70,,true,osm-14007761,false,51.331655 4.521129
-Trajectcontrole Eugeen Coolsstraat (N29) (Bekkevoort) (estimate),50.928605,4.986826,50.911421,4.978589,70,2500,true,man-est-n029-bekkevoort-2-5-beide,true,,true
-Trajectcontrole Expresweg (N45) (Denderleeuw) (estimate),50.875549,4.030591,50.915082,4.032014,90,4400,true,man-est-n045-denderleeuw-4-4-beide,true,,true
-Trajectcontrole Expresweg (N45) (Haaltert),50.910941,4.032322,50.886690,4.032412,90,2700,true,awv-n045-haaltert-2-7-beide,true,
-Trajectcontrole Fabrieksweg (N775) (Dilsen-Stokkem) (estimate),51.046287,5.679837,51.037940,5.696350,70,1800,true,man-est-n775-dilsen-stokkem-1-8-beide,true,,true
-Trajectcontrole Geelsebaan (N118) (Retie) (estimate),51.239121,5.069240,51.261182,5.079207,70,2570,true,man-est-n118-retie-2-57-beide,true,,true
-Trajectcontrole Geelseweg (N13),51.169765,4.857441,51.159950,4.881991,70,,true,osm-20088611-20088613,false,51.160273 4.880824
-Trajectcontrole Genkerbaan (N76) (Meeuwen-Gruitrode) (estimate),51.084565,5.526999,51.070411,5.524549,70,1600,true,man-est-n076-meeuwen-gruitrode-1-6-beide,true,,true
-Trajectcontrole Gentse Steenweg (N42) (Geraardsbergen),50.806353,3.872014,50.818869,3.869851,90,1400,true,awv-n042-geraardsbergen-1-4-beide,true,
-Trajectcontrole Gentse Steenweg (N70) (Lokeren) (estimate),51.107866,3.904792,51.110737,3.917303,50,940,true,man-est-n070-lokeren-0-94-beide,true,,true
-Trajectcontrole Gentsesteenweg / Nieuwe Steenweg (N60) (Gavere),50.933207,3.628652,50.928295,3.626358,90,,true,osm-16133208-16133209,true,
-Trajectcontrole Gentsestraat (N415) (Brakel) (estimate),50.814031,3.735617,50.869481,3.734603,70,6500,true,man-est-n415-brakel-6-5-beide,true,,true
-Trajectcontrole Geraardsbergse steenweg / Geraardsbergsesteenweg (N465) (Oosterzele),50.957990,3.809041,50.972771,3.805384,50,,true,osm-18971288-18971289,true,
-Trajectcontrole Gestellei,51.044193,4.524809,51.035930,4.521650,50,,true,osm-19385193,true,
-Trajectcontrole Gijsbeekstraat,51.011594,4.391364,51.008427,4.410799,70,,true,osm-17354885,false,
-Trajectcontrole Gijsbeekstraat,51.008387,4.411050,51.011606,4.391356,50,,true,osm-17354890,false,
-Trajectcontrole Gistelsesteenweg (N367) (Oudenburg) (estimate),51.164425,3.013768,51.160450,3.001812,50,1000,true,man-est-n367-oudenburg-1-beide,true,,true
-Trajectcontrole Grote Bollostraat,50.994220,4.708441,50.991912,4.705160,30,,true,osm-21363587,true,
-Trajectcontrole Grotesteenweg (N19) (Geel) (estimate),51.126107,4.941338,51.103841,4.944201,70,2500,true,man-est-n019-geel-2-5-beide,true,,true
-Trajectcontrole Groteweg (N42) (Geraardsbergen) (estimate),50.750414,3.844976,50.762741,3.861519,50,1860,true,man-est-n042-geraardsbergen-1-86-beide,true,,true
-trajectcontrole Guilleminlaan I,50.770773,3.891959,50.764190,3.881914,50,,true,osm-21846769-21846770,true,
-Trajectcontrole Havenstraat (N376) (Brugge) (estimate),51.223632,3.227158,51.235500,3.231764,50,1400,true,man-est-n376-brugge-1-4-beide,true,,true
-Trajectcontrole Heizijde (N124) (Merksplas) (estimate),51.336297,4.912593,51.351663,4.870532,70,3300,true,man-est-n124-merksplas-3-3-beide,true,,true
-Trajectcontrole Heppensesteenweg (N141) (Leopoldsburg) (estimate),51.105084,5.183365,51.106739,5.200768,70,1300,true,man-est-n141-leopoldsburg-1-3-beide,true,,true
-Trajectcontrole Hernerweg ri Alt-Hoeselt,50.825685,5.455321,50.820169,5.465390,50,,true,osm-19260947-19260948,true,
-Trajectcontrole Hoofdstraat (N747) (Hechtel-Eksel) (estimate),51.152325,5.390480,51.148701,5.387019,30,500,true,man-est-n747-hechtel-eksel-0-5-beide,true,,true
-Trajectcontrole Hoogstraat,50.953937,4.313274,50.951104,4.309422,30,,true,osm-17279920-17279921,true,
-Trajectcontrole Hoogstraat (N460) (Aalst) (estimate),50.900214,4.004394,50.882807,3.976480,70,3000,true,man-est-n460-aalst-3-beide,true,,true
-Trajectcontrole Houtlaan (N12) (Schilde),51.233676,4.536326,51.231125,4.549104,90,,true,osm-15609760,false,
-Trajectcontrole Houtstraat (N789) (Gingelom) (estimate),50.738600,5.211990,50.777682,5.206458,70,4600,true,man-est-n789-gingelom-4-6-beide,true,,true
-Trajectcontrole Hundelgemsesteenweg (N444) (Gavere) (estimate),50.931938,3.732641,50.974078,3.738034,70,5000,true,man-est-n444-gavere-5-beide,true,,true
-Trajectcontrole Hundelgemsesteenweg (N444) (Merelbeke) (estimate),50.982745,3.745368,50.970530,3.735378,70,1560,true,man-est-n444-merelbeke-1-56-beide,true,,true
-Trajectcontrole Iepersteenweg (N369) (Diksmuide) (estimate),50.991332,2.870267,51.027400,2.863918,50,4110,true,man-est-n369-diksmuide-4-11-beide,true,,true
-Trajectcontrole Industriepark-Drongen (A10) (Gent),51.014736,3.710502,51.041305,3.612295,120,7500,true,awv-a010-gent-7-5-positief,false,
-Trajectcontrole Invalsweg (N29) (Tienen) (estimate),50.785101,4.924234,50.791577,4.928196,90,950,true,man-est-n029-tienen-0-95-beide,true,,true
-Trajectcontrole Itegembaan,51.111783,4.666915,51.109929,4.672376,50,,true,osm-19784694,true,
-Trajectcontrole Itegemse Steenweg / 's Herenweg,51.123969,4.760606,51.102559,4.740510,70,,true,osm-20088630-20088632,false,51.123566 4.759879
-Trajectcontrole Jef Van Hoofplein / Alexander Franckstraat,51.157329,4.487625,51.159294,4.496257,30,,true,osm-16404920,true,
-Trajectcontrole Joseph Van den Bosschestraat (N282) (Lennik),50.806462,4.145356,50.802684,4.132654,50,1050,true,osm-17450814-17450815,true,
-Trajectcontrole Kanaalstraat (R004) (Zelzate) (estimate),51.200959,3.805103,51.200417,3.798130,50,500,true,man-est-r004-zelzate-0-5-beide,true,,true
-Trajectcontrole Kapellebaan,51.012138,4.387925,51.011594,4.391364,50,,true,osm-17354884,false,
-Trajectcontrole Kapellebaan,51.011551,4.391482,51.012162,4.388139,70,,true,osm-17354891,false,
-Trajectcontrole Karel Gilsonstraat,50.789859,4.298513,50.778927,4.285314,50,,true,osm-21233243-21233244,true,
-Trajectcontrole Kasteelstraat,50.933055,4.224668,50.930058,4.227329,30,,true,osm-18614428,true,
-Trajectcontrole Kazernelaan (N719) (Peer) (estimate),51.069245,5.421013,51.097273,5.514072,70,7400,true,man-est-n719-peer-7-4-beide,true,,true
-Trajectcontrole Kemmelseweg (N331) (Ieper) (estimate),50.821625,2.866262,50.787036,2.836191,70,4800,true,man-est-n331-ieper-4-8-beide,true,,true
-Trajectcontrole Kempenlaan (R013) (Turnhout) (estimate),51.315222,4.922479,51.334393,4.914638,70,2410,true,man-est-r013-turnhout-2-41-beide,true,,true
-Trajectcontrole Kerkhovensesteenweg (N746) (Lommel) (estimate),51.168227,5.277812,51.199845,5.302260,70,4100,true,man-est-n746-lommel-4-1-beide,true,,true
-Trajectcontrole Kinrooiersteenweg (N757) (Maaseik) (estimate),51.112268,5.704176,51.073590,5.718875,70,5100,true,man-est-n757-maaseik-5-1-beide,true,,true
-Trajectcontrole Kleine steenweg,51.047487,4.774888,51.041876,4.776678,50,,true,osm-18164702-18164899,true,
-Trajectcontrole Klijtberg (N36) (Anzegem) (estimate),50.830268,3.416261,50.824243,3.422615,70,800,true,man-est-n036-anzegem-0-8-beide-2,true,,true
-Trajectcontrole Koning Boudewijnsnelweg (A13) (Antwerpen) (estimate),51.211924,4.461617,51.210911,4.479305,100,1400,true,man-est-a013-antwerpen-1-4-positief,false,,true
-Trajectcontrole Koningin Astridlaan (R12),51.026980,4.469785,51.022740,4.472266,50,,true,osm-17452556,false,
-Trajectcontrole Kortrijksestraat (N50) (Oostkamp) (estimate),51.113101,3.219467,51.107820,3.221928,50,700,true,man-est-n050-oostkamp-0-7-beide,true,,true
-Trajectcontrole Kortrijkstraat (N453) (Wortegem-Petegem) (estimate),50.833400,3.562980,50.829565,3.555675,70,700,true,man-est-n453-wortegem-petegem-0-7-beide,true,,true
-Trajectcontrole Kortrijkstraat (N8) (Wevelgem),50.809518,3.186042,50.813426,3.198978,50,1040,true,osm-12404982,true,
-Trajectcontrole Krijgsbaan (N419) (Zwijndrecht) (estimate),51.215226,4.309772,51.204764,4.317022,70,1400,true,man-est-n419-zwijndrecht-1-4-beide,true,,true
-Trajectcontrole Langenhoekstraat (N35) (Torhout) (estimate),51.027807,3.087118,51.027491,3.071114,70,1400,true,man-est-n035-torhout-1-4-beide,true,,true
-Trajectcontrole Lichterveldsestraat (N35) (Koolskamp) (estimate),51.006797,3.178217,51.001213,3.203952,70,1900,true,man-est-n035-koolskamp-1-9-beide,true,,true
-Trajectcontrole Liersesteenweg (N10) (Aarschot),51.019194,4.795743,51.007117,4.815671,70,2000,true,awv-n010-aarschot-2-beide,true,
-Trajectcontrole Liersesteenweg (N10) (Aarschot) (estimate),51.000367,4.830313,51.018594,4.796945,70,3330,true,man-est-n010-aarschot-3-33-beide,true,,true
-Trajectcontrole Liersesteenweg (N14),51.052895,4.480550,51.034424,4.483172,50,,true,osm-11124305-11124306,true,
-Trajectcontrole Liersesteenweg / Berlaarsesteenweg,51.125378,4.603199,51.119147,4.636661,70,,true,osm-19784690,true,
-Trajectcontrole Lommelsebaan (N715) (Hechtel-Eksel) (estimate),51.129862,5.366396,51.200355,5.363044,70,7850,true,man-est-n715-hechtel-eksel-7-85-beide,true,,true
-Trajectcontrole Luikersteenweg (N3) (Sint-Truiden) (estimate),50.792888,5.221259,50.774549,5.252526,70,3000,true,man-est-n003-sint-truiden-3-beide,true,,true
-Trajectcontrole Maalse Steenweg (N9) (Brugge),51.205692,3.301468,51.207178,3.276067,70,1800,true,awv-n009-brugge-1-8-beide,true,
-Trajectcontrole Maastrichterweg (N77) (Lanaken) (estimate),50.897592,5.645201,50.919066,5.609518,70,3550,true,man-est-n077-lanaken-3-55-beide,true,,true
-Trajectcontrole Mechelbaan (N15) (Putte),51.060573,4.651554,51.062031,4.660871,70,700,true,awv-n015-putte-0-7-beide,true,
-Trajectcontrole Mechelsesteenweg (N17) (Dendermonde) (estimate),51.037163,4.124436,51.034026,4.112339,50,1350,true,man-est-n017-dendermonde-1-35-beide,true,,true
-Trajectcontrole Meeuwerkiezel (N76) (Bree) (estimate),51.134143,5.585741,51.106980,5.546433,70,4400,true,man-est-n076-bree-4-4-beide,true,,true
-Trajectcontrole Melkouwensteenweg,51.084642,4.670291,51.090906,4.670129,50,,true,osm-19784704,true,
-Trajectcontrole Menenstraat (N8) (Wevelgem) (estimate),50.807231,3.177211,50.801088,3.148599,50,2150,true,man-est-n008-wevelgem-2-15-beide,true,,true
-Trajectcontrole Merchtemsesteenweg,50.952019,4.302466,50.951174,4.307686,30,,true,osm-16251346-16251347,true,
-Trajectcontrole Mertensdreef (N117) (Essen) (estimate),51.425278,4.486414,51.457214,4.474770,70,4000,true,man-est-n117-essen-4-beide,true,,true
-Trajectcontrole Moerkantsebaan (N125),51.444655,4.407297,51.440304,4.397825,70,,true,osm-13259438-13259439,true,
-Trajectcontrole Moeskroensesteenweg (N43) (Kortrijk),50.778022,3.229315,50.796727,3.241733,70,2300,true,awv-n043-kortrijk-2-3-beide,true,
-Trajectcontrole Molenaarsstraat (N33) (Oostende) (estimate),51.211603,2.905796,51.195270,2.901456,50,2100,true,man-est-n033-oostende-2-1-beide,true,,true
-Trajectcontrole Molenstraat (N456) (Kaprijke) (estimate),51.224922,3.618777,51.272558,3.623082,70,5500,true,man-est-n456-kaprijke-5-5-beide,true,,true
-Trajectcontrole Molenweg (N721) (Bree) (estimate),51.101021,5.695073,51.116463,5.650908,70,3900,true,man-est-n721-bree-3-9-beide,true,,true
-Trajectcontrole N126 (Laakdal),51.089087,5.066473,51.104624,5.052021,70,2050,true,osm-13435339,true,
-Trajectcontrole N141 (Laakdal),51.083588,5.084116,51.086204,5.076179,70,,true,osm-4453627,true,
-Trajectcontrole N33 Ichtegem (Noord - Centrum),51.131156,2.983720,51.121800,2.998910,70,1750,true,osm-22075714-22075715,true,
-Trajectcontrole N58 (Wervik) (estimate),50.793446,3.025349,50.787869,3.013783,90,1000,true,man-est-n058-wervik-1-beide,true,,true
-Trajectcontrole N9 (Lede),50.961484,3.891584,50.972149,3.869912,70,4000,true,osm-15658492-15658493,true,
-Trajectcontrole N9 (Lievegem) (estimate),51.108698,3.615423,51.095688,3.641016,70,2300,true,man-est-n009-lievegem-2-3-beide,true,,true
-Trajectcontrole Nassaulaan (R013) (Turnhout) (estimate),51.333842,4.914019,51.309086,5.004939,70,8910,true,man-est-r013-turnhout-8-91-beide,true,,true
-Trajectcontrole Ninoofsesteenweg (N8) (Dilbeek),50.837827,4.191148,50.836718,4.176301,70,1050,true,awv-n008-dilbeek-1-05-beide,true,
-Trajectcontrole Ninoofsesteenweg (N8) (Dilbeek) (estimate),50.842274,4.243809,50.843103,4.253549,70,700,true,man-est-n008-dilbeek-0-7-beide,true,,true
-Trajectcontrole Noord-Brabantlaan (R013) (Turnhout) (estimate),51.337848,4.947817,51.336816,4.954199,70,740,true,man-est-r013-turnhout-0-74-beide,true,,true
-Trajectcontrole Noorderlaan (N180) (Antwerpen),51.243823,4.419922,51.235740,4.420246,70,900,true,awv-n180-antwerpen-0-9-beide,true,
-Trajectcontrole Noorderring (N38) (Ieper),50.848993,2.822741,50.863966,2.859290,90,3400,true,awv-n038-ieper-3-4-beide,true,
-Trajectcontrole Noorderring (N38) (Ieper) (estimate),50.851741,2.817331,50.868533,2.868577,90,4800,true,man-est-n038-ieper-4-8-beide,true,,true
-Trajectcontrole Noordlaan (N458) (Evergem) (estimate),51.153132,3.734650,51.147732,3.732181,70,700,true,man-est-n458-evergem-0-7-beide,true,,true
-Trajectcontrole Noordlaan (N744) (Zutendaal) (estimate),50.954130,5.557759,50.970421,5.552335,70,2200,false,man-est-n744-zutendaal-2-2-beide,true,,true
-Trajectcontrole Norbert Neeckxlaan (N712) (Lommel) (estimate),51.223690,5.337089,51.226561,5.323577,50,957,false,man-est-n712-lommel-0-957-beide,true,,true
-Trajectcontrole Octave de Kerchove d'Exaerdestraat,50.744115,4.254517,50.741648,4.250585,30,,true,osm-21498392-21498449,true,
-Trajectcontrole Olenseweg (N152) (Westerlo),51.124541,4.867836,51.111972,4.868904,70,1400,true,awv-n152-westerlo-1-4-beide,true,
-Trajectcontrole Oostendesteenweg (N33) (Ichtegem),51.104518,3.026891,51.114529,3.010686,70,1630,true,awv-n033-ichtegem-1-63-beide,true,
-Trajectcontrole Oostendestraat (N369) (Beerst),51.041733,2.867691,51.097505,2.887658,70,6580,true,awv-n369-beerst-6-58-beide,true,
-Trajectcontrole Oostendse Steenweg (N9) (De Haan) (estimate),51.248253,3.126861,51.238191,3.093672,70,2700,false,man-est-n009-de-haan-2-7-beide,true,,true
-Trajectcontrole Oosterlaan (R035) (Waregem) (estimate),50.895945,3.439290,50.894937,3.430385,50,700,true,man-est-r035-waregem-0-7-beide,true,,true
-Trajectcontrole Opitterkiezel (N721) (Bree),51.136806,5.608297,51.121109,5.638304,70,2800,true,osm-16462548-16462549,true,
-Trajectcontrole OSM 16251379,50.996193,5.196130,50.954816,5.062417,120,,true,osm-16251379,false,
-Trajectcontrole Oude Baan,51.452232,4.466693,51.457874,4.464176,50,,true,osm-18172756-18172757,true,
-Trajectcontrole Oude Geelsebaan / Veerledorp (N127) (Laakdal),51.067059,4.973058,51.068686,4.982221,50,650,true,osm-17449894,true,
-Trajectcontrole Oudenaardsesteenweg (N459) (Kruisem) (estimate),50.897757,3.531915,50.853738,3.593476,70,6700,true,man-est-n459-kruisem-6-7-beide,true,,true
-Trajectcontrole Oudenaardsesteenweg (N8) (Avelgem) (estimate),50.798087,3.500083,50.783956,3.466109,50,3000,true,man-est-n008-avelgem-3-beide,true,,true
-Trajectcontrole Oudenaardsestraat (N493) (Geraardsbergen) (estimate),50.774997,3.857177,50.777827,3.805917,70,3940,true,man-est-n493-geraardsbergen-3-94-beide,true,,true
-Trajectcontrole Parklaan (R013) (Turnhout) (estimate),51.317778,4.963551,51.314992,4.923298,70,3050,true,man-est-r013-turnhout-3-05-beide,true,,true
-Trajectcontrole Parklaan (R013) (Turnhout) (estimate),51.337972,4.946805,51.314058,4.954594,70,3790,true,man-est-r013-turnhout-3-79-positief,false,,true
-Trajectcontrole Pedestraat,50.808596,4.230941,50.816776,4.223274,50,,true,osm-21226365-21226366,true,
-Trajectcontrole Peerderbaan (N73) (Hechtel-Eksel) (estimate),51.126557,5.382705,51.127264,5.390146,70,850,true,man-est-n073-hechtel-eksel-0-85-beide,true,,true
-Trajectcontrole Peerderbaan (N748) (Pelt) (estimate),51.189527,5.459924,51.218644,5.477102,70,3800,true,man-est-n748-pelt-3-8-beide,true,,true
-Trajectcontrole Pervijzestraat (N35) (Diksmuide) (estimate),51.068533,2.793344,51.037299,2.830197,70,4650,true,man-est-n035-diksmuide-4-65-beide,true,,true
-Trajectcontrole Peter Benoitstraat (N36) (Anzegem) (estimate),50.834171,3.407356,50.839081,3.400015,50,800,true,man-est-n036-anzegem-0-8-beide,true,,true
-Trajectcontrole Plezantstraat (N403) (Sint-Niklaas) (estimate),51.168266,4.131786,51.175415,4.114296,50,1650,true,man-est-n403-sint-niklaas-1-65-beide,true,,true
-Trajectcontrole Poederleeseweg (N153) (Herentals),51.205554,4.818592,51.194386,4.827710,50,1400,true,awv-n153-herentals-1-4-beide,true,
-Trajectcontrole Prinsenlaan (N12) (Ravels),51.425996,5.018604,51.441684,5.033837,70,2050,true,awv-n012-ravels-2-05-beide,true,
-Trajectcontrole Proosdijstraat (N368) (Oostkamp) (estimate),51.101679,3.225178,51.105922,3.239546,70,1200,true,man-est-n368-oostkamp-1-2-beide,true,,true
-Trajectcontrole Provenseweg (N308) (Poperinge) (estimate),50.858538,2.700185,50.887360,2.659974,70,4300,true,man-est-n308-poperinge-4-3-beide,true,,true
-Trajectcontrole Provinciebaan (N229) (Rotselaar) (estimate),50.966262,4.693958,50.948583,4.716296,70,2590,true,man-est-n229-rotselaar-2-59-beide,true,,true
-Trajectcontrole Provinciebaan (N313) (Staden) (estimate),50.935997,3.019122,50.941971,3.027992,70,900,true,man-est-n313-staden-0-9-beide,true,,true
-Trajectcontrole Provinciebaan (N313) (Staden) (estimate),50.935078,3.017748,50.956382,3.049399,70,3550,true,man-est-n313-staden-3-55-beide,true,,true
-Trajectcontrole Provinciesteenweg (N21) (Haacht),50.967393,4.614272,50.971364,4.622340,70,750,true,osm-16124379-16124380,true,
-Trajectcontrole Putsesteenweg (N111) (Kalmthout),51.376208,4.448095,51.362154,4.432669,70,,true,osm-17877952-17877953,true,
-Trajectcontrole R000 Machelen,50.907046,4.430204,50.911890,4.394476,50,,true,osm-18621624,false,50.911819 4.396884
-Trajectcontrole R002 (BERENDRECHT) (estimate),51.253547,4.388516,51.316510,4.344057,70,11800,true,man-est-r002-berendrecht-11-8-negatief,false,,true
-Trajectcontrole R002 (Beveren) (estimate),51.270627,4.276976,51.281163,4.285962,100,1900,true,man-est-r002-beveren-1-9-negatief,false,,true
-Trajectcontrole R4,51.008080,3.772446,51.060811,3.812815,120,,true,osm-15685296,false,
-Trajectcontrole R4,51.044015,3.823539,51.012707,3.793219,120,,true,osm-15685297,false,
-Trajectcontrole R41 (Aalst),50.943242,4.020677,50.936235,4.015047,50,,true,osm-15685492-15685493,true,
-Trajectcontrole Rekkemsestraat,50.811904,3.235339,50.803354,3.221153,50,,true,osm-12405140-15665446,true,
-Trajectcontrole Retiebaan / Stenehei / Geelsebaan (N118) (Dessel),51.208663,5.040097,51.231721,5.063360,70,,true,osm-19266150,false,51.239017 5.069272
-Trajectcontrole Retiesebaan (N123) (Retie) (estimate),51.256056,5.031225,51.244248,4.991171,70,3163,true,man-est-n123-retie-3-163-beide,true,,true
-Trajectcontrole ri Hern,50.846448,5.445443,50.841811,5.449303,50,,true,osm-19260958-19260983,true,
-Trajectcontrole Riemsterweg (N745) (Bilzen) (estimate),50.836360,5.556761,50.828367,5.578487,70,2000,true,man-est-n745-bilzen-2-beide,true,,true
-Trajectcontrole Rijmenamseweg,51.023893,4.543243,51.021370,4.551924,30,,true,osm-20007279-20007280,true,
-Trajectcontrole Rijselstraat (N336) (Heuvelland) (estimate),50.767861,2.930138,50.796216,2.899447,70,4000,true,man-est-n336-heuvelland-4-beide,true,,true
-Trajectcontrole Romeinse Kassei (N69) (Tongeren) (estimate),50.764991,5.429170,50.744902,5.381957,70,4000,true,man-est-n069-tongeren-4-beide,true,,true
-Trajectcontrole Route de Lennik - Lennikse Baan / Lenniksebaan (N282) (Vlezenbeek),50.817877,4.224654,50.817237,4.251478,50,2000,true,osm-17450818-17450819,true,
-Trajectcontrole Ruiseleedsesteenweg / Tiletumstraat (N37) (Ruiselede),51.032074,3.391266,51.005879,3.345798,70,,true,osm-17495624,false,51.010574 3.360375
-Trajectcontrole Schotensteenweg (N115) (Brecht),51.305757,4.570720,51.317127,4.587070,70,1700,true,awv-n115-brecht-1-7-beide,true,
-Trajectcontrole Schransstraat (N258) (Scherpenheuvel-Zichem) (estimate),50.975962,4.929823,50.958089,4.930522,70,2400,true,man-est-n258-scherpenheuvel-zichem-2-4-beide,true,,true
-Trajectcontrole Sint Jobsesteenweg (N117) (Brasschaat),51.312141,4.552527,51.326329,4.535161,70,2000,true,awv-n117-brasschaat-2-beide,true,
-Trajectcontrole Sint-Truidersteenweg (N716) (Herk-De-Stad) (estimate),50.915581,5.176471,50.931156,5.170321,70,1800,true,man-est-n716-herk-de-stad-1-8-beide,true,,true
-Trajectcontrole Slagmanstraat (N449) (Lochristi) (estimate),51.105881,3.868854,51.119701,3.863218,70,1600,true,man-est-n449-lochristi-1-6-beide,true,,true
-Trajectcontrole Smidstraat,51.116946,4.656030,51.110407,4.653111,50,,true,osm-20088586-20088590,true,
-Trajectcontrole Staatsbaan (N415) (Oosterzele) (estimate),50.913857,3.727141,50.932081,3.770165,70,4000,true,man-est-n415-oosterzele-4-beide,true,,true
-Trajectcontrole Stationsstraat,51.116691,4.649907,51.113697,4.640776,30,,true,osm-19784703,true,
-Trajectcontrole Stationsstraat / Hertstraat,51.069643,4.494121,51.070517,4.524425,50,,true,osm-11103470-11124308,true,
-Trajectcontrole Stationsstraat / Plassendale (N358) (Oudenburg),51.208020,3.002890,51.202011,3.006508,50,700,true,osm-18614351,true,
-Trajectcontrole Steenbergen / Vorstse Baan (N141) (Laakdal),51.082054,5.014278,51.075653,4.992923,70,1700,true,osm-17449874,true,
-Trajectcontrole Steenweg (N722) (Alken) (estimate),50.888772,5.289780,50.858345,5.242110,70,5010,true,man-est-n722-alken-5-01-beide,true,,true
-Trajectcontrole Steenweg (N78) (Dilsen-Stokkem) (estimate),50.931622,5.689298,51.017261,5.725927,70,10300,true,man-est-n078-dilsen-stokkem-10-3-beide,true,,true
-Trajectcontrole Steenweg / Aalstersesteenweg (N405) (Ninove) (estimate),50.868874,4.056565,50.887898,4.063111,50,2300,true,man-est-n405-ninove-2-3-beide,true,,true
-Trajectcontrole Steenweg Asse (N285) (Herne),50.705771,4.064084,50.710409,4.070880,50,,true,osm-17450817,false,
-Trajectcontrole Steenweg naar As (N763) (Maasmechelen),50.994550,5.618900,50.977046,5.664053,70,3840,true,awv-n763-maasmechelen-3-84-beide,true,
-Trajectcontrole Steenweg op Gierle (N140) (Turnhout),51.291704,4.909035,51.305721,4.918926,70,1760,true,awv-n140-turnhout-1-76-beide,true,
-Trajectcontrole Steenweg op Kleine Brogel (N747) (Bocholt) (estimate),51.190968,5.508343,51.176902,5.468136,70,3300,false,man-est-n747-bocholt-3-3-beide,true,,true
-Trajectcontrole Steenweg op Ravels (N12) (Turnhout) (estimate),51.342624,4.973162,51.351060,4.983648,70,1500,true,man-est-n012-turnhout-1-50-beide,true,,true
-Trajectcontrole Steenweg op Weelde (N132) (Merksplas) (estimate),51.363738,4.864782,51.391812,4.933746,70,6600,true,man-est-n132-merksplas-6-6-beide,true,,true
-Trajectcontrole Stokrooieweg (N729) (Hasselt) (estimate),50.966048,5.273624,50.983098,5.274934,70,2300,true,man-est-n729-hasselt-2-3-beide,true,,true
-Trajectcontrole Terlicht (N460) (Haaltert),50.883044,3.976582,50.857327,3.959922,50,3350,true,awv-n460-haaltert-3-35-beide,true,
-Trajectcontrole Tervantstraat / Rijsselstraat,51.062090,5.189043,51.057044,5.178413,50,,true,osm-17449513,true,
-Trajectcontrole Tieltsteenweg (N327) (Tielt),51.053445,3.287657,51.008081,3.319677,70,5830,true,awv-n327-tielt-5-83-beide,true,
-Trajectcontrole Tiensesteenweg (N223) (Lubbeek) (estimate),50.864271,4.891285,50.838826,4.916543,70,3550,true,man-est-n223-lubbeek-3-55-beide,true,,true
-Trajectcontrole Tiensesteenweg (N29) (Glabbeek),50.866044,4.957636,50.872035,4.960419,50,700,true,awv-n029-glabbeek-0-7-beide,true,
-Trajectcontrole Tiensesteenweg (N29) (Glabbeek),50.840945,4.946059,50.846589,4.948481,50,,true,osm-13590273,true,
-Trajectcontrole Tiensesteenweg (N29) (Kortenaken) (estimate),50.865848,4.957652,50.851375,4.950811,70,1700,true,man-est-n029-kortenaken-1-7-beide,true,,true
-Trajectcontrole Tijsmanstunnel-West (R002) (BERENDRECHT) (estimate),51.304682,4.308399,51.264505,4.404379,100,11800,true,man-est-r002-berendrecht-11-8-positief,false,,true
-Trajectcontrole Tongersesteenweg (N20) (Kortessem) (estimate),50.856761,5.387603,50.861462,5.381724,50,750,true,man-est-n020-kortessem-0-75-beide,true,,true
-Trajectcontrole Tongersesteenweg Bilzen-Hoeselt ri Tongeren,50.841033,5.482346,50.820891,5.467220,70,3760,true,osm-19258891-19258927,true,
-Trajectcontrole Torhoutse Steenweg (N32) (Brugge),51.185048,3.189720,51.204156,3.210375,50,2600,true,awv-n032-brugge-2-6-beide,true,
-Trajectcontrole Turnhoutsebaan (N127) (Diest) (estimate),50.998652,5.031544,51.007327,5.025885,50,1200,true,man-est-n127-diest-1-2-beide,true,,true
-Trajectcontrole Turnhoutsebaan (N18) (Dessel) (estimate),51.255552,5.102841,51.246443,5.109275,70,1300,true,man-est-n018-dessel-1-3-beide,true,,true
-Trajectcontrole Turnhoutsebaan (N18) (Retie),51.273387,5.073428,51.290261,5.042131,70,2900,true,awv-n018-retie-2-9-beide,true,
-Trajectcontrole Vaartstraat / Keiweg (N358) (Oudenburg),51.200535,3.006981,51.182423,2.986501,50,2700,true,osm-18614352,true,
-Trajectcontrole Vandenpeereboomstraat,50.735656,4.243693,50.732811,4.239784,30,,true,osm-21498456-21498457,true,
-Trajectcontrole Venlosesteenweg (N78) (Kinrooi) (estimate),51.120901,5.800956,51.105837,5.797490,70,2050,true,man-est-n078-kinrooi-2-05-beide,true,,true
-Trajectcontrole Veurnekeiweg (N39) (Koksijde) (estimate),51.100513,2.691976,51.081386,2.671099,70,3100,true,man-est-n039-koksijde-3-1-beide,true,,true
-Trajectcontrole Veurnestraat (N35) (Diksmuide) (estimate),51.073580,2.786547,51.073231,2.730698,70,4170,true,man-est-n035-diksmuide-4-17-beide,true,,true
-Trajectcontrole Vijfhoek / Bruul,51.022508,4.482127,51.028932,4.484652,30,,true,osm-11124364,false,
-Trajectcontrole Vloeiherkstraat (N754) (Wellen) (estimate),50.841433,5.330438,50.845991,5.320557,50,1000,true,man-est-n754-wellen-1-beide,true,,true
-Trajectcontrole Voort (N14) (Hoogstraten) (estimate),51.467378,4.795532,51.431578,4.766968,70,4900,true,man-est-n014-hoogstraten-4-9-beide,true,,true
-Trajectcontrole Wagemanskeel (N726) (Genk) (estimate),50.980457,5.431708,50.996218,5.457129,70,2750,true,man-est-n726-genk-2-75-beide,true,,true
-Trajectcontrole Wakkensesteenweg (N327) (Dentergem) (estimate),50.965406,3.361245,50.981785,3.343496,70,2330,true,man-est-n327-dentergem-2-33-beide,true,,true
-Trajectcontrole Wampenberg (N139) (Arendonk) (estimate),51.329762,5.095208,51.321879,5.074955,50,1700,true,man-est-n139-arendonk-1-7-beide,true,,true
-Trajectcontrole Waterloose Steenweg - Chaussée de Waterloo (N5) (Sint-Genesius-Rode),50.740451,4.394630,50.746297,4.394654,70,650,true,awv-n005-sint-genesius-rode-0-65-beide,true,
-Trajectcontrole Waterloose Steenweg - Chaussée de Waterloo (N5) (Sint-Genesius-Rode) (estimate),50.766708,4.382567,50.759591,4.384457,70,800,true,man-est-n005-sint-genesius-rode-0-8-positief,true,,true
-Trajectcontrole Weg naar As,51.042827,5.623564,51.044988,5.625586,50,,true,osm-16439434-16439435,true,
-Trajectcontrole Weg naar Gruitrode (N730),51.048302,5.585738,51.058111,5.586541,50,,true,osm-17287356-17287357,true,
-Trajectcontrole Weg naar Opoeteren,51.050995,5.610169,51.053857,5.619308,50,,true,osm-17287330-17287331,true,
-Trajectcontrole Weg naar Zwartberg,51.028327,5.533585,51.031280,5.543244,50,,true,osm-17287511-17287512,true,
-Trajectcontrole Weldenstraat (N46) (Oudenaarde) (estimate),50.884544,3.685158,50.876196,3.668544,70,1500,true,man-est-n046-oudenaarde-1-5-beide,true,,true
-Trajectcontrole Westelijke Ring (R025) (Aarschot) (estimate),50.982173,4.811092,50.976617,4.827780,90,1600,true,man-est-r025-aarschot-1-6-beide,true,,true
-Trajectcontrole Westerlosesteenweg (N19) (Herselt) (estimate),51.057673,4.886909,51.079003,4.914138,70,3300,true,man-est-n019-herselt-3-3-beide,true,,true
-Trajectcontrole Westerring / Gentsesteenweg (N60) (Kruisem),50.907317,3.616419,50.881496,3.615888,90,3000,true,osm-16133163-16133164,true,
-Trajectcontrole Westkerksestraat (N368),51.180295,3.004442,51.173870,3.008838,50,,true,osm-18614350,true,
-Trajectcontrole Westkerksestraat (N368) (Oudenburg) (estimate),51.167914,3.013478,51.178214,3.005477,70,1300,true,man-est-n368-oudenburg-1-3-beide,true,,true
-Trajectcontrole Wiedauwkaai (N458) (Gent),51.069223,3.726927,51.088048,3.726432,50,2200,true,awv-n458-gent-2-2-beide,true,
-Trajectcontrole Wijnendalestraat (N363) (Diksmuide) (estimate),51.059906,2.896286,51.072410,2.974885,70,5740,true,man-est-n363-diksmuide-5-74-beide,true,,true
-Trajectcontrole Wijshagerkiezel (N760),51.105619,5.564313,51.103908,5.551553,50,,true,osm-16876258-16876259,true,
-Trajectcontrole Winkelom (N126) (Geel),51.148353,4.996282,51.142020,5.008358,70,1100,true,osm-10316436-13605510,true,
-Trajectcontrole Wortegemseweg,50.875686,3.445044,50.872551,3.455012,50,,true,osm-16346920,true,
-Trajectcontrole Woumenweg (N369) (Diksmuide) (estimate),51.006538,2.869894,50.992359,2.870168,50,1600,true,man-est-n369-diksmuide-1-6-beide,true,,true
-Trajectcontrole Wuustwezelsteenweg (N133) (Kalmthout) (estimate),51.415397,4.526558,51.436668,4.507792,70,3000,true,man-est-n133-kalmthout-3-beide,true,,true
-Trajectcontrole Zoerlering (N152) (Westerlo) (estimate),51.089810,4.868968,51.153116,4.852660,70,7280,true,man-est-n152-westerlo-7-28-beide,true,,true
-Trajectcontrole Zwaantje (N456) (Evergem) (estimate),51.144206,3.673888,51.182446,3.650282,70,4900,true,man-est-n456-evergem-4-9-beide,true,,true
-Trajectcontrole Zwarte Leeuwstraat,51.044405,4.538089,51.036970,4.531807,30,,true,osm-19385363,true,
+A11 - Brugge - Dudzele - richting noordoost - estimate,51.287057,3.235765,51.302085,3.271285,120,3000,true,man-est-a011-knokke-heist-3-negatief,false,,true
+A11 - Brugge - richting noordoost - estimate,51.267130,3.200725,51.292126,3.247304,120,4500,true,man-est-a011-brugge-4-5-negatief,false,,true
+A11 - Knokke-Heist - richting oost - estimate,51.300124,3.266175,51.307235,3.317553,120,3700,true,man-est-a011-knokke-heist-3-7-positief,false,,true
+A11 - Knokke-Heist - richting west - estimate,51.306926,3.319878,51.293996,3.251110,120,5500,true,man-est-a011-brugge-5-5-positief,false,,true
+A12 - Antwerpen - richting noord - estimate,51.160271,4.384245,51.186984,4.401625,90,3500,true,man-est-a012-antwerpen-3-5-positief,false,,true
+A12 - Meise,50.977623,4.315609,50.948782,4.317895,120,3427,true,man-est-a012-meise-3-4-negatief,true,,false
+A12 - Meise - richting zuidoost,50.948787,4.317919,50.921933,4.339442,120,2900,true,man-est-a012-meise-2-9-positief,false,,false
+Asse - Kasteelstraat,50.933055,4.224668,50.930058,4.227329,30,,true,osm-18614428,true,,false
+Beersel - Beerselsestraat,50.762962,4.284929,50.768050,4.276788,50,,true,osm-21232421-21232422,true,,false
+Beringen - Tervantstraat / Rijsselstraat,51.062090,5.189043,51.057044,5.178413,50,,true,osm-17449513,true,,false
+Berlaar - Itegembaan,51.111783,4.666915,51.109929,4.672376,50,,true,osm-19784694,true,,false
+Berlaar - Melkouwensteenweg,51.084642,4.670291,51.090906,4.670129,50,,true,osm-19784704,true,,false
+Berlaar - Smidstraat,51.116946,4.656030,51.110407,4.653111,50,,true,osm-20088586-20088590,true,,false
+Berlaar - Stationsstraat,51.116691,4.649907,51.113697,4.640776,30,,true,osm-19784703,true,,false
+Bilzen-Hoeselt - Schalkhovenstraat - richting Hern,50.846448,5.445443,50.841811,5.449303,50,,true,osm-19260958-19260983,true,,false
+Boechout - Jef Van Hoofplein / Alexander Franckstraat,51.157329,4.487625,51.159294,4.496257,30,,true,osm-16404920,true,,false
+Bonheiden - Achterdiedonken,51.043779,4.539546,51.041323,4.551377,30,,true,osm-19385231,true,,false
+Bonheiden - Gestellei,51.044193,4.524809,51.035930,4.521650,50,,true,osm-19385193,true,,false
+Bonheiden - Rijmenamseweg,51.023893,4.543243,51.021370,4.551924,30,,true,osm-20007279-20007280,true,,false
+Boortmeerbeek - Bieststraat,50.981244,4.533024,50.981807,4.542090,50,,true,osm-15484934-15484935,true,,false
+Boortmeerbeek - Burggraaf Georges Terlindenlaan,50.979774,4.525033,50.979770,4.514705,50,,true,osm-15484932-15484933,true,,false
+Boortmeerbeek - Burggraaf Georges Terlindenlaan / Bieststraat,50.979774,4.525033,50.981244,4.533024,30,,true,osm-15484936-15484937,true,,false
+E17 - Gent - richting oost - estimate,51.040287,3.776371,51.086228,4.019575,120,18000,true,man-est-a014-lokeren-18-negatief,false,,true
+E17 - Gent - richting zuidwest,51.040912,3.778280,51.033875,3.753688,90,1900,true,awv-a014-gent-1-9-positief,false,,false
+E17 - Kortrijk - Waregem - richting noordoost - estimate,50.811608,3.280219,50.858031,3.403494,120,10050,true,man-est-a014-waregem-10-05-positief,false,,true
+E17 - Laarne - Dendermondse Steenweg / Heirweg - richting west,51.056269,3.847058,51.040957,3.778468,120,5200,true,awv-a014-gent-5-2-positief,false,,false
+E19 - Antwerpen - richting zuid,51.186995,4.415032,51.170966,4.413849,100,1800,true,osm-12791206,false,,false
+E19 - Zemst - richting zuid,50.989338,4.473742,50.908428,4.450077,120,,true,osm-15659102,false,,false
+E313 - Antwerpen - Koning Boudewijnsnelweg - richting oost - estimate,51.211924,4.461617,51.210911,4.479305,100,1400,true,man-est-a013-antwerpen-1-4-positief,false,,true
+E313 - Ranst - Wommelgem - richting west - estimate,51.201623,4.576080,51.211503,4.502306,120,5400,true,man-est-a013-wommelgem-5-4-positief,false,,true
+E314 - Lummen - richting zuidwest,50.996193,5.196130,50.954816,5.062417,120,,true,osm-16251379,false,,false
+E40 - Aalter - Beernem - richting noordwest,51.075886,3.448890,51.121937,3.321895,120,10800,true,osm-15686129,false,,false
+E40 - Aalter - richting oost,51.076694,3.445692,51.041247,3.611941,120,,true,osm-15686122,false,,false
+E40 - Beernem - Aalter - richting zuidoost,51.121713,3.321394,51.076694,3.445692,120,10800,true,osm-15686130,false,,false
+E40 - Brugge - Loppem-Jabbeke - richting noordwest,51.161553,3.198964,51.190725,3.092648,120,,true,osm-21296162,false,,false
+E40 - Erpe-Mere,50.929788,3.944476,50.964513,3.855685,120,,true,osm-6059754-6059755,true,,false
+E40 - Gent - Drongen,51.041247,3.611941,51.007950,3.736818,120,9600,true,osm-15686090,true,,false
+E40 - Gent - Industriepark-Drongen - richting noordwest,51.014736,3.710502,51.041305,3.612295,120,7500,true,awv-a010-gent-7-5-positief,false,,false
+E40 - Gent - richting noordwest,51.007506,3.738844,51.041334,3.612159,120,,true,osm-15686089,false,,false
+E40 - Gent - richting west,51.041334,3.612159,51.075886,3.448890,120,,true,osm-15686121,false,,false
+E40 - Gent - Zwijnaarde,51.007950,3.736818,50.996606,3.779754,120,3300,true,osm-15686088,true,,false
+E40 - Gistel - Torhout-Jabbeke,51.158105,2.934944,51.190684,3.092094,120,11900,true,osm-21296159-21296160,true,,false
+E40 - Jabbeke - Jabbeke-Brugge - richting zuidoost,51.190684,3.092094,51.149825,3.222825,120,,true,osm-21296161,false,,false
+E40 - Leuven - Bertem,50.853198,4.658182,50.861825,4.605029,120,3900,true,osm-15685856,true,,false
+E40 - Merelbeke-Melle - richting zuidoost,50.996606,3.779754,50.929788,3.944476,120,,true,osm-15659457,false,,false
+E40 - Nieuwpoort - Nieuwpoort-Torhout,51.111058,2.752739,51.158105,2.934944,120,13900,true,osm-21296157-21296158,true,,false
+E40 - Tienen - richting noordwest - estimate,50.797080,4.891100,50.827157,4.812363,120,6700,true,man-est-a003-boutersem-6-7-negatief,false,,true
+E40 - Wetteren - richting zuidoost - estimate,50.964708,3.855612,50.928012,3.955043,120,8100,true,man-est-a010-wetteren-8-1-positief,false,,true
+E40 - Zaventem - Bertem - richting oost,50.869294,4.492371,50.861825,4.605029,120,,true,osm-15682532,false,,false
+Essen - Oude Baan,51.452232,4.466693,51.457874,4.464176,50,,true,osm-18172756-18172757,true,,false
+Halle - Octave de Kerchove d'Exaerdestraat,50.744115,4.254517,50.741648,4.250585,30,,true,osm-21498392-21498449,true,,false
+Halle - Vandenpeereboomstraat,50.735656,4.243693,50.732811,4.239784,30,,true,osm-21498456-21498457,true,,false
+Heist-op-den-Berg - Kleine steenweg,51.047487,4.774888,51.041876,4.776678,50,,true,osm-18164702-18164899,true,,false
+Herenthout - Bouwelse Steenweg / Herenthoutse steenweg,51.146431,4.752935,51.157022,4.749248,70,,true,osm-20049449-20049451,true,,false
+Herenthout - Itegemse Steenweg / 's Herenweg - richting zuidwest,51.123969,4.760606,51.102559,4.740510,70,,true,osm-20088630-20088632,false,51.123566 4.759879,false
+Ieper - Middelstraat - Noordschote - estimate,50.934789,2.822161,50.954525,2.810441,50,2360,true,man-lo-reninge-noordschote,true,,true
+Kortrijk - Rekkemsestraat,50.811904,3.235339,50.803354,3.221153,50,,true,osm-12405140-15665446,true,,false
+Lier - Liersesteenweg / Berlaarsesteenweg,51.125378,4.603199,51.119147,4.636661,70,,true,osm-19784690,true,,false
+Lievegem - Durmstraat,51.113124,3.562423,51.103978,3.567521,50,,true,osm-14946997-14947021,true,,false
+Lo-Reninge - Ieperstraat / Dorpplaats - Reninge - estimate,50.944040,2.790904,50.948476,2.791774,30,660,true,man-lo-reninge-reninge,true,,true
+Maaseik - Weg naar As,51.042827,5.623564,51.044988,5.625586,50,,true,osm-16439434-16439435,true,,false
+Mechelen - Bankstraat,51.012755,4.440455,51.015049,4.448858,30,,true,osm-17354887-17354888,true,,false
+Mechelen - Bankstraat - richting oost,51.008427,4.410799,51.012755,4.440455,70,,true,osm-17354886,false,,false
+Mechelen - Bankstraat - richting west,51.012754,4.440771,51.008344,4.411032,30,,true,osm-17354889,false,,false
+Mechelen - Gijsbeekstraat - richting oost,51.011594,4.391364,51.008427,4.410799,70,,true,osm-17354885,false,,false
+Mechelen - Gijsbeekstraat - richting west,51.008387,4.411050,51.011606,4.391356,50,,true,osm-17354890,false,,false
+Mechelen - Kapellebaan - richting oost,51.012138,4.387925,51.011594,4.391364,50,,true,osm-17354884,false,,false
+Mechelen - Kapellebaan - richting west,51.011551,4.391482,51.012162,4.388139,70,,true,osm-17354891,false,,false
+Mechelen - Vijfhoek / Bruul - richting noord,51.022508,4.482127,51.028932,4.484652,30,,true,osm-11124364,false,,false
+Meise - Hoogstraat,50.953937,4.313274,50.951104,4.309422,30,,true,osm-17279920-17279921,true,,false
+N1 - Mechelen - Brusselsesteenweg,50.996303,4.474266,51.002868,4.473782,50,,true,osm-16278312-16278313,true,,false
+N10 - Aarschot - Liersesteenweg - estimate,51.000367,4.830313,51.018594,4.796945,70,3330,true,man-est-n010-aarschot-3-33-beide,true,,true
+N10 - Begijnendijk - Liersesteenweg - Aarschot,51.019194,4.795743,51.007117,4.815671,70,2000,true,awv-n010-aarschot-2-beide,true,,false
+N111 - Kalmthout - Putsesteenweg,51.376208,4.448095,51.362154,4.432669,70,,true,osm-17877952-17877953,true,,false
+N115 - Brecht - Schotensteenweg,51.305757,4.570720,51.317127,4.587070,70,1700,true,awv-n115-brecht-1-7-beide,true,,false
+N117 - Brasschaat - Essensteenweg - richting noord,51.331126,4.521345,51.355477,4.507223,70,,true,osm-14007761,false,51.331655 4.521129,false
+N117 - Brasschaat - Sint Jobsesteenweg,51.312141,4.552527,51.326329,4.535161,70,2000,true,awv-n117-brasschaat-2-beide,true,,false
+N117 - Essen - Mertensdreef - estimate,51.425278,4.486414,51.457214,4.474770,70,4000,true,man-est-n117-essen-4-beide,true,,true
+N117 - Kapellen - Brasschaatsteenweg / Essensteenweg - richting noord,51.355477,4.507223,51.362083,4.506328,70,,true,osm-14007796,false,,false
+N118 - Mol - Retiebaan / Stenehei / Geelsebaan - richting noordoost,51.208663,5.040097,51.231721,5.063360,70,,true,osm-19266150,false,51.239017 5.069272,false
+N118 - Retie - Geelsebaan - estimate,51.239121,5.069240,51.261182,5.079207,70,2570,true,man-est-n118-retie-2-57-beide,true,,true
+N12 - Beerse - Antwerpseweg - estimate,51.306915,4.831993,51.301719,4.780521,70,3700,true,man-est-n012-beerse-3-7-beide,true,,true
+N12 - Oud-Turnhout - Steenweg op Ravels - estimate,51.342624,4.973162,51.351060,4.983648,70,1500,true,man-est-n012-turnhout-1-50-beide,true,,true
+N12 - Ravels - Prinsenlaan,51.425996,5.018604,51.441684,5.033837,70,2050,true,awv-n012-ravels-2-05-beide,true,,false
+N12 - Wijnegem - Houtlaan - richting oost,51.233676,4.536326,51.231125,4.549104,90,,true,osm-15609760,false,,false
+N123 - Kasterlee - Retiesebaan - estimate,51.256056,5.031225,51.244248,4.991171,70,3163,true,man-est-n123-retie-3-163-beide,true,,true
+N124 - Turnhout - Heizijde - Merksplas - estimate,51.336297,4.912593,51.351663,4.870532,70,3300,true,man-est-n124-merksplas-3-3-beide,true,,true
+N125 - Essen - Moerkantsebaan,51.444655,4.407297,51.440304,4.397825,70,,true,osm-13259438-13259439,true,,false
+N126 - Geel - Winkelom,51.148353,4.996282,51.142020,5.008358,70,1100,true,osm-10316436-13605510,true,,false
+N126 - Laakdal - Geelsebaan / Kiezel,51.089087,5.066473,51.104624,5.052021,70,2050,true,osm-13435339,true,,false
+N127 - Diest - Turnhoutsebaan - estimate,50.998652,5.031544,51.007327,5.025885,50,1200,true,man-est-n127-diest-1-2-beide,true,,true
+N127 - Laakdal - Diestsebaan - estimate,51.064906,4.990791,51.068586,4.988166,50,500,true,man-est-n127-laakdal-0-5-beide,true,,true
+N127 - Laakdal - Oude Geelsebaan / Veerledorp,51.067059,4.973058,51.068686,4.982221,50,650,true,osm-17449894,true,,false
+N13 - Herentals - Geelseweg - richting zuidoost,51.169765,4.857441,51.159950,4.881991,70,,true,osm-20088611-20088613,false,51.160273 4.880824,false
+N132 - Merksplas - Steenweg op Weelde - estimate,51.363738,4.864782,51.391812,4.933746,70,6600,true,man-est-n132-merksplas-6-6-beide,true,,true
+N133 - Kalmthout - Wuustwezelsteenweg - estimate,51.415397,4.526558,51.436668,4.507792,70,3000,true,man-est-n133-kalmthout-3-beide,true,,true
+N139 - Arendonk - Wampenberg - estimate,51.329762,5.095208,51.321879,5.074955,50,1700,true,man-est-n139-arendonk-1-7-beide,true,,true
+N14 - Hoogstraten - Voort - estimate,51.467378,4.795532,51.431578,4.766968,70,4900,true,man-est-n014-hoogstraten-4-9-beide,true,,true
+N14 - Mechelen - Liersesteenweg,51.052895,4.480550,51.034424,4.483172,50,,true,osm-11124305-11124306,true,,false
+N140 - Vosselaar - Steenweg op Gierle - Turnhout,51.291704,4.909035,51.305721,4.918926,70,1760,true,awv-n140-turnhout-1-76-beide,true,,false
+N141 - Laakdal - Meerlaarstraat,51.083588,5.084116,51.086204,5.076179,70,,true,osm-4453627,true,,false
+N141 - Laakdal - Steenbergen / Vorstse Baan,51.082054,5.014278,51.075653,4.992923,70,1700,true,osm-17449874,true,,false
+N141 - Tessenderlo-Ham - Heppensesteenweg - estimate,51.105084,5.183365,51.106739,5.200768,70,1300,true,man-est-n141-leopoldsburg-1-3-beide,true,,true
+N15 - Putte - Mechelbaan,51.060573,4.651554,51.062031,4.660871,70,700,true,awv-n015-putte-0-7-beide,true,,false
+N152 - Westerlo - Olenseweg,51.124541,4.867836,51.111972,4.868904,70,1400,true,awv-n152-westerlo-1-4-beide,true,,false
+N152 - Westerlo - Zoerlering - estimate,51.089810,4.868968,51.153116,4.852660,70,7280,true,man-est-n152-westerlo-7-28-beide,true,,true
+N153 - Vorselaar - Poederleeseweg - Herentals,51.205554,4.818592,51.194386,4.827710,50,1400,true,awv-n153-herentals-1-4-beide,true,,false
+N16 - Puurs-Sint-Amands - Rijksweg - Oost - richting noordwest,51.061166,4.329257,51.074089,4.303630,70,2375,true,man-n16-puurs-oost,false,,false
+N16 - Puurs-Sint-Amands - Rijksweg - West - richting zuidoost,51.074036,4.303469,51.061049,4.329221,70,2387,true,man-n16-puurs-west,false,,false
+N16a - Mechelen - Battelsesteenweg,51.028464,4.469515,51.037139,4.451646,50,,true,osm-16124389-16124390,true,,false
+N17 - Dendermonde - Mechelsesteenweg - estimate,51.037163,4.124436,51.034026,4.112339,50,1350,true,man-est-n017-dendermonde-1-35-beide,true,,true
+N17 - Puurs-Sint-Amands - Dendermondsesteenweg / Provincialeweg - Lippelo,51.050365,4.293103,51.046028,4.257143,70,2783,true,man-n17-lippelo,true,,false
+N18 - Dessel - Turnhoutsebaan - estimate,51.255552,5.102841,51.246443,5.109275,70,1300,true,man-est-n018-dessel-1-3-beide,true,,true
+N18 - Retie - Turnhoutsebaan,51.273387,5.073428,51.290261,5.042131,70,2900,true,awv-n018-retie-2-9-beide,true,,false
+N180 - Antwerpen - Noorderlaan,51.243823,4.419922,51.235740,4.420246,70,900,true,awv-n180-antwerpen-0-9-beide,true,,false
+N19 - Geel - Grotesteenweg - estimate,51.126107,4.941338,51.103841,4.944201,70,2500,true,man-est-n019-geel-2-5-beide,true,,true
+N19 - Herselt - Aarschotsesteenweg,51.048301,4.871152,51.014187,4.840477,70,4600,true,awv-n019-herselt-4-6-beide,true,,false
+N19 - Herselt - Westerlosesteenweg - estimate,51.057673,4.886909,51.079003,4.914138,70,3300,true,man-est-n019-herselt-3-3-beide,true,,true
+N19 - Rotselaar - Aarschotsesteenweg,50.940136,4.737879,50.937123,4.732201,70,600,true,awv-n019-rotselaar-0-6-beide,true,,false
+N19 - Rotselaar - Aarschotsesteenweg - Aarschot,50.953509,4.759905,50.973459,4.804602,70,3950,true,awv-n019-aarschot-3-95-beide,true,,false
+N20 - Hasselt - Tongersesteenweg - Kortessem - estimate,50.856761,5.387603,50.861462,5.381724,50,750,true,man-est-n020-kortessem-0-75-beide,true,,true
+N21 - Haacht - Provinciesteenweg,50.967393,4.614272,50.971364,4.622340,70,750,true,osm-16124379-16124380,true,,false
+N211 - Meise - Merchtemsesteenweg,50.952019,4.302466,50.951174,4.307686,30,,true,osm-16251346-16251347,true,,false
+N223 - Lubbeek - Tiensesteenweg - estimate,50.864271,4.891285,50.838826,4.916543,70,3550,true,man-est-n223-lubbeek-3-55-beide,true,,true
+N229 - Rotselaar - Provinciebaan - estimate,50.966262,4.693958,50.948583,4.716296,70,2590,true,man-est-n229-rotselaar-2-59-beide,true,,true
+N258 - Scherpenheuvel-Zichem - Schransstraat - estimate,50.975962,4.929823,50.958089,4.930522,70,2400,true,man-est-n258-scherpenheuvel-zichem-2-4-beide,true,,true
+N282 - Lennik - Brusselsestraat,50.810850,4.192995,50.808776,4.167242,50,2670,true,osm-17450820-17450821,true,,false
+N282 - Lennik - Joseph Van den Bosschestraat,50.806462,4.145356,50.802684,4.132654,50,1050,true,osm-17450814-17450815,true,,false
+N282 - Sint-Pieters-Leeuw - Route de Lennik / Lennikse Baan / Lenniksebaan - Vlezenbeek,50.817877,4.224654,50.817237,4.251478,50,2000,true,osm-17450818-17450819,true,,false
+N285 - Pajottegem - Steenweg Asse - Herne - richting noordoost,50.705771,4.064084,50.710409,4.070880,50,,true,osm-17450817,false,,false
+N29 - Bekkevoort - Eugeen Coolsstraat - estimate,50.928605,4.986826,50.911421,4.978589,70,2500,true,man-est-n029-bekkevoort-2-5-beide,true,,true
+N29 - Beringen - Diestersesteenweg - estimate,51.037293,5.168031,51.016804,5.134228,70,3341,true,man-est-n029-beringen-3-341-beide,true,,true
+N29 - Glabbeek - Tiensesteenweg - Bunsbeek,50.840945,4.946059,50.846589,4.948481,50,,true,osm-13590273,true,,false
+N29 - Glabbeek - Tiensesteenweg - estimate,50.865848,4.957652,50.851375,4.950811,70,1700,true,man-est-n029-kortenaken-1-7-beide,true,,true
+N29 - Glabbeek - Tiensesteenweg - Glabbeek-Zuurbemde,50.866044,4.957636,50.872035,4.960419,50,700,true,awv-n029-glabbeek-0-7-beide,true,,false
+N29 - Tienen - Invalsweg - estimate,50.785101,4.924234,50.791577,4.928196,90,950,true,man-est-n029-tienen-0-95-beide,true,,true
+N3 - Sint-Truiden - Luikersteenweg - estimate,50.792888,5.221259,50.774549,5.252526,70,3000,true,man-est-n003-sint-truiden-3-beide,true,,true
+N308 - Poperinge - Provenseweg - estimate,50.858538,2.700185,50.887360,2.659974,70,4300,true,man-est-n308-poperinge-4-3-beide,true,,true
+N313 - Staden - Provinciebaan - deel 1 - estimate,50.935078,3.017748,50.956382,3.049399,70,3550,true,man-est-n313-staden-3-55-beide,true,,true
+N313 - Staden - Provinciebaan - deel 2 - estimate,50.935997,3.019122,50.941971,3.027992,70,900,true,man-est-n313-staden-0-9-beide,true,,true
+N32 - Brugge - Torhoutse Steenweg,51.185048,3.189720,51.204156,3.210375,50,2600,true,awv-n032-brugge-2-6-beide,true,,false
+N32 - Lichtervelde - Brugsebaan - estimate,51.031262,3.109716,51.012703,3.114386,70,2100,true,man-est-n032-lichtervelde-2-1-beide,true,,true
+N32 - Torhout - Bruggestraat - estimate,51.076611,3.110921,51.110850,3.141275,70,4500,true,man-est-n032-torhout-4-5-beide,true,,true
+N327 - Tielt - Wakkensesteenweg - estimate,50.965406,3.361245,50.981785,3.343496,70,2330,true,man-est-n327-dentergem-2-33-beide,true,,true
+N327 - Wingene - Tieltsteenweg - Tielt,51.053445,3.287657,51.008081,3.319677,70,5830,true,awv-n327-tielt-5-83-beide,true,,false
+N33 - Ichtegem - Oostendesteenweg,51.104518,3.026891,51.114529,3.010686,70,1630,true,awv-n033-ichtegem-1-63-beide,true,,false
+N33 - Ichtegem - Oostendesteenweg - Noord-Centrum,51.131156,2.983720,51.121800,2.998910,70,1750,true,osm-22075714-22075715,true,,false
+N33 - Oostende - Molenaarsstraat - estimate,51.211603,2.905796,51.195270,2.901456,50,2100,true,man-est-n033-oostende-2-1-beide,true,,true
+N331 - Ieper - Kemmelseweg - estimate,50.821625,2.866262,50.787036,2.836191,70,4800,true,man-est-n331-ieper-4-8-beide,true,,true
+N336 - Heuvelland - Rijselstraat - estimate,50.767861,2.930138,50.796216,2.899447,70,4000,true,man-est-n336-heuvelland-4-beide,true,,true
+N35 - Ardooie - Lichterveldsestraat - Koolskamp - estimate,51.006797,3.178217,51.001213,3.203952,70,1900,true,man-est-n035-koolskamp-1-9-beide,true,,true
+N35 - Diksmuide - Esenweg,51.032435,2.870274,51.031255,2.878991,50,650,true,awv-n035-diksmuide-0-65-beide,true,,false
+N35 - Diksmuide - Esenweg - estimate,51.027391,2.893360,51.025398,2.908499,50,1300,true,man-est-n035-diksmuide-1-3-beide,true,,true
+N35 - Diksmuide - Pervijzestraat - estimate,51.068533,2.793344,51.037299,2.830197,70,4650,true,man-est-n035-diksmuide-4-65-beide,true,,true
+N35 - Diksmuide - Veurnestraat - estimate,51.073580,2.786547,51.073231,2.730698,70,4170,true,man-est-n035-diksmuide-4-17-beide,true,,true
+N35 - Torhout - Langenhoekstraat - estimate,51.027807,3.087118,51.027491,3.071114,70,1400,true,man-est-n035-torhout-1-4-beide,true,,true
+N358 - Oudenburg - Stationsstraat / Plassendale,51.208020,3.002890,51.202011,3.006508,50,700,true,osm-18614351,true,,false
+N358 - Oudenburg - Vaartstraat / Keiweg,51.200535,3.006981,51.182423,2.986501,50,2700,true,osm-18614352,true,,false
+N36 - Anzegem - Klijtberg - estimate,50.830268,3.416261,50.824243,3.422615,70,800,true,man-est-n036-anzegem-0-8-beide-2,true,,true
+N36 - Anzegem - Peter Benoitstraat - estimate,50.834171,3.407356,50.839081,3.400015,50,800,true,man-est-n036-anzegem-0-8-beide,true,,true
+N363 - Diksmuide - Wijnendalestraat - estimate,51.059906,2.896286,51.072410,2.974885,70,5740,true,man-est-n363-diksmuide-5-74-beide,true,,true
+N364 - Lo-Reninge - Ooststraat / Zuidstraat - Lo - estimate,50.982921,2.757001,50.976780,2.758312,30,1470,true,man-lo-reninge-lo,true,,true
+N367 - Oudenburg - Gistelsesteenweg - estimate,51.164425,3.013768,51.160450,3.001812,50,1000,true,man-est-n367-oudenburg-1-beide,true,,true
+N368 - Oostkamp - Proosdijstraat - estimate,51.101679,3.225178,51.105922,3.239546,70,1200,true,man-est-n368-oostkamp-1-2-beide,true,,true
+N368 - Oudenburg - Westkerksestraat,51.180295,3.004442,51.173870,3.008838,50,,true,osm-18614350,true,,false
+N368 - Oudenburg - Westkerksestraat - estimate,51.167914,3.013478,51.178214,3.005477,70,1300,true,man-est-n368-oudenburg-1-3-beide,true,,true
+N368 - Zedelgem - Brugsestraat - estimate,51.121079,3.103508,51.128750,3.148553,70,3300,true,man-est-n368-zedelgem-3-3-beide,true,,true
+N369 - Diksmuide - Iepersteenweg - estimate,50.991332,2.870267,51.027400,2.863918,50,4110,true,man-est-n369-diksmuide-4-11-beide,true,,true
+N369 - Diksmuide - Oostendestraat - Beerst,51.041733,2.867691,51.097505,2.887658,70,6580,true,awv-n369-beerst-6-58-beide,true,,false
+N369 - Diksmuide - Woumenweg - estimate,51.006538,2.869894,50.992359,2.870168,50,1600,true,man-est-n369-diksmuide-1-6-beide,true,,true
+N37 - Wingene - Aalterstraat / Tieltsesteenweg - Ruiselede,51.052588,3.414193,51.073667,3.443895,70,3300,true,osm-17495623,true,,false
+N37 - Wingene - Ruiseleedsesteenweg / Tiletumstraat - Ruiselede - richting zuidwest,51.032074,3.391266,51.005879,3.345798,70,,true,osm-17495624,false,51.010574 3.360375,false
+N376 - Brugge - Havenstraat - estimate,51.223632,3.227158,51.235500,3.231764,50,1400,true,man-est-n376-brugge-1-4-beide,true,,true
+N38 - Ieper - Noorderring,50.848993,2.822741,50.863966,2.859290,90,3400,true,awv-n038-ieper-3-4-beide,true,,false
+N38 - Ieper - Noorderring - estimate,50.851741,2.817331,50.868533,2.868577,90,4800,true,man-est-n038-ieper-4-8-beide,true,,true
+N382 - Anzegem - Bevrijdingslaan - estimate,50.824981,3.491357,50.815894,3.492326,70,1200,true,man-est-n382-anzegem-1-2-beide,true,,true
+N382 - Anzegem - Bevrijdingslaan - Kaster - estimate,50.812038,3.493984,50.815955,3.492293,50,550,true,man-est-n382-anzegem-0-55-beide,true,,true
+N39 - Koksijde - Veurnekeiweg - estimate,51.100513,2.691976,51.081386,2.671099,70,3100,true,man-est-n039-koksijde-3-1-beide,true,,true
+N403 - Sint-Niklaas - Plezantstraat - estimate,51.168266,4.131786,51.175415,4.114296,50,1650,true,man-est-n403-sint-niklaas-1-65-beide,true,,true
+N405 - Denderleeuw - Steenweg / Aalstersesteenweg - estimate,50.868874,4.056565,50.887898,4.063111,50,2300,true,man-est-n405-ninove-2-3-beide,true,,true
+N415 - Brakel - Gentsestraat - estimate,50.814031,3.735617,50.869481,3.734603,70,6500,true,man-est-n415-brakel-6-5-beide,true,,true
+N415 - Gavere - Staatsbaan - estimate,50.913857,3.727141,50.932081,3.770165,70,4000,true,man-est-n415-oosterzele-4-beide,true,,true
+N419 - Beveren-Kruibeke-Zwijndrecht - Krijgsbaan - Zwijndrecht - estimate,51.215226,4.309772,51.204764,4.317022,70,1400,true,man-est-n419-zwijndrecht-1-4-beide,true,,true
+N42 - Geraardsbergen - Groteweg - estimate,50.750414,3.844976,50.762741,3.861519,50,1860,true,man-est-n042-geraardsbergen-1-86-beide,true,,true
+N42 - Lierde - Gentse Steenweg,50.806353,3.872014,50.818869,3.869851,90,1400,true,awv-n042-geraardsbergen-1-4-beide,true,,false
+N43 - Kortrijk - Moeskroensesteenweg,50.778022,3.229315,50.796727,3.241733,70,2300,true,awv-n043-kortrijk-2-3-beide,true,,false
+N444 - Gavere - Hundelgemsesteenweg - estimate,50.931938,3.732641,50.974078,3.738034,70,5000,true,man-est-n444-gavere-5-beide,true,,true
+N444 - Merelbeke-Melle - Hundelgemsesteenweg - Merelbeke - estimate,50.982745,3.745368,50.970530,3.735378,70,1560,true,man-est-n444-merelbeke-1-56-beide,true,,true
+N449 - Lochristi - Beerveldse Baan,51.089326,3.879005,51.104790,3.869371,70,2000,true,awv-n449-lochristi-2-beide,true,,false
+N449 - Lochristi - Dam - estimate,51.139205,3.866651,51.161699,3.861136,70,2700,true,man-est-n449-lochristi-2-7-beide,true,,true
+N449 - Lochristi - Slagmanstraat - estimate,51.105881,3.868854,51.119701,3.863218,70,1600,true,man-est-n449-lochristi-1-6-beide,true,,true
+N45 - Aalst - Expresweg,50.910941,4.032322,50.886690,4.032412,90,2700,true,awv-n045-haaltert-2-7-beide,true,,false
+N45 - Haaltert - Expresweg - estimate,50.875549,4.030591,50.915082,4.032014,90,4400,true,man-est-n045-denderleeuw-4-4-beide,true,,true
+N453 - Wortegem-Petegem - Kortrijkstraat - estimate,50.833400,3.562980,50.829565,3.555675,70,700,true,man-est-n453-wortegem-petegem-0-7-beide,true,,true
+N456 - Evergem - Zwaantje - estimate,51.144206,3.673888,51.182446,3.650282,70,4900,true,man-est-n456-evergem-4-9-beide,true,,true
+N456 - Kaprijke - Molenstraat - estimate,51.224922,3.618777,51.272558,3.623082,70,5500,true,man-est-n456-kaprijke-5-5-beide,true,,true
+N458 - Evergem - Noordlaan - estimate,51.153132,3.734650,51.147732,3.732181,70,700,true,man-est-n458-evergem-0-7-beide,true,,true
+N458 - Gent - Wiedauwkaai,51.069223,3.726927,51.088048,3.726432,50,2200,true,awv-n458-gent-2-2-beide,true,,false
+N459 - Kruisem - Oudenaardsesteenweg - estimate,50.897757,3.531915,50.853738,3.593476,70,6700,true,man-est-n459-kruisem-6-7-beide,true,,true
+N46 - Oudenaarde - Aalststraat - estimate,50.835505,3.609160,50.866403,3.647383,50,4500,true,man-est-n046-oudenaarde-4-5-beide,true,,true
+N46 - Zwalm - Weldenstraat - estimate,50.884544,3.685158,50.876196,3.668544,70,1500,true,man-est-n046-oudenaarde-1-5-beide,true,,true
+N460 - Geraardsbergen - Aalstsesteenweg - estimate,50.811741,3.930648,50.805024,3.914571,70,1450,true,man-est-n460-idegem-1-45-beide,true,,true
+N460 - Haaltert - Hoogstraat - estimate,50.900214,4.004394,50.882807,3.976480,70,3000,true,man-est-n460-aalst-3-beide,true,,true
+N460 - Haaltert - Terlicht,50.883044,3.976582,50.857327,3.959922,50,3350,true,awv-n460-haaltert-3-35-beide,true,,false
+N465 - Oosterzele - Geraardsbergse steenweg / Geraardsbergsesteenweg,50.957990,3.809041,50.972771,3.805384,50,,true,osm-18971288-18971289,true,,false
+N485 - Beveren-Kruibeke-Zwijndrecht - Bergstraat - estimate,51.176884,4.235712,51.152494,4.252412,50,3000,true,man-est-n485-kruibeke-3-beide,true,,true
+N49 - Antwerpen - Charles de Costerlaan - estimate,51.227306,4.384861,51.226671,4.412662,30,1950,true,man-est-n049-antwerpen-1-95-beide,true,,true
+N493 - Geraardsbergen - Oudenaardsestraat - estimate,50.774997,3.857177,50.777827,3.805917,70,3940,true,man-est-n493-geraardsbergen-3-94-beide,true,,true
+N495 - Geraardsbergen - Edingseweg - estimate,50.739406,3.947948,50.703738,4.030248,70,7400,true,man-est-n495-geraardsbergen-7-4-beide,true,,true
+N496 - Geraardsbergen - Guilleminlaan - I,50.770773,3.891959,50.764190,3.881914,50,,true,osm-21846769-21846770,true,,false
+N5 - Sint-Genesius-Rode - Waterloose Steenweg / Chaussée de Waterloo,50.740451,4.394630,50.746297,4.394654,70,650,true,awv-n005-sint-genesius-rode-0-65-beide,true,,false
+N5 - Sint-Genesius-Rode - Waterloose Steenweg / Chaussée de Waterloo - estimate,50.766708,4.382567,50.759591,4.384457,70,800,true,man-est-n005-sint-genesius-rode-0-8-positief,true,,true
+N50 - Kortrijk - Doornikserijksweg - estimate,50.781313,3.301048,50.763727,3.310400,70,2100,true,man-est-n050-kortrijk-2-1-beide,true,,true
+N50 - Oostkamp - Kortrijksestraat - estimate,51.113101,3.219467,51.107820,3.221928,50,700,true,man-est-n050-oostkamp-0-7-beide,true,,true
+N58 - Wervik - estimate,50.793446,3.025349,50.787869,3.013783,90,1000,true,man-est-n058-wervik-1-beide,true,,true
+N6 - Sint-Pieters-Leeuw - Bergensesteenweg - estimate,50.800089,4.288381,50.807225,4.288926,30,800,true,man-est-n006-sint-pieters-leeuw-0-8-beide,true,,true
+N60 - Kruisem - Westerring / Gentsesteenweg,50.907317,3.616419,50.881496,3.615888,90,3000,true,osm-16133163-16133164,true,,false
+N60 - Nazareth-De Pinte - Gentsesteenweg / Nieuwe Steenweg,50.933207,3.628652,50.928295,3.626358,90,,true,osm-16133208-16133209,true,,false
+N627 - Voeren - Batticestraat - estimate,50.756228,5.726032,50.764391,5.721219,50,970,true,man-est-n627-voeren-0-97-beide,true,,true
+N69 - Tongeren-Borgloon - Romeinse Kassei - estimate,50.764991,5.429170,50.744902,5.381957,70,4000,true,man-est-n069-tongeren-4-beide,true,,true
+N70 - Lokeren - Gentse Steenweg - estimate,51.107866,3.904792,51.110737,3.917303,50,940,true,man-est-n070-lokeren-0-94-beide,true,,true
+N712 - Lommel - Norbert Neeckxlaan - estimate,51.223690,5.337089,51.226561,5.323577,50,957,true,man-est-n712-lommel-0-957-beide,true,,true
+N715 - Hechtel-Eksel - Lommelsebaan - estimate,51.129862,5.366396,51.200355,5.363044,70,7850,true,man-est-n715-hechtel-eksel-7-85-beide,true,,true
+N716 - Herk-de-Stad - Sint-Truidersteenweg - estimate,50.915581,5.176471,50.931156,5.170321,70,1800,true,man-est-n716-herk-de-stad-1-8-beide,true,,true
+N719 - Houthalen-Helchteren - Kazernelaan - estimate,51.069245,5.421013,51.097273,5.514072,70,7400,true,man-est-n719-peer-7-4-beide,true,,true
+N721 - Bree - Opitterkiezel,51.136806,5.608297,51.121109,5.638304,70,2800,true,osm-16462548-16462549,true,,false
+N721 - Maaseik - Molenweg - estimate,51.101021,5.695073,51.116463,5.650908,70,3900,true,man-est-n721-bree-3-9-beide,true,,true
+N722 - Alken - Steenweg - estimate,50.888772,5.289780,50.858345,5.242110,70,5010,true,man-est-n722-alken-5-01-beide,true,,true
+N726 - Genk - Wagemanskeel - estimate,50.980457,5.431708,50.996218,5.457129,70,2750,true,man-est-n726-genk-2-75-beide,true,,true
+N729 - Hasselt - Stokrooieweg - estimate,50.966048,5.273624,50.983098,5.274934,70,2300,true,man-est-n729-hasselt-2-3-beide,true,,true
+N73 - Hechtel-Eksel - Peerderbaan - estimate,51.126557,5.382705,51.127264,5.390146,70,850,true,man-est-n073-hechtel-eksel-0-85-beide,true,,true
+N730 - Bilzen-Hoeselt - Hernerweg - richting Alt-Hoeselt,50.825685,5.455321,50.820169,5.465390,50,,true,osm-19260947-19260948,true,,false
+N730 - Bilzen-Hoeselt - Tongersesteenweg - richting Tongeren,50.841033,5.482346,50.820891,5.467220,70,3760,true,osm-19258891-19258927,true,,false
+N730 - Oudsbergen - Weg naar Gruitrode,51.048302,5.585738,51.058111,5.586541,50,,true,osm-17287356-17287357,true,,false
+N743 - Heers - Bovelingenstraat - estimate,50.741628,5.264118,50.748648,5.271758,70,1000,true,man-est-n743-heers-1-beide,true,,true
+N744 - Zutendaal - Noordlaan - estimate,50.954130,5.557759,50.970421,5.552335,70,2200,true,man-est-n744-zutendaal-2-2-beide,true,,true
+N745 - Bilzen-Hoeselt - Riemsterweg - estimate,50.836360,5.556761,50.828367,5.578487,70,2000,true,man-est-n745-bilzen-2-beide,true,,true
+N746 - Lommel - Kerkhovensesteenweg - estimate,51.168227,5.277812,51.199845,5.302260,70,4100,true,man-est-n746-lommel-4-1-beide,true,,true
+N747 - Bocholt - Steenweg op Kleine Brogel - estimate,51.190968,5.508343,51.176902,5.468136,70,3300,true,man-est-n747-bocholt-3-3-beide,true,,true
+N747 - Hechtel-Eksel - Hoofdstraat - estimate,51.152325,5.390480,51.148701,5.387019,30,500,true,man-est-n747-hechtel-eksel-0-5-beide,true,,true
+N748 - Pelt - Peerderbaan - estimate,51.189527,5.459924,51.218644,5.477102,70,3800,true,man-est-n748-pelt-3-8-beide,true,,true
+N75 - Dilsen-Stokkem - Boslaan,51.010301,5.651403,51.015536,5.684279,90,2500,true,awv-n075-dilsen-stokkem-2-5-beide,true,,false
+N754 - Wellen - Vloeiherkstraat - estimate,50.841433,5.330438,50.845991,5.320557,50,1000,true,man-est-n754-wellen-1-beide,true,,true
+N755 - Gingelom - Abdijstraat - estimate,50.706295,5.153000,50.705048,5.163375,70,1000,true,man-est-n755-gingelom-1-beide,true,,true
+N757 - Maaseik - Kinrooiersteenweg - estimate,51.112268,5.704176,51.073590,5.718875,70,5100,true,man-est-n757-maaseik-5-1-beide,true,,true
+N758 - Tongeren-Borgloon - Elderenstraat - estimate,50.811127,5.504678,50.816166,5.510769,50,700,true,man-est-n758-tongeren-0-7-beide,true,,true
+N76 - Bree - Meeuwerkiezel - estimate,51.134143,5.585741,51.106980,5.546433,70,4400,true,man-est-n076-bree-4-4-beide,true,,true
+N76 - Oudsbergen - Genkerbaan - estimate,51.084565,5.526999,51.070411,5.524549,70,1600,true,man-est-n076-meeuwen-gruitrode-1-6-beide,true,,true
+N760 - Oudsbergen - Wijshagerkiezel,51.105619,5.564313,51.103908,5.551553,50,,true,osm-16876258-16876259,true,,false
+N763 - Maasmechelen - Steenweg naar As,50.994550,5.618900,50.977046,5.664053,70,3840,true,awv-n763-maasmechelen-3-84-beide,true,,false
+N765 - Gingelom - Abdijstraat - estimate,50.706295,5.153000,50.705748,5.177487,70,1800,true,man-est-n765-gingelom-1-8-beide,true,,true
+N76h - Bocholt - Breeërweg,51.168273,5.583960,51.164640,5.589165,50,,true,osm-20164080-20164082,true,,false
+N77 - Lanaken - Maastrichterweg - estimate,50.897592,5.645201,50.919066,5.609518,70,3550,true,man-est-n077-lanaken-3-55-beide,true,,true
+N775 - Dilsen-Stokkem - Fabrieksweg - estimate,51.046287,5.679837,51.037940,5.696350,70,1800,true,man-est-n775-dilsen-stokkem-1-8-beide,true,,true
+N78 - Kinrooi - Venlosesteenweg - estimate,51.120901,5.800956,51.105837,5.797490,70,2050,true,man-est-n078-kinrooi-2-05-beide,true,,true
+N78 - Lanaken - Steenweg - estimate,50.931622,5.689298,51.017261,5.725927,70,10300,true,man-est-n078-dilsen-stokkem-10-3-beide,true,,true
+N789 - Gingelom - Houtstraat - estimate,50.738600,5.211990,50.777682,5.206458,70,4600,true,man-est-n789-gingelom-4-6-beide,true,,true
+N8 - Avelgem - Oudenaardsesteenweg - estimate,50.798087,3.500083,50.783956,3.466109,50,3000,true,man-est-n008-avelgem-3-beide,true,,true
+N8 - Brakel - Brusselsestraat,50.806719,3.775808,50.814213,3.818287,70,3100,true,awv-n008-brakel-3-1-beide,true,,false
+N8 - Dilbeek - Ninoofsesteenweg,50.837827,4.191148,50.836718,4.176301,70,1050,true,awv-n008-dilbeek-1-05-beide,true,,false
+N8 - Dilbeek - Ninoofsesteenweg - estimate,50.842274,4.243809,50.843103,4.253549,70,700,true,man-est-n008-dilbeek-0-7-beide,true,,true
+N8 - Oudenaarde - Berchemweg,50.828039,3.591527,50.797926,3.527518,70,5700,true,awv-n008-kluisbergen-5-7-beide,true,,false
+N8 - Wevelgem - Kortrijkstraat,50.809518,3.186042,50.813426,3.198978,50,1040,true,osm-12404982,true,,false
+N8 - Wevelgem - Menenstraat - estimate,50.807231,3.177211,50.801088,3.148599,50,2150,true,man-est-n008-wevelgem-2-15-beide,true,,true
+N9 - Brugge - Maalse Steenweg,51.205692,3.301468,51.207178,3.276067,70,1800,true,awv-n009-brugge-1-8-beide,true,,false
+N9 - De Haan - Brugse Baan - estimate,51.230399,3.038801,51.234430,3.069067,70,2200,true,man-est-n009-de-haan-2-2-beide,true,,true
+N9 - Gent - Brusselsesteenweg,51.031122,3.762216,51.035171,3.753999,50,750,true,awv-n009-gent-0-75-beide,true,,false
+N9 - Lede - Grote Steenweg / Brusselsesteenweg,50.961484,3.891584,50.972149,3.869912,70,4000,true,osm-15658492-15658493,true,,false
+N9 - Lievegem - Grote Baan - estimate,51.108698,3.615423,51.095688,3.641016,70,2300,true,man-est-n009-lievegem-2-3-beide,true,,true
+N9 - Zuienkerke - Oostendse Steenweg - estimate,51.248253,3.126861,51.238191,3.093672,70,2700,true,man-est-n009-de-haan-2-7-beide,true,,true
+Oudsbergen - Weg naar Opoeteren,51.050995,5.610169,51.053857,5.619308,50,,true,osm-17287330-17287331,true,,false
+Oudsbergen - Weg naar Zwartberg,51.028327,5.533585,51.031280,5.543244,50,,true,osm-17287511-17287512,true,,false
+R0 - Machelen - richting west,50.907046,4.430204,50.911890,4.394476,50,,true,osm-18621624,false,50.911819 4.396884,false
+R12 - Mechelen - Koningin Astridlaan - richting zuid,51.026980,4.469785,51.022740,4.472266,50,,true,osm-17452556,false,,false
+R13 - Turnhout - Kempenlaan - estimate,51.315222,4.922479,51.334393,4.914638,70,2410,true,man-est-r013-turnhout-2-41-beide,true,,true
+R13 - Turnhout - Nassaulaan - estimate,51.333842,4.914019,51.309086,5.004939,70,8910,true,man-est-r013-turnhout-8-91-beide,true,,true
+R13 - Turnhout - Noord-Brabantlaan - estimate,51.337848,4.947817,51.336816,4.954199,70,740,true,man-est-r013-turnhout-0-74-beide,true,,true
+R13 - Turnhout - Parklaan - estimate,51.317778,4.963551,51.314992,4.923298,70,3050,true,man-est-r013-turnhout-3-05-beide,true,,true
+R13 - Turnhout - Parklaan - richting zuid - estimate,51.337972,4.946805,51.314058,4.954594,70,3790,true,man-est-r013-turnhout-3-79-positief,false,,true
+R2 - Antwerpen - Oosterweelsteenweg - richting noordwest - estimate,51.253547,4.388516,51.316510,4.344057,70,11800,true,man-est-r002-berendrecht-11-8-negatief,false,,true
+R2 - Antwerpen - Tijsmanstunnel-West - richting zuidoost - estimate,51.304682,4.308399,51.264505,4.404379,100,11800,true,man-est-r002-berendrecht-11-8-positief,false,,true
+R2 - Beveren-Kruibeke-Zwijndrecht - richting noordoost - estimate,51.270627,4.276976,51.281163,4.285962,100,1900,true,man-est-r002-beveren-1-9-negatief,false,,true
+R25 - Aarschot - Westelijke Ring - estimate,50.982173,4.811092,50.976617,4.827780,90,1600,true,man-est-r025-aarschot-1-6-beide,true,,true
+R31 - Oostende - Elisabethlaan - estimate,51.215741,2.892068,51.214173,2.907417,50,1100,true,man-est-r031-oostende-1-1-beide,true,,true
+R31 - Oostende - Elisabethlaan - Stene - estimate,51.214363,2.915879,51.214570,2.924536,70,600,true,man-est-r031-oostende-0-6-beide,true,,true
+R35 - Waregem - Oosterlaan - estimate,50.895945,3.439290,50.894937,3.430385,50,700,true,man-est-r035-waregem-0-7-beide,true,,true
+R4 - Destelbergen - richting zuidwest,51.044015,3.823539,51.012707,3.793219,120,,true,osm-15685297,false,,false
+R4 - Evergem - Christoffel Columbuslaan - estimate,51.150963,3.743930,51.166592,3.771199,50,3000,true,man-est-r004-evergem-3-beide,true,,true
+R4 - Merelbeke-Melle - richting noordoost,51.008080,3.772446,51.060811,3.812815,120,,true,osm-15685296,false,,false
+R4 - Zelzate - Kanaalstraat - estimate,51.200959,3.805103,51.200417,3.798130,50,500,true,man-est-r004-zelzate-0-5-beide,true,,true
+R41 - Aalst - Boudewijnlaan / Siesegemlaan,50.943242,4.020677,50.936235,4.015047,50,,true,osm-15685492-15685493,true,,false
+Sint-Katelijne-Waver - Stationsstraat / Hertstraat,51.069643,4.494121,51.070517,4.524425,50,,true,osm-11103470-11124308,true,,false
+Sint-Katelijne-Waver - Zwarte Leeuwstraat,51.044405,4.538089,51.036970,4.531807,30,,true,osm-19385363,true,,false
+Sint-Pieters-Leeuw - Karel Gilsonstraat,50.789859,4.298513,50.778927,4.285314,50,,true,osm-21233243-21233244,true,,false
+Sint-Pieters-Leeuw - Pedestraat,50.808596,4.230941,50.816776,4.223274,50,,true,osm-21226365-21226366,true,,false
+Tremelo - Grote Bollostraat,50.994220,4.708441,50.991912,4.705160,30,,true,osm-21363587,true,,false
+Veurne - Avekapellestraat / Roesdammestraat - Avekapelle noord-zuid,51.068905,2.732159,51.066746,2.736615,50,,true,osm-18856025-19986660,true,,false
+Waregem - Desselgemseweg,50.881099,3.404768,50.881517,3.414764,50,,true,osm-16346873,true,,false
+Waregem - Wortegemseweg,50.875686,3.445044,50.872551,3.455012,50,,true,osm-16346920,true,,false
