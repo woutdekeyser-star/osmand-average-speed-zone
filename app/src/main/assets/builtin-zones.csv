@@ -74,7 +74,7 @@ N10 - Aarschot - Liersesteenweg - estimate,51.000367,4.830313,51.018594,4.796945
 N10 - Begijnendijk - Liersesteenweg - Aarschot,51.019194,4.795743,51.007117,4.815671,70,2000,true,awv-n010-aarschot-2-beide,true,,false
 N111 - Kalmthout - Putsesteenweg,51.376208,4.448095,51.362154,4.432669,70,,true,osm-17877952-17877953,true,,false
 N115 - Brecht - Schotensteenweg,51.305757,4.570720,51.317127,4.587070,70,1700,true,awv-n115-brecht-1-7-beide,true,,false
-N115 - Brecht - Schotensteenweg,51.316334,4.585941,51.338792,4.618521,70,3400,true,awv-n115-brecht-3-4-beide,true,,false
+N115 - Brecht - Schotensteenweg - noord,51.316334,4.585941,51.338792,4.618521,70,3400,true,awv-n115-brecht-3-4-beide,true,,false
 N117 - Brasschaat - Essensteenweg - richting noord,51.331126,4.521345,51.355477,4.507223,70,,true,osm-14007761,false,51.331655 4.521129,false
 N117 - Brasschaat - Sint Jobsesteenweg,51.312141,4.552527,51.326329,4.535161,70,2000,true,awv-n117-brasschaat-2-beide,true,,false
 N117 - Essen - Mertensdreef - estimate,51.425278,4.486414,51.457214,4.474770,70,4000,true,man-est-n117-essen-4-beide,true,,true
@@ -118,9 +118,9 @@ N180 - Antwerpen - Noorderlaan,51.243823,4.419922,51.235740,4.420246,70,900,true
 N19 - Geel - Grotesteenweg - estimate,51.126107,4.941338,51.103841,4.944201,70,2500,true,man-est-n019-geel-2-5-beide,true,,true
 N19 - Herselt - Aarschotsesteenweg,51.048301,4.871152,51.014187,4.840477,70,4600,true,awv-n019-herselt-4-6-beide,true,,false
 N19 - Herselt - Westerlosesteenweg - estimate,51.057673,4.886909,51.079003,4.914138,70,3300,true,man-est-n019-herselt-3-3-beide,true,,true
+N19 - Kasterlee - Turnhoutsebaan / Steenweg op Diest - Turnhout,51.256151,4.962134,51.280217,4.954155,70,2800,true,awv-n019-turnhout-2-8-beide,true,,false
 N19 - Rotselaar - Aarschotsesteenweg,50.940136,4.737879,50.937123,4.732201,70,600,true,awv-n019-rotselaar-0-6-beide,true,,false
 N19 - Rotselaar - Aarschotsesteenweg - Aarschot,50.953509,4.759905,50.973459,4.804602,70,3950,true,awv-n019-aarschot-3-95-beide,true,,false
-N19 - Turnhout - Turnhoutsebaan / Steenweg op Diest,51.256151,4.962134,51.280217,4.954155,70,2800,true,awv-n019-turnhout-2-8-beide,true,,false
 N20 - Hasselt - Tongersesteenweg - Kortessem - estimate,50.856761,5.387603,50.861462,5.381724,50,750,true,man-est-n020-kortessem-0-75-beide,true,,true
 N21 - Haacht - Provinciesteenweg,50.967393,4.614272,50.971364,4.622340,70,750,true,osm-16124379-16124380,true,,false
 N211 - Meise - Merchtemsesteenweg,50.952019,4.302466,50.951174,4.307686,30,,true,osm-16251346-16251347,true,,false
