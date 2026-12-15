@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round speed-limit sign with an up/down arrow pair. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M54,8a46,46 0,1 1,0 92a46,46 0,1 1,0 -92z" />
+    <path android:fillColor="#D32F2F" android:pathData="M54,8a46,46 0,1 1,0 92a46,46 0,1 1,0 -92zM54,20a34,34 0,1 0,0 68a34,34 0,1 0,0 -68z" />
+    <path android:fillColor="#2E7D32" android:pathData="M54,30l14,18h-28z" />
+    <path android:fillColor="#C62828" android:pathData="M54,78l-14,-18h28z" />
+</vector>

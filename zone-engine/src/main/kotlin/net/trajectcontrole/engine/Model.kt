@@ -8,6 +8,8 @@ package net.trajectcontrole.engine
  * @property maxSpeedKmh the limit the average is checked against.
  * @property lengthMeters official section length along the road, if known. Without it the
  *   engine uses the distance driven according to GPS, plus the straight line to the end camera.
+ * @property bidirectional the zone is also enforced the other way, from [end] to [start], as when
+ *   both carriageways have cameras at the same places.
  */
 data class Zone(
     val id: String,
@@ -17,10 +19,21 @@ data class Zone(
     val maxSpeedKmh: Double,
     val lengthMeters: Double? = null,
     val enabled: Boolean = true,
+    val bidirectional: Boolean = false,
 ) {
     init {
         require(maxSpeedKmh > 0) { "maxSpeedKmh must be positive" }
         require(lengthMeters == null || lengthMeters > 0) { "lengthMeters must be positive" }
+    }
+
+    /** The same zone driven the other way: start and end swapped. */
+    fun reversed(): Zone = copy(id = id + REVERSE_SUFFIX, start = end, end = start, bidirectional = false)
+
+    /** Id of the zone as the user defined it, also for the reversed direction. */
+    val baseId: String get() = id.removeSuffix(REVERSE_SUFFIX)
+
+    companion object {
+        const val REVERSE_SUFFIX = "~reverse"
     }
 }
 

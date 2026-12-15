@@ -188,4 +188,29 @@ class ZoneTrackerTest {
         val exit = run(tracker, toMiddle + parked).exits().single()
         assertEquals(ExitReason.TIMED_OUT, exit.reason)
     }
+
+    @Test
+    fun `bidirectional zone counts both ways with start and end swapped`() {
+        val both = zone.copy(bidirectional = true)
+        val eastbound = run(ZoneTracker(listOf(both)), drive(0.0, 3000.0) { 60.0 })
+        val westbound = run(ZoneTracker(listOf(both)), drive(3000.0, 0.0) { 80.0 })
+
+        assertEquals("e40", eastbound.filterIsInstance<ZoneEvent.Entered>().single().zone.id)
+        val back = westbound.filterIsInstance<ZoneEvent.Entered>().single().zone
+        assertEquals("e40", back.baseId)
+        assertEquals(both.end, back.start)
+        val exit = westbound.exits().single()
+        assertEquals(ExitReason.COMPLETED, exit.reason)
+        assertEquals(80.0, exit.averageSpeedKmh, 0.3)
+        assertEquals(Advice.SLOW_DOWN, westbound.updates()[westbound.updates().size / 2].advice)
+    }
+
+    @Test
+    fun `there and back again through a bidirectional zone`() {
+        val both = zone.copy(bidirectional = true)
+        val out = drive(0.0, 3000.0) { 70.0 }
+        val back = drive(3000.0, 0.0, startMillis = out.last().timeMillis + 60_000) { 70.0 }
+        val exits = run(ZoneTracker(listOf(both)), out + back).exits()
+        assertEquals(listOf(ExitReason.COMPLETED, ExitReason.COMPLETED), exits.map { it.reason })
+    }
 }

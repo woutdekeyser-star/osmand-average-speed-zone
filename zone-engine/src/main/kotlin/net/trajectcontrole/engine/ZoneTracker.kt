@@ -8,9 +8,10 @@ import kotlin.math.min
  * Follows GPS fixes and reports when the driver enters, drives through and leaves a zone.
  *
  * A zone starts when the track crosses the line through the start camera, square to the
- * start-end direction, heading towards the end camera. It completes when the track crosses the
+ * start-end direction, heading towards the end camera (or the other way round for a
+ * [Zone.bidirectional] zone). It completes when the track crosses the
  * matching line through the end camera. Crossing times are interpolated between fixes, so 1 Hz
- * GPS at motorway speed is enough. Driving the other way never triggers a zone.
+ * GPS at motorway speed is enough. Driving the other way only triggers bidirectional zones.
  *
  * Not thread-safe: feed fixes from one thread.
  */
@@ -186,7 +187,9 @@ class ZoneTracker(
     }
 
     private companion object {
-        fun prepare(zones: List<Zone>) = zones.map { Prepared(it, ZoneFrame(it.start, it.end)) }
+        fun prepare(zones: List<Zone>) = zones
+            .flatMap { if (it.bidirectional) listOf(it, it.reversed()) else listOf(it) }
+            .map { Prepared(it, ZoneFrame(it.start, it.end)) }
         fun kmh(mps: Double) = mps * 3.6
         fun mps(kmh: Double) = kmh / 3.6
         fun average(meters: Double, seconds: Double) = if (seconds > 0) kmh(meters / seconds) else 0.0
