@@ -4,9 +4,6 @@ name: Look up zone places
 # latest OpenStreetMap data and commits tools/zones/zone-places.json.
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-xh7y1a]
-    paths: [.github/workflows/zone-places.yml]
 
 permissions:
   contents: write
