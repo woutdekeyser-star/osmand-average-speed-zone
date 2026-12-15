@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="OsmAnd" xmlns="http://www.topografix.com/GPX/1/1" xmlns:osmand="https://osmand.net">
+  <trk><trkseg>
+    <trkpt lat="51.0000000" lon="4.0100000"><time>2026-12-08T10:00:01Z</time><extensions><osmand:speed>19.5</osmand:speed></extensions></trkpt>
+    <trkpt lat="51.0000000" lon="4.0000000"><time>2026-12-08T10:00:00Z</time></trkpt>
+    <trkpt lat="51.0000000" lon="4.0200000"></trkpt>
+  </trkseg></trk>
+</gpx>
