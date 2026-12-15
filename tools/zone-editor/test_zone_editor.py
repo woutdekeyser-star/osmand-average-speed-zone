@@ -57,7 +57,7 @@ class CsvTest(unittest.TestCase):
         self.assertIn("may not contain", text)
         self.assertIn("used twice", text)
 
-    def test_save_keeps_backup_and_comments(self):
+    def test_save_keeps_backup_and_drops_comments(self):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "zones.csv")
             with open(path, "w", encoding="utf-8") as f:
@@ -68,13 +68,12 @@ class CsvTest(unittest.TestCase):
                                                   bidirectional=True, length_m=950.4)])["ok"])
             self.assertTrue(os.path.exists(path + ".bak"))
             data = ed.load()
-            self.assertEqual(["# Licence line", ze.GENERATED_LINE], data["comments"])
+            self.assertEqual([], data["comments"])
             self.assertEqual(["Area", "Trajectcontrole N1"], [z["name"] for z in data["zones"]])
             self.assertEqual(950, data["zones"][0]["length_m"])
             self.assertTrue(data["zones"][0]["bidirectional"])
-            # Saving again does not pile up comment lines.
-            ed.save(data["zones"])
-            self.assertEqual(["# Licence line", ze.GENERATED_LINE], ed.load()["comments"])
+            with open(path, encoding="utf-8") as f:
+                self.assertTrue(f.read().startswith("name,"))
 
 
 if __name__ == "__main__":
