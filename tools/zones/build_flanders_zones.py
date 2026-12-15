@@ -323,13 +323,29 @@ def main():
         if best:
             z["streets"] = [best[1]]
 
+    # Names in the current file (edited by hand or with tools/zone-editor) are kept for the same zone id.
+    old_names = {}
+    try:
+        with open(OUT, encoding="utf-8", newline="") as f:
+            for rec in csv.reader(line for line in f if line.strip() and not line.startswith("#")):
+                if len(rec) > 8 and rec[8] != "id":
+                    old_names[rec[8]] = rec[0]
+    except FileNotFoundError:
+        pass
     rows = []
     for z in merged:
         cams = z["cams"]
         r = z["awv"]
         road = z["ref"] or (r and re.sub(r"^([AN])0*", r"\1", r["WegNr"]))
         place = r["Gemeente"] if r else None
-        if z["name"]:
+        road = {"A1": "E19", "A3": "E40", "A10": "E40", "A13": "E313", "A14": "E17"}.get(road, road)
+        # New zones: road - municipality - street, leaving out what is unknown.
+        if zone_id(z) in old_names:
+            name = old_names[zone_id(z)]
+        elif z.get("streets") or z["name"] or road:
+            street = " / ".join(z["streets"]) if z.get("streets") else None
+            name = " - ".join(x for x in [road, place, street] if x) or z["name"]
+        elif z["name"]:
             name = z["name"] if not place or place.lower() in z["name"].lower() else f"{z['name']} ({place})"
         elif z.get("streets"):
             name = "Trajectcontrole " + " / ".join(z["streets"]) + (f" ({road})" if road else "") + (f" ({place})" if place else "")

@@ -46,7 +46,7 @@ python3 tools/zone-editor/zone_editor.py --port 9000 --no-browser
 - **Estimates**: zones whose second camera is guessed (ids `man-est-`, see below) are drawn as
   orange dashed lines and marked *estimate* in the list. The list filter shows all zones,
   confirmed ones only or estimates only. Tick or untick **Estimate, not confirmed** in a zone to
-  change the flag; `(estimate)` is added to or removed from the name with it.
+  change the flag; ` - estimate` is added to or removed from the name with it.
 - The layer button at the top right of the map switches to satellite imagery, handy for spotting
   camera poles and gantries.
 
@@ -71,7 +71,7 @@ version), so bump `versionCode` when you ship a changed list.
 `tools/zones/estimate_zones.py` adds zones for the AWV list entries (and zones listed on
 flitspalen.be) that could not be placed from OpenStreetMap: one camera is known, the other is put
 at the AWV section length along the road, on the side where an OSM camera is, the speed limit
-stays the same and the road continues. They carry `estimate=true` (12th CSV column), `(estimate)` in the name and an id starting with `man-est-`, so a rebuild keeps them.
+stays the same and the road continues. They carry `estimate=true` (12th CSV column), ` - estimate` at the end of the name and an id starting with `man-est-`, so a rebuild keeps them.
 The possible ends come from the *Estimate unplaced zones* workflow
 (`tools/zones/estimate-candidates.json`); `tools/zones/estimate-report.csv` lists the choice and a
 confidence (good, fair, weak) per zone.
@@ -81,3 +81,12 @@ confidence (good, fair, weak) per zone.
 ```sh
 python3 -m unittest tools/zone-editor/test_zone_editor.py
 ```
+
+## Zone names
+
+Names follow `road - municipality - street - extra info - estimate`, leaving out parts that are
+unknown, for example `N16 - Puurs-Sint-Amands - Rijksweg - Oost - richting noordwest` or
+`Mechelen - Bankstraat - richting oost`. Motorways use the signposted E number (A14 is `E17`),
+municipalities use the names after the 2025 mergers, and one-way zones end with the driving
+direction. A rebuild ("Rebuild built-in zones") and `estimate_zones.py` keep the name of every
+zone id that is already in the file, so names edited here stay.

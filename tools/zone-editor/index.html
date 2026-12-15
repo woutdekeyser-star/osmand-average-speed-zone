@@ -106,7 +106,8 @@
 <script>
 "use strict";
 const EST_COLOR = "#e07a00";
-const EST_SUFFIX = " (estimate)";
+const EST_SUFFIX = " - estimate";
+const OLD_EST_SUFFIX = " (estimate)";
 // ---------- state ----------
 let zones = [];          // working copy: {key, name, cameras:[[lat,lon]], maxspeed, length_m, enabled, id, bidirectional}
 let original = new Map(); // key -> JSON of the zone as read from the file
@@ -475,7 +476,8 @@ function renderEdit() {
   on("f-bi", "change", e => { z.bidirectional = e.target.checked; refresh(); });
   on("f-est", "change", e => {
     z.estimate = e.target.checked;
-    const base = z.name.endsWith(EST_SUFFIX) ? z.name.slice(0, -EST_SUFFIX.length) : z.name;
+    const suffix = [EST_SUFFIX, OLD_EST_SUFFIX].find(s => z.name.endsWith(s));
+    const base = suffix ? z.name.slice(0, -suffix.length) : z.name;
     z.name = z.estimate ? base + EST_SUFFIX : base;
     refresh();
   });
