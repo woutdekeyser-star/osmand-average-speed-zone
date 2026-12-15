@@ -84,6 +84,30 @@ if the key is lost, installed copies can't be updated any more, only uninstalled
 6. Navigate in OsmAnd as usual. The arrow appears only inside a zone and hides outside it. The
    app's notification shows the same and has a Stop button.
 
+### Reporting zones
+
+**Report a new zone or a change** sends what you found to the community list (see
+[community/README.md](community/README.md)); a moderator checks it before anyone gets it.
+
+- **While driving, one tap per camera.** Tap **Camera here** as you pass the first camera, and
+  again at the last one; a beep confirms each tap. The button is in the app's notification while
+  monitoring runs. For a button on OsmAnd's map, add the widget *Trajectcontrole, Report camera*
+  (Configure screen, Left panel, Add widget). The app saves both positions and the road driven in
+  between; the report waits in the app until you're parked.
+- **Photos.** On the report screen, take photos of each camera and of the speed sign. They are
+  taken with the phone's camera from inside the app (not picked from the gallery), so the app knows
+  where and when: it prints position, accuracy and time on the photo, keeps only position and time
+  in the file's metadata, and shows how far the photo was taken from the camera. A photo taken at an
+  empty camera line fills it in, so you can also report a zone on foot. Photos are saved in the
+  gallery under *Pictures/Trajectcontrole*.
+- **A change.** Long-press a zone (or use *Something changed in a zone near me*): speed limit
+  changed, a camera in another place, cameras gone, or, for estimated zones, the estimate is right.
+- **Sending** opens the email app with the report written out (zone, camera map links, what the
+  app recorded) and the photos attached, to the moderator's address (`ZoneReports.REPORT_EMAIL`).
+  The email ends with the prefilled GitHub issue link, so the moderator can put it through the
+  community registry. People with a GitHub account can choose GitHub instead and attach the photos
+  there themselves.
+
 ### Android Auto
 
 OsmAnd's Android Auto screen shows no panel widgets from any plugin, only its own speedometer

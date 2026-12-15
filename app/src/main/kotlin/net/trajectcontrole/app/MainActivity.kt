@@ -5,6 +5,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.location.LocationManager
 import android.os.Build
 import android.net.Uri
 import android.os.Bundle
@@ -25,10 +26,12 @@ import net.trajectcontrole.engine.GeoPoint
 import net.trajectcontrole.engine.SharedLocation
 import net.trajectcontrole.engine.Zone
 import net.trajectcontrole.engine.ZoneCsv
+import net.trajectcontrole.engine.ZoneReports
 
 /**
  * Start and stop the zone monitor, and manage the zone list: add and edit by hand, import and
  * export CSV, or build a zone from two points shared from OsmAnd (long-press on the map, Share).
+ * Report new zones and changes to the community, see [ReportActivity].
  */
 class MainActivity : Activity() {
     private lateinit var store: ZoneStore
@@ -36,12 +39,15 @@ class MainActivity : Activity() {
     private lateinit var toggle: Button
     private lateinit var overlayButton: Button
     private lateinit var draft: TextView
+    private lateinit var pendingReports: TextView
+    private lateinit var reports: ReportStore
     private lateinit var adapter: ArrayAdapter<String>
     private var zones: List<Zone> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         store = ZoneStore(this)
+        reports = ReportStore(this)
         setContentView(buildLayout())
         handleShare(intent)
     }
@@ -58,13 +64,17 @@ class MainActivity : Activity() {
         }
     }
 
+    private val reportChanged: () -> Unit = { refresh() }
+
     override fun onResume() {
         super.onResume()
+        TrackingService.reportListeners += reportChanged
         ticker.run()
     }
 
     override fun onPause() {
         status.removeCallbacks(ticker)
+        TrackingService.reportListeners -= reportChanged
         super.onPause()
     }
 
@@ -88,6 +98,11 @@ class MainActivity : Activity() {
             setPadding(0, pad / 2, 0, pad / 2)
             setOnClickListener { onDraftClicked() }
         }
+        pendingReports = TextView(this).apply {
+            setPadding(0, pad / 2, 0, pad / 2)
+            setTextColor(android.graphics.Color.rgb(230, 81, 0))
+            setOnClickListener { pickPendingReport() }
+        }
         val buttons = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             // Keep all buttons the same height and top-aligned, whatever their label.
@@ -102,12 +117,16 @@ class MainActivity : Activity() {
             text = "Community zones: download or submit"
             setOnClickListener { community.show() }
         }
+        val reportButton = Button(this).apply {
+            text = "Report a new zone or a change"
+            setOnClickListener { showReportMenu() }
+        }
         adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, mutableListOf())
         val list = ListView(this).apply {
             adapter = this@MainActivity.adapter
             setOnItemClickListener { _, _, position, _ -> editZone(zones[position]) }
             setOnItemLongClickListener { _, _, position, _ ->
-                offerSimulation(zones[position])
+                zoneMenu(zones[position])
                 true
             }
             emptyView = TextView(this@MainActivity).apply { text = "No zones yet." }
@@ -116,10 +135,12 @@ class MainActivity : Activity() {
         root.addView(toggle)
         root.addView(overlayButton)
         root.addView(draft)
+        root.addView(pendingReports)
         root.addView(buttons)
         root.addView(communityButton)
+        root.addView(reportButton)
         root.addView(TextView(this).apply {
-            text = "Zones (tap to edit, long-press for a simulated drive)"
+            text = "Zones (tap to edit, long-press to simulate a drive or report a change)"
             setPadding(0, pad, 0, pad / 4)
             textSize = 14f
         })
@@ -172,6 +193,18 @@ class MainActivity : Activity() {
         overlayButton.visibility = if (ArrowOverlay.canShow(this)) View.GONE else View.VISIBLE
         toggle.text = if (TrackingService.isRunning) "Stop monitoring" else "Start monitoring"
 
+        val waiting = reports.pending().size
+        val recording = reports.recordingStart != null
+        pendingReports.visibility = if (waiting == 0 && !recording) View.GONE else View.VISIBLE
+        pendingReports.text = listOfNotNull(
+            if (recording) "Recording a zone report: camera 1 saved, tap Camera here at the last camera." else null,
+            when (waiting) {
+                0 -> null
+                1 -> "1 zone report from driving is waiting. Tap to finish and send it."
+                else -> "$waiting zone reports from driving are waiting. Tap to finish one."
+            },
+        ).joinToString("\n")
+
         val s = store.draftStart
         val e = store.draftEnd
         val extra = store.draftExtra.size
@@ -219,6 +252,119 @@ class MainActivity : Activity() {
         if (zones.none { it.enabled }) toast("No zones yet: add one so there is something to monitor.")
         TrackingService.start(this)
         toggle.postDelayed({ refresh() }, 300)
+    }
+
+    // --- Reports --------------------------------------------------------------------------------
+
+    private fun showReportMenu() {
+        val options = arrayOf(
+            "New zone, while driving: tap at each camera",
+            "New zone, now: enter it or take photos at the cameras",
+            "Something changed in a zone near me",
+        )
+        AlertDialog.Builder(this)
+            .setTitle("Report")
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> explainOneTap()
+                    1 -> ReportActivity.open(this)
+                    else -> pickNearbyZone()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun explainOneTap() {
+        AlertDialog.Builder(this)
+            .setTitle("Report while driving")
+            .setMessage(
+                "Tap Camera here when you pass the first camera, and again at the last one. The app saves both " +
+                    "positions and the road in between, with a beep each time.\n\n" +
+                    "The button is in this app's notification while monitoring runs. For a button on OsmAnd's map, " +
+                    "open Menu, Configure screen, Left panel, Add widget, Trajectcontrole, Report camera.\n\n" +
+                    "When you're parked, the report waits here: add the speed limit and photos, then send it.",
+            )
+            .setPositiveButton(if (TrackingService.isRunning) "OK" else "Start monitoring") { _, _ ->
+                if (!TrackingService.isRunning) onToggle()
+            }
+            .show()
+    }
+
+    /** The zones closest to the phone's last known position, to pick one to report about. */
+    private fun pickNearbyZone() {
+        val lm = getSystemService(LOCATION_SERVICE) as LocationManager
+        val here = try {
+            listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
+                .mapNotNull { lm.getLastKnownLocation(it) }.maxByOrNull { it.time }
+        } catch (e: SecurityException) {
+            null
+        }
+        val candidates = zones.filterNot { it.id.endsWith(Zone.REVERSE_SUFFIX) }
+        val sorted = if (here == null) {
+            candidates.sortedBy { it.name }
+        } else {
+            val p = GeoPoint(here.latitude, here.longitude)
+            candidates.sortedBy { z -> z.cameras.minOf { ZoneReports.length(listOf(p, it)) } }.take(20)
+        }
+        if (sorted.isEmpty()) {
+            toast("No zones in the list.")
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle(if (here == null) "Which zone?" else "Which zone? (nearest first)")
+            .setItems(sorted.map { it.name }.toTypedArray()) { _, i -> reportChange(sorted[i]) }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun zoneMenu(zone: Zone) {
+        AlertDialog.Builder(this)
+            .setTitle(zone.name)
+            .setItems(arrayOf("Simulated drive", "Report a change")) { _, which ->
+                if (which == 0) offerSimulation(zone) else reportChange(zone)
+            }
+            .show()
+    }
+
+    private fun reportChange(zone: Zone) {
+        if (!BuiltinZones.isBuiltin(zone.baseId) && !Community.isPublished(this, zone.baseId)) {
+            AlertDialog.Builder(this)
+                .setMessage("This is your own zone. Edit it in the list, or send it to the community with Community zones, Submit.")
+                .setPositiveButton("OK", null)
+                .show()
+            return
+        }
+        val options = mutableListOf(
+            "Speed limit changed" to ReportActivity.CHANGE_SPEED,
+            "A camera is in another place" to ReportActivity.CHANGE_POSITION,
+            "The cameras are gone" to ReportActivity.CHANGE_REMOVED,
+        )
+        if (ZoneReports.isEstimate(zone)) options.add(0, "This estimated zone is right" to ReportActivity.CHANGE_CONFIRM)
+        AlertDialog.Builder(this)
+            .setTitle("What changed in ${zone.name}?")
+            .setItems(options.map { it.first }.toTypedArray()) { _, i ->
+                ReportActivity.open(this, zoneId = zone.baseId, change = options[i].second)
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun pickPendingReport() {
+        val list = reports.pending()
+        if (list.isEmpty()) return
+        if (list.size == 1) {
+            ReportActivity.open(this, pendingId = list[0].id)
+            return
+        }
+        val fmt = java.text.SimpleDateFormat("d MMM HH:mm", java.util.Locale.getDefault())
+        AlertDialog.Builder(this)
+            .setTitle("Finish which report?")
+            .setItems(list.map { "Recorded ${fmt.format(java.util.Date(it.start.timeMillis))}, ${ZoneReports.length(it.track).toInt()} m" }.toTypedArray()) { _, i ->
+                ReportActivity.open(this, pendingId = list[i].id)
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 
     // --- Simulated drive ----------------------------------------------------------------------

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <cache-path name="icons" path="icons/" />
+    <!-- Report photos, written by the camera app before the app stamps them. -->
+    <cache-path name="photos" path="photos/" />
 </paths>
