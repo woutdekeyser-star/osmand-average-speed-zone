@@ -28,14 +28,13 @@ import org.osmdroid.views.overlay.Polygon
 import org.osmdroid.views.overlay.Polyline
 
 /**
- * All zones on an OpenStreetMap map, view only. Tap a zone to open its details.
+ * All zones on an OpenStreetMap map, view only. Tap a zone to open its edit zone screen.
  *
  * Opened only from a Show map button, so the app downloads no map tiles until the user asks for
  * the map. Tiles are cached in the app's cache folder, so areas seen before load without data.
  */
 class MapActivity : Activity() {
     private lateinit var store: ZoneStore
-    private lateinit var editor: ZoneEditor
     private lateinit var map: MapView
     private var zones: List<Zone> = emptyList()
     private var selectedId: String? = null
@@ -47,7 +46,6 @@ class MapActivity : Activity() {
         density = resources.displayMetrics.density
         configureOsmdroid(this)
         store = ZoneStore(this)
-        editor = ZoneEditor(this, store) { draw() }
         selectedId = savedInstanceState?.getString(STATE_SELECTED) ?: intent.getStringExtra(EXTRA_FOCUS)
 
         map = MapView(this).apply {
@@ -82,6 +80,7 @@ class MapActivity : Activity() {
     override fun onResume() {
         super.onResume()
         map.onResume()
+        draw() // the zone may have been edited or deleted on the edit zone screen
     }
 
     override fun onPause() {
@@ -208,7 +207,7 @@ class MapActivity : Activity() {
             val zone = best?.takeIf { bestDist <= tolerance } ?: return false
             selectedId = zone.id
             draw()
-            editor.show(zone)
+            EditZoneActivity.open(this@MapActivity, zoneId = zone.id, fromMap = true)
             return true
         }
     }

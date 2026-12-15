@@ -69,18 +69,18 @@ if the key is lost, installed copies can't be updated any more, only uninstalled
 ## Using the app
 
 1. Install OsmAnd (free, OsmAnd+ or the F-Droid build) and this app.
-2. Add zones: tap **Add zone** and type the start and end camera coordinates and the limit, or in
-   OsmAnd long-press the start camera, tap **Share** and pick *Add to trajectcontrole*, then do the
-   same for the end camera. **Import** reads a CSV file (see below).
-   **Community zones** downloads the shared list of zones checked by a moderator, and can submit
-   one of your zones for review (see [community/README.md](community/README.md)).
+2. The known zones in Flanders are already in the list. **Manage zones** has **Add or change a
+   zone**, **Built-in** (gets the newest built-in list from GitHub), **Import** and **Export** (CSV,
+   see below). You can also, in OsmAnd, long-press the start camera, tap **Share** and pick *Add to
+   trajectcontrole*, then do the same for the end camera.
 3. Tap **Start monitoring** and allow location access.
 4. In OsmAnd, open **Menu, Plugins** and switch on **Trajectcontrole**. OsmAnd lists every app that
    uses its API there, switched off until you allow it, and ignores the app's widgets until then.
 5. In OsmAnd, open **Menu, Configure screen, Left panel**, tap **Add widget** and add
    *Trajectcontrole, Zone arrow*: the arrow as its icon, the deviation as its number and
    "km/h over" or "km/h under" below it. The zone cameras appear on the map as S and E points.
-   (Older versions had six widgets; they are removed automatically.)
+   (Older versions had six widgets; they are removed automatically.) Once OsmAnd has accepted the
+   widget, the app stops showing these instructions.
 6. Navigate in OsmAnd as usual. The arrow appears only inside a zone and hides outside it. The
    app's notification shows the same and has a Stop button.
 
@@ -89,16 +89,22 @@ if the key is lost, installed copies can't be updated any more, only uninstalled
 **Show map** on the main screen opens all zones on an OpenStreetMap map (osmdroid): drag to move,
 pinch or use the + and − buttons to zoom. Section zones are lines from start to end camera, village
 zones a ring through their cameras. Orange dashed lines are estimates, grey ones are switched off.
-Tap a zone to open its details. The details of a zone also have a **Show map** button, which opens
-the map zoomed in on that zone. The map is view only: zones are added and changed in the details.
+Tap a zone to open its edit zone screen. That screen also has a **Show map** button, which opens
+the map zoomed in on that zone. The map is view only: zones are added and changed on the edit zone
+screen.
 
 The map downloads tiles from openstreetmap.org only once it is opened, and keeps them in the app's
 cache, so areas seen before show without mobile data.
 
-### Reporting zones
+### Adding and changing zones: the edit zone screen
 
-**Report a new zone or a change** sends what you found to the community list (see
-[community/README.md](community/README.md)); a moderator checks it before anyone gets it.
+Tap a zone in the list (or on the map) to open its edit zone screen, or use **Manage zones, Add or
+change a zone**, which offers three buttons: a new zone while driving, a new zone now (typed in or
+from photos), or something changed in a zone near you.
+
+On the edit zone screen, **Save** keeps the zone or the change in your own list only; nothing is
+sent. **Send by email** also reports it to the moderator, who checks it before it goes in the
+built-in list for everyone.
 
 - **While driving, one tap per camera.** Tap **Camera here** as you pass the first camera, and
   again at the last one; a beep confirms each tap. The button is in the app's notification while
@@ -111,8 +117,9 @@ cache, so areas seen before show without mobile data.
   in the file's metadata, and shows how far the photo was taken from the camera. A photo taken at an
   empty camera line fills it in, so you can also report a zone on foot. Photos are saved in the
   gallery under *Pictures/Trajectcontrole*.
-- **A change.** Long-press a zone (or use *Something changed in a zone near me*): speed limit
-  changed, a camera in another place, cameras gone, or, for estimated zones, the estimate is right.
+- **A change.** Open a built-in zone (or use *Something changed in a zone near me*) and tap what
+  changed: speed limit, a camera in another place, cameras gone, or, for estimated zones, the
+  estimate is right. Then save it, send it, or both.
 - **Sending** opens the email app with the report written out (zone, camera map links, what the
   app recorded) and the photos attached, to the moderator's address (`ZoneReports.REPORT_EMAIL`).
   The email ends with the prefilled GitHub issue link, so the moderator can put it through the
@@ -129,11 +136,11 @@ your position, as a marker. That marker shows on the phone and on the car screen
 
 Optionally, a large arrow can float over OsmAnd on the phone, with the same colour, direction and
 number. Drag it where you want it. It needs Android's *Display over other apps* permission: tap
-**Allow the arrow pop-up over OsmAnd** in the app.
+**Allow the arrow pop-up over OsmAnd** in the app. The button disappears once it is allowed.
 
 ### Village zones (three or more cameras)
 
-Some zones cover every road into a village centre. Add the extra cameras in the zone editor (one
+Some zones cover every road into a village centre. Add the extra cameras on the edit zone screen (one
 `lat, lon` per line) or share them from OsmAnd as *Extra camera*. The average then counts from the
 camera you enter by to whichever other camera you leave by; leaving by the same camera gives no
 result.
@@ -143,7 +150,9 @@ result.
 The app comes with 143 known trajectcontroles in Flanders, added to the zone list on first start
 and refreshed with each app update. Your own zones are never touched; a built-in zone you delete
 stays deleted, one you edit stays as you saved it, and switching one off is remembered. The
-**Built-in** button brings back the ones you deleted or edited.
+**Built-in** button under Manage zones downloads the newest list from this repository
+(`app/src/main/assets/builtin-zones.csv` on `main`), so new zones arrive without an app update.
+*Update* keeps your edits and deletions; *Update and restore* brings those zones back too.
 
 Where the list comes from (`tools/zones/`, rebuilt by hand with the *Rebuild built-in zones*
 GitHub Actions workflow):
@@ -170,15 +179,6 @@ survive a rebuild; edits to `osm-`/`awv-` zones are replaced by the next rebuild
 
 Camera positions and limits: © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
 Check a zone before relying on it: limits change, and new zones open every year.
-
-### Trying it without driving
-
-Long-press a zone in the app's list and pick **Start to end** (or **End to start** for a
-bidirectional zone, or an entry and exit camera for a village zone). The app then replays a made-up drive along the straight line through that
-zone: 15% over the limit for the first part, 15% under after that, so the arrow turns from
-red and down to green and up. Real GPS is ignored meanwhile. For OsmAnd's map to follow the simulated drive, give
-Trajectcontrole the **System** permission in OsmAnd's **Menu, Plugins** screen; without it only the
-arrow changes.
 
 ### CSV format
 

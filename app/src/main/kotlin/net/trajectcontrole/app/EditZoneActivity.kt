@@ -28,7 +28,6 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import java.io.File
 import kotlin.concurrent.thread
-import net.trajectcontrole.engine.BuiltinZones
 import net.trajectcontrole.engine.GeoPoint
 import net.trajectcontrole.engine.ReportPhoto
 import net.trajectcontrole.engine.SharedLocation
@@ -37,26 +36,32 @@ import net.trajectcontrole.engine.ZoneReport
 import net.trajectcontrole.engine.ZoneReports
 
 /**
- * Finishes and sends a zone report: a zone recorded with the one-tap button, a new zone entered
- * by hand, or a change to a known zone (speed limit, camera position, cameras gone, estimate
- * confirmed). Photos are taken here with the phone's camera (not picked from the gallery), so the
- * app knows where and when each one was taken. Sending opens the email app with the report
- * written out and the photos attached, addressed to [ZoneReports.REPORT_EMAIL]; the prefilled
- * GitHub issue form is the alternative for people with a GitHub account.
+ * The edit zone screen. Opened without a zone it shows three buttons: a new zone while driving
+ * (one tap at each camera), a new zone now (entered by hand or from photos), or a change to a zone
+ * nearby. With a zone it shows the zone's details, and for a zone everyone has (built-in) buttons
+ * for the kind of change to report: speed limit, camera position, cameras gone, estimate right.
+ *
+ * Save keeps the zone or the change in the user's own list only. Send opens the email app with the
+ * report written out and the photos attached, addressed to [ZoneReports.REPORT_EMAIL]; the
+ * prefilled GitHub issue form is the alternative for people with a GitHub account. Photos are taken
+ * here with the phone's camera (not picked from the gallery), so the app knows where and when.
  */
-class ReportActivity : Activity() {
+class EditZoneActivity : Activity() {
+    private lateinit var store: ZoneStore
     private lateinit var reports: ReportStore
     private lateinit var kind: ZoneReport.Kind
     private var change: String? = null
     private var original: Zone? = null
     private var targetId: String? = null
     private var pending: ReportStore.Pending? = null
+    private val fromDraft get() = intent.getBooleanExtra(EXTRA_FROM_DRAFT, false)
 
     private lateinit var name: EditText
     private lateinit var limit: EditText
     private lateinit var cameras: EditText
     private lateinit var bothWays: CheckBox
     private lateinit var length: EditText
+    private lateinit var enabled: CheckBox
     private lateinit var notes: EditText
     private lateinit var photoList: TextView
 
@@ -70,20 +75,30 @@ class ReportActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         reports = ReportStore(this)
-        val store = ZoneStore(this)
+        store = ZoneStore(this)
+        if (intent.getBooleanExtra(EXTRA_CHOOSER, false)) {
+            title = "Add or change a zone"
+            setContentView(buildChooser())
+            return
+        }
         val zoneId = intent.getStringExtra(EXTRA_ZONE_ID)
         original = zoneId?.let { id -> store.load().firstOrNull { it.id == id } }
         change = intent.getStringExtra(EXTRA_CHANGE)
         pending = intent.getStringExtra(EXTRA_PENDING_ID)?.let { reports.find(it) }
         val orig = original
-        targetId = orig?.baseId?.takeIf { BuiltinZones.isBuiltin(it) || Community.isPublished(this, it) }
+        if (zoneId != null && orig == null) {
+            Toast.makeText(this, "This zone is no longer in your list.", Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+        targetId = orig?.baseId?.takeIf { ZoneStore.isShared(it) }
         kind = when {
             change == CHANGE_REMOVED -> ZoneReport.Kind.REMOVED
             targetId != null -> ZoneReport.Kind.CORRECTION
             else -> ZoneReport.Kind.NEW
         }
         if (change != null && targetId == null) {
-            Toast.makeText(this, "This is your own zone: edit it in the list instead.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "This is your own zone: edit it and tap Save.", Toast.LENGTH_LONG).show()
             finish()
             return
         }
@@ -91,6 +106,96 @@ class ReportActivity : Activity() {
         prefill()
         savedInstanceState?.let { restore(it) }
         renderPhotos()
+    }
+
+    // --- Add or change a zone: the three choices ----------------------------------------------
+
+    private fun buildChooser(): View {
+        val pad = (16 * resources.displayMetrics.density).toInt()
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(pad, pad, pad, pad)
+        }
+        root.addView(TextView(this).apply {
+            text = "What do you want to do?"
+            textSize = 18f
+            setPadding(0, 0, 0, pad / 2)
+        })
+        root.addView(bigButton("New zone, while driving: tap at each camera") { explainOneTap() })
+        root.addView(bigButton("New zone, now: enter it or take photos at the cameras") {
+            open(this)
+            finish()
+        })
+        root.addView(bigButton("Something changed in a zone near me") { pickNearbyZone() })
+        return ScrollView(this).apply { addView(root) }
+    }
+
+    private fun bigButton(label: String, onClick: () -> Unit) = Button(this).apply {
+        text = label
+        isAllCaps = false
+        val pad = (12 * resources.displayMetrics.density).toInt()
+        setPadding(pad, pad, pad, pad)
+        setOnClickListener { onClick() }
+    }
+
+    private fun explainOneTap() {
+        AlertDialog.Builder(this)
+            .setTitle("New zone while driving")
+            .setMessage(
+                "Tap Camera here when you pass the first camera, and again at the last one. The app saves both " +
+                    "positions and the road in between, with a beep each time.\n\n" +
+                    "The button is in this app's notification while monitoring runs. For a button on OsmAnd's map, " +
+                    "open Menu, Configure screen, Left panel, Add widget, Trajectcontrole, Report camera.\n\n" +
+                    "When you're parked, the zone waits on the main screen: add the speed limit and photos, then " +
+                    "save it or send it.",
+            )
+            .setPositiveButton(if (TrackingService.isRunning) "OK" else "Start monitoring") { _, _ ->
+                if (!TrackingService.isRunning) startMonitoring()
+            }
+            .show()
+    }
+
+    private fun startMonitoring() {
+        val needed = buildList {
+            add(Manifest.permission.ACCESS_FINE_LOCATION)
+            if (android.os.Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
+        }.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+        if (needed.isNotEmpty()) {
+            requestPermissions(needed.toTypedArray(), REQ_MONITOR_PERMISSIONS)
+            return
+        }
+        TrackingService.start(this)
+        toast("Monitoring started.")
+    }
+
+    /** The zones closest to the phone's last known position, to pick the one that changed. */
+    private fun pickNearbyZone() {
+        val lm = getSystemService(LOCATION_SERVICE) as LocationManager
+        val here = try {
+            listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
+                .mapNotNull { lm.getLastKnownLocation(it) }.maxByOrNull { it.time }
+        } catch (e: SecurityException) {
+            null
+        }
+        val candidates = store.load().filterNot { it.id.endsWith(Zone.REVERSE_SUFFIX) }
+        val sorted = if (here == null) {
+            candidates.sortedBy { it.name }
+        } else {
+            val p = GeoPoint(here.latitude, here.longitude)
+            candidates.sortedBy { z -> z.cameras.minOf { ZoneReports.length(listOf(p, it)) } }.take(20)
+        }
+        if (sorted.isEmpty()) {
+            toast("No zones in the list.")
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle(if (here == null) "Which zone?" else "Which zone? (nearest first)")
+            .setItems(sorted.map { it.name }.toTypedArray()) { _, i ->
+                open(this, zoneId = sorted[i].id)
+                finish()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 
     // --- Layout ---------------------------------------------------------------------------------
@@ -108,17 +213,49 @@ class ReportActivity : Activity() {
         }
         val multi = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
         title = when {
-            change == CHANGE_SPEED -> "Report: speed limit changed"
-            change == CHANGE_POSITION -> "Report: camera in another place"
-            change == CHANGE_REMOVED -> "Report: cameras are gone"
-            change == CHANGE_CONFIRM -> "Report: estimate is right"
-            kind == ZoneReport.Kind.CORRECTION -> "Report a correction"
-            else -> "Report a new zone"
+            change == CHANGE_SPEED -> "Speed limit changed"
+            change == CHANGE_POSITION -> "Camera in another place"
+            change == CHANGE_REMOVED -> "Cameras are gone"
+            change == CHANGE_CONFIRM -> "Estimate is right"
+            original != null -> "Edit zone"
+            else -> "New zone"
         }
         form.addView(TextView(this).apply {
             text = intro()
             setPadding(0, 0, 0, pad / 2)
         })
+        val orig = original
+        if (orig != null && change == null) {
+            if (!intent.getBooleanExtra(EXTRA_FROM_MAP, false)) {
+                // The map opens on top; Back returns here with any edits still in place.
+                form.addView(Button(this).apply {
+                    text = "Show map"
+                    setOnClickListener { MapActivity.open(this@EditZoneActivity, focusZoneId = orig.id) }
+                })
+            }
+            if (targetId != null) {
+                form.addView(TextView(this).apply {
+                    text = "Something changed? Pick what, to report it or save it:"
+                    setPadding(0, pad / 2, 0, pad / 4)
+                })
+                val options = mutableListOf(
+                    "Speed limit changed" to CHANGE_SPEED,
+                    "A camera is in another place" to CHANGE_POSITION,
+                    "The cameras are gone" to CHANGE_REMOVED,
+                )
+                if (ZoneReports.isEstimate(orig)) options.add(0, "This estimated zone is right" to CHANGE_CONFIRM)
+                for ((label, code) in options) {
+                    form.addView(bigButton(label) {
+                        open(this, zoneId = orig.id, change = code)
+                        finish()
+                    })
+                }
+                form.addView(TextView(this).apply {
+                    text = "Or edit the details below."
+                    setPadding(0, pad / 2, 0, pad / 4)
+                })
+            }
+        }
         name = field(ID_NAME, "Name: road and place, e.g. N9 Aalter - Maria-Aalter")
         limit = field(ID_LIMIT, "Speed limit (km/h)", InputType.TYPE_CLASS_NUMBER)
         cameras = field(
@@ -134,10 +271,16 @@ class ReportActivity : Activity() {
             ID_LENGTH, "Official length in metres, if a sign shows it (optional)",
             InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL,
         )
-        notes = field(ID_NOTES, "Notes for the moderator (optional)", multi)
+        enabled = CheckBox(this).apply {
+            id = ID_ENABLED
+            text = "Enabled"
+            isChecked = true
+        }
+        notes = field(ID_NOTES, "Notes for the moderator, if you send it (optional)", multi)
         form.addView(name)
         if (kind != ZoneReport.Kind.REMOVED) {
             listOf(limit, cameras, bothWays, length).forEach { form.addView(it) }
+            if (original != null) form.addView(enabled)
         }
         form.addView(notes)
 
@@ -147,8 +290,8 @@ class ReportActivity : Activity() {
             setPadding(0, pad, 0, pad / 4)
         })
         form.addView(TextView(this).apply {
-            text = "Take them here, not from your gallery, so the app records where and when. Stand near the " +
-                "camera or sign and aim at it; keep faces and number plates out of the picture."
+            text = "Only needed when you send it. Take them here, not from your gallery, so the app records where " +
+                "and when. Stand near the camera or sign and aim at it; keep faces and number plates out of the picture."
         })
         val cameraCount = if (kind == ZoneReport.Kind.REMOVED) original?.cameras?.size ?: 2 else 2
         for (i in 0 until cameraCount.coerceAtMost(4)) {
@@ -167,14 +310,37 @@ class ReportActivity : Activity() {
         form.addView(photoList)
 
         form.addView(Button(this).apply {
-            text = "Send report by email"
+            text = if (kind == ZoneReport.Kind.REMOVED) "Save: delete it from my list" else "Save"
+            setOnClickListener { save() }
+        })
+        form.addView(TextView(this).apply {
+            text = "Save keeps it in your own zone list only. Send also reports it, so it can go in the built-in list for everyone."
+            setPadding(0, 0, 0, pad / 4)
+        })
+        form.addView(Button(this).apply {
+            text = "Send by email"
             setOnClickListener { send() }
         })
+        if (orig != null && change == null) {
+            form.addView(Button(this).apply {
+                text = "Delete this zone"
+                setOnClickListener {
+                    AlertDialog.Builder(this@EditZoneActivity)
+                        .setMessage("Delete ${orig.name} from your zone list?")
+                        .setPositiveButton("Delete") { _, _ ->
+                            store.delete(orig.id)
+                            finish()
+                        }
+                        .setNegativeButton("Cancel", null)
+                        .show()
+                }
+            })
+        }
         if (pending != null) {
             form.addView(Button(this).apply {
                 text = "Discard this report"
                 setOnClickListener {
-                    AlertDialog.Builder(this@ReportActivity)
+                    AlertDialog.Builder(this@EditZoneActivity)
                         .setMessage("Delete this zone report?")
                         .setPositiveButton("Delete") { _, _ ->
                             reports.remove(pending!!.id)
@@ -192,8 +358,8 @@ class ReportActivity : Activity() {
         pending != null -> {
             val p = pending!!
             "Recorded while driving: camera 1 and camera 2 and ${ZoneReports.length(p.track).toInt()} m of road " +
-                "in between. Add the name and the speed limit. Photos of both cameras and the sign help the " +
-                "moderator approve it."
+                "in between. Add the name and the speed limit, then save it or send it. Photos of both cameras " +
+                "and the sign help the moderator approve it."
         }
         change == CHANGE_SPEED -> "Enter the new speed limit and take a photo of the speed sign."
         change == CHANGE_POSITION ->
@@ -203,7 +369,8 @@ class ReportActivity : Activity() {
         change == CHANGE_CONFIRM ->
             "This zone's end camera was estimated. Take a photo at each camera; correct a camera's position " +
                 "if it is somewhere else."
-        else -> "Enter the zone, or take a photo at each camera to fill in its position."
+        original != null -> "Tap Save to keep your changes in your zone list."
+        else -> "Enter the zone, or take a photo at each camera to fill in its position. Then save it or send it."
     }
 
     private fun prefill() {
@@ -215,6 +382,7 @@ class ReportActivity : Activity() {
             cameras.setText(z.cameras.joinToString("\n") { pt(it) })
             bothWays.isChecked = z.bidirectional
             z.lengthMeters?.let { length.setText(it.toInt().toString()) }
+            enabled.isChecked = z.enabled
             if (change == CHANGE_REMOVED) name.isEnabled = false
             if (change == CHANGE_SPEED) {
                 limit.setText("")
@@ -223,6 +391,9 @@ class ReportActivity : Activity() {
             }
         } else if (p != null) {
             cameras.setText(pt(p.start.point) + "\n" + pt(p.end.point))
+        } else if (fromDraft) {
+            // Cameras shared from OsmAnd (long-press on the map, Share).
+            cameras.setText(listOfNotNull(store.draftStart, store.draftEnd).plus(store.draftExtra).joinToString("\n") { pt(it) })
         }
     }
 
@@ -258,6 +429,14 @@ class ReportActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQ_MONITOR_PERMISSIONS) {
+            if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                startMonitoring()
+            } else {
+                toast("Location permission is needed to record the cameras.")
+            }
+            return
+        }
         val target = waitingPermissionFor ?: return
         waitingPermissionFor = null
         if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
@@ -409,7 +588,7 @@ class ReportActivity : Activity() {
         null
     }
 
-    private fun buildZone(): Zone {
+    private fun buildZone(id: String = targetId ?: "report", on: Boolean = true): Zone {
         if (kind == ZoneReport.Kind.REMOVED) return original!!
         val points = cameras.text.lines().filter { it.isNotBlank() }.map {
             SharedLocation.parse(it) ?: throw IllegalArgumentException("Camera line \"$it\" is not latitude, longitude.")
@@ -419,15 +598,44 @@ class ReportActivity : Activity() {
         require(kmh != null && kmh > 0) { "Enter the speed limit." }
         require(name.text.isNotBlank()) { "Give the zone a name: road and place." }
         return Zone(
-            id = targetId ?: "report",
+            id = id,
             name = name.text.toString().trim(),
             start = points[0],
             end = points[1],
             maxSpeedKmh = kmh,
             lengthMeters = length.text.toString().replace(',', '.').toDoubleOrNull()?.takeIf { it > 0 },
+            enabled = on,
             bidirectional = bothWays.isChecked,
             extraCameras = points.drop(2),
         )
+    }
+
+    /** Keeps the zone, or the change, in the user's own list only; nothing is sent. */
+    private fun save() {
+        val orig = original
+        if (kind == ZoneReport.Kind.REMOVED && orig != null) {
+            AlertDialog.Builder(this)
+                .setMessage("Delete ${orig.name} from your zone list? Nothing is sent.")
+                .setPositiveButton("Delete") { _, _ ->
+                    store.delete(orig.id)
+                    toast("Deleted from your zone list.")
+                    finish()
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
+            return
+        }
+        val zone = try {
+            buildZone(id = orig?.id ?: store.newId(), on = if (orig != null) enabled.isChecked else true)
+        } catch (e: IllegalArgumentException) {
+            toast(e.message ?: "The zone is incomplete.")
+            return
+        }
+        store.upsert(zone)
+        pending?.let { reports.remove(it.id) }
+        clearDraft()
+        toast("Saved in your zone list.")
+        finish()
     }
 
     private fun send() {
@@ -510,8 +718,16 @@ class ReportActivity : Activity() {
         }
     }
 
+    private fun clearDraft() {
+        if (!fromDraft) return
+        store.draftStart = null
+        store.draftEnd = null
+        store.draftExtra = emptyList()
+    }
+
     private fun done() {
         pending?.let { reports.remove(it.id) }
+        clearDraft()
         finish()
     }
 
@@ -548,6 +764,9 @@ class ReportActivity : Activity() {
         const val EXTRA_ZONE_ID = "zone_id"
         const val EXTRA_CHANGE = "change"
         const val EXTRA_PENDING_ID = "pending_id"
+        const val EXTRA_CHOOSER = "chooser"
+        const val EXTRA_FROM_MAP = "from_map"
+        const val EXTRA_FROM_DRAFT = "from_draft"
         const val CHANGE_SPEED = "speed"
         const val CHANGE_POSITION = "position"
         const val CHANGE_REMOVED = "removed"
@@ -555,6 +774,7 @@ class ReportActivity : Activity() {
 
         private const val REQ_PHOTO = 1
         private const val REQ_PERMISSIONS = 2
+        private const val REQ_MONITOR_PERMISSIONS = 3
         private const val SIGN = -1
         private const val RECENT_FIX_MILLIS = 20_000L
         private const val LOCATION_WAIT_MILLIS = 20_000L
@@ -567,14 +787,30 @@ class ReportActivity : Activity() {
         private const val ID_BOTH = 0x7f0a1004
         private const val ID_LENGTH = 0x7f0a1005
         private const val ID_NOTES = 0x7f0a1006
+        private const val ID_ENABLED = 0x7f0a1007
 
-        fun open(context: Context, zoneId: String? = null, change: String? = null, pendingId: String? = null) {
+        /** The edit zone screen for one zone, a change to it, a zone recorded while driving, or a new zone. */
+        fun open(
+            context: Context,
+            zoneId: String? = null,
+            change: String? = null,
+            pendingId: String? = null,
+            fromMap: Boolean = false,
+            fromDraft: Boolean = false,
+        ) {
             context.startActivity(
-                Intent(context, ReportActivity::class.java)
+                Intent(context, EditZoneActivity::class.java)
                     .putExtra(EXTRA_ZONE_ID, zoneId)
                     .putExtra(EXTRA_CHANGE, change)
-                    .putExtra(EXTRA_PENDING_ID, pendingId),
+                    .putExtra(EXTRA_PENDING_ID, pendingId)
+                    .putExtra(EXTRA_FROM_MAP, fromMap)
+                    .putExtra(EXTRA_FROM_DRAFT, fromDraft),
             )
+        }
+
+        /** Add or change a zone: the three choices. */
+        fun openChooser(context: Context) {
+            context.startActivity(Intent(context, EditZoneActivity::class.java).putExtra(EXTRA_CHOOSER, true))
         }
     }
 }

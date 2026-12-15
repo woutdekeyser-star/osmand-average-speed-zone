@@ -27,7 +27,6 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import net.trajectcontrole.engine.Display
 import net.trajectcontrole.engine.DisplayState
-import net.trajectcontrole.engine.DriveSimulator
 import net.trajectcontrole.engine.Fix
 import net.trajectcontrole.engine.GeoPoint
 import net.trajectcontrole.engine.ZoneReports
@@ -40,7 +39,7 @@ import net.trajectcontrole.engine.ZoneTracker
  *
  * It also records one-tap zone reports: "Camera here" (in the notification, or the Report camera
  * widget on OsmAnd's map) saves the current position as the first camera, a second tap the last
- * camera, with the GPS track in between. The report is finished later in [ReportActivity].
+ * camera, with the GPS track in between. The report is finished later in [EditZoneActivity].
  */
 class TrackingService : Service() {
     private lateinit var store: ZoneStore
@@ -91,11 +90,7 @@ class TrackingService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        val simulateZone = intent?.getStringExtra(EXTRA_SIMULATE_ZONE)
-        val entryCamera = intent?.getIntExtra(EXTRA_ENTRY_CAMERA, 0) ?: 0
-        val exitCamera = intent?.getIntExtra(EXTRA_EXIT_CAMERA, 1) ?: 1
         if (isRunning) {
-            simulateZone?.let { startSimulation(it, entryCamera, exitCamera) }
             handleReportAction(intent?.action)
             return START_STICKY
         }
@@ -116,7 +111,6 @@ class TrackingService : Service() {
         bridge.show(Display.idle())
         bridge.showReportWidget(reportStatus())
         isRunning = true
-        simulateZone?.let { startSimulation(it, entryCamera, exitCamera) }
         handleReportAction(intent?.action)
         return START_STICKY
     }
@@ -141,7 +135,6 @@ class TrackingService : Service() {
             val last = reportTrack.lastOrNull()
             if (last == null || ZoneReports.length(listOf(last, p)) >= TRACK_STEP_METERS) reportTrack += p
         }
-        if (simulating) return // a simulated drive is running: ignore the real GPS meanwhile
         // A long gap means the previous fix says nothing about how we got here.
         if (lastFixMillis != 0L && location.time - lastFixMillis > GPS_GAP_MILLIS) tracker.reset()
         lastFixMillis = location.time
@@ -226,33 +219,7 @@ class TrackingService : Service() {
         else -> null
     }
 
-    // --- Simulated drive ------------------------------------------------------------------------
-
     private val handler = Handler(Looper.getMainLooper())
-    private var simulating = false
-
-    private fun startSimulation(zoneId: String, entryCamera: Int, exitCamera: Int) {
-        val zone = store.load().flatMap { if (it.bidirectional) listOf(it, it.reversed()) else listOf(it) }
-            .firstOrNull { it.id == zoneId } ?: return
-        handler.removeCallbacksAndMessages(null)
-        simulating = true
-        tracker.reset()
-        summary = null
-        if (entryCamera !in zone.cameras.indices || exitCamera !in zone.cameras.indices || entryCamera == exitCamera) return
-        val fixes = DriveSimulator.drive(zone, System.currentTimeMillis(), entryCamera, exitCamera)
-        fixes.forEachIndexed { i, sim ->
-            handler.postDelayed({
-                val f = sim.fix
-                bridge.setOsmAndLocation(f.point.lat, f.point.lon, f.speedMps ?: 0.0, sim.bearingDegrees, f.timeMillis)
-                handleFix(f)
-                if (i == fixes.lastIndex) {
-                    simulating = false
-                    tracker.reset()
-                    lastFixMillis = 0L
-                }
-            }, fixes[i].fix.timeMillis - fixes[0].fix.timeMillis)
-        }
-    }
 
     private fun handleFix(fix: Fix) {
         var state: DisplayState? = null
@@ -330,9 +297,6 @@ class TrackingService : Service() {
         const val ACTION_STOP = "net.trajectcontrole.app.STOP"
         const val ACTION_CAMERA_HERE = "net.trajectcontrole.app.CAMERA_HERE"
         const val ACTION_CANCEL_REPORT = "net.trajectcontrole.app.CANCEL_REPORT"
-        const val EXTRA_SIMULATE_ZONE = "simulate_zone"
-        const val EXTRA_ENTRY_CAMERA = "entry_camera"
-        const val EXTRA_EXIT_CAMERA = "exit_camera"
         private const val CHANNEL_ID = "monitor"
         private const val NOTIFICATION_ID = 1
         private const val GPS_GAP_MILLIS = 30_000L
@@ -349,16 +313,6 @@ class TrackingService : Service() {
 
         fun start(context: Context) =
             ContextCompat.startForegroundService(context, Intent(context, TrackingService::class.java))
-
-        /** Runs a made-up drive through the zone (starts monitoring first if needed). */
-        fun simulate(context: Context, zoneId: String, entryCamera: Int = 0, exitCamera: Int = 1) =
-            ContextCompat.startForegroundService(
-                context,
-                Intent(context, TrackingService::class.java)
-                    .putExtra(EXTRA_SIMULATE_ZONE, zoneId)
-                    .putExtra(EXTRA_ENTRY_CAMERA, entryCamera)
-                    .putExtra(EXTRA_EXIT_CAMERA, exitCamera),
-            )
 
         /** One tap on "Camera here": starts monitoring first if needed. */
         fun cameraHere(context: Context) = ContextCompat.startForegroundService(

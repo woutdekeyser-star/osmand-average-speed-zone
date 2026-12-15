@@ -61,9 +61,14 @@
             </intent-filter>
         </activity>
 
-        <!-- Finishes and sends a zone report, with photos. -->
+        <!-- Manage zones: import, export, built-in list, add or change a zone. -->
         <activity
-            android:name=".ReportActivity"
+            android:name=".ManageZonesActivity"
+            android:exported="false" />
+
+        <!-- The edit zone screen: save a zone or a change locally, or send it as a report with photos. -->
+        <activity
+            android:name=".EditZoneActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

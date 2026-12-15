@@ -12,8 +12,6 @@ import android.os.RemoteException
 import android.util.Log
 import net.osmand.aidlapi.IOsmAndAidlInterface
 import net.osmand.aidlapi.map.ALatLon
-import net.osmand.aidlapi.map.ALocation
-import net.osmand.aidlapi.map.SetLocationParams
 import net.osmand.aidlapi.maplayer.AMapLayer
 import net.osmand.aidlapi.maplayer.AddMapLayerParams
 import net.osmand.aidlapi.maplayer.RemoveMapLayerParams
@@ -149,23 +147,6 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         }
     }
 
-    /**
-     * Moves OsmAnd's own position marker, so the map follows a simulated drive. OsmAnd only
-     * accepts this when the app has the System permission in OsmAnd's Plugins screen; without it
-     * the widgets still work, the map just does not move.
-     */
-    fun setOsmAndLocation(lat: Double, lon: Double, speedMps: Double, bearing: Double, timeMillis: Long) {
-        call { a ->
-            val loc = ALocation.builder()
-                .setLatitude(lat).setLongitude(lon).setTime(timeMillis)
-                .hasSpeed(true).setSpeed(speedMps.toFloat())
-                .hasBearing(true).setBearing(bearing.toFloat())
-                .hasAccuracy(true).setAccuracy(5f)
-                .build()
-            a.setLocation(SetLocationParams(loc, 5000L))
-        }
-    }
-
     /** Draws the start (S) and end (E) camera of every enabled zone on OsmAnd's map. */
     fun showZones(list: List<Zone>) {
         zones = list
@@ -203,6 +184,8 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
             // OsmAnd lists apps that use its API under Menu, Plugins, switched off until the user
             // turns them on; until then it refuses every call.
             refusedByOsmAnd = !accepted
+            // Remembered, so the app stops explaining how to add the widget once OsmAnd took it.
+            if (accepted) context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_ACCEPTED, true).apply()
             connectionInfo = (connectionInfo?.substringBefore(";") ?: "Connected") +
                 if (accepted) "; OsmAnd accepted the widget" else "; OsmAnd refused the widget"
         }
@@ -277,6 +260,12 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         var connectionInfo: String? = null
             private set
 
+        /** Whether OsmAnd ever accepted the arrow widget, i.e. this app is switched on in its Plugins list. */
+        fun widgetAccepted(context: Context): Boolean =
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ACCEPTED, false)
+
+        private const val PREFS = "osmand"
+        private const val KEY_ACCEPTED = "widget_accepted"
         private const val TAG = "OsmAndBridge"
         val OSMAND_PACKAGES = listOf("net.osmand.plus", "net.osmand", "net.osmand.dev")
         private const val GROUP_ID = "trajectcontrole"
