@@ -65,4 +65,6 @@ dependencies {
     // OsmAnd's AIDL client: IOsmAndAidlInterface and its parameter classes.
     implementation("net.osmand:android-aidl-lib:master-snapshot@aar")
     implementation("androidx.core:core-ktx:1.16.0")
+    // The zone map: OpenStreetMap tiles with scrolling and zooming (Apache 2.0).
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
 }

@@ -10,13 +10,10 @@ import android.os.Build
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
-import android.text.InputType
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
-import android.widget.CheckBox
-import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
@@ -41,6 +38,7 @@ class MainActivity : Activity() {
     private lateinit var draft: TextView
     private lateinit var pendingReports: TextView
     private lateinit var reports: ReportStore
+    private lateinit var editor: ZoneEditor
     private lateinit var adapter: ArrayAdapter<String>
     private var zones: List<Zone> = emptyList()
 
@@ -48,6 +46,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         store = ZoneStore(this)
         reports = ReportStore(this)
+        editor = ZoneEditor(this, store) { refresh() }
         setContentView(buildLayout())
         handleShare(intent)
     }
@@ -121,6 +120,11 @@ class MainActivity : Activity() {
             text = "Report a new zone or a change"
             setOnClickListener { showReportMenu() }
         }
+        // The map only opens on request, so no map tiles are downloaded until the user asks for them.
+        val mapButton = Button(this).apply {
+            text = "Show map"
+            setOnClickListener { MapActivity.open(this@MainActivity) }
+        }
         adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, mutableListOf())
         val list = ListView(this).apply {
             adapter = this@MainActivity.adapter
@@ -139,6 +143,7 @@ class MainActivity : Activity() {
         root.addView(buttons)
         root.addView(communityButton)
         root.addView(reportButton)
+        root.addView(mapButton)
         root.addView(TextView(this).apply {
             text = "Zones (tap to edit, long-press to simulate a drive or report a change)"
             setPadding(0, pad, 0, pad / 4)
@@ -405,102 +410,17 @@ class MainActivity : Activity() {
         end: GeoPoint? = null,
         extra: List<GeoPoint> = emptyList(),
     ) {
-        val pad = (16 * resources.displayMetrics.density).toInt()
-        fun field(hint: String, value: String, type: Int = InputType.TYPE_CLASS_TEXT) = EditText(this).apply {
-            this.hint = hint
-            setText(value)
-            inputType = type
-        }
-        fun pt(p: GeoPoint?) = p?.let { "${it.lat}, ${it.lon}" } ?: ""
-        val decimal = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
-
-        val name = field("Name, e.g. E40 Aalter", existing?.name ?: "")
-        val startField = field("Start camera (camera 1): lat, lon or a link", pt(existing?.start ?: start))
-        val endField = field("End camera (camera 2): lat, lon or a link", pt(existing?.end ?: end))
-        val extraField = field(
-            "Village zone only: more cameras, one lat, lon per line. Then you can enter and leave by any camera.",
-            (existing?.extraCameras ?: extra).joinToString("\n") { pt(it) },
-            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE,
-        ).apply { minLines = 2 }
-        val limit = field("Limit (km/h)", existing?.maxSpeedKmh?.toInt()?.toString() ?: "", InputType.TYPE_CLASS_NUMBER)
-        val length = field("Official length in metres (optional)", existing?.lengthMeters?.toInt()?.toString() ?: "", decimal)
-        val enabled = CheckBox(this).apply {
-            text = "Enabled"
-            isChecked = existing?.enabled ?: true
-        }
-        val bothWays = CheckBox(this).apply {
-            text = "Both directions (also counts from end to start)"
-            isChecked = existing?.bidirectional ?: false
-        }
-        val form = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(pad, pad / 2, pad, 0)
-            listOf(name, startField, endField, extraField, limit, length, bothWays, enabled).forEach { addView(it) }
-        }
-
-        val dialog = AlertDialog.Builder(this)
-            .setTitle(if (existing == null) "New zone" else "Edit zone")
-            .setView(form)
-            .setPositiveButton("Save", null)
-            .setNegativeButton("Cancel", null)
-            .apply {
-                if (existing != null) {
-                    setNeutralButton("Delete") { _, _ ->
-                        store.delete(existing.id)
-                        refresh()
-                    }
-                }
-            }
-            .create()
-        dialog.setOnShowListener {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val s = SharedLocation.parse(startField.text.toString())
-                val e = SharedLocation.parse(endField.text.toString())
-                val extraLines = extraField.text.lines().filter { it.isNotBlank() }
-                val extraPoints = extraLines.map { SharedLocation.parse(it) }
-                val kmh = limit.text.toString().toDoubleOrNull()
-                val len = length.text.toString().replace(',', '.').toDoubleOrNull()
-                val error = when {
-                    name.text.isBlank() -> "Give the zone a name."
-                    s == null -> "Start: enter latitude, longitude (e.g. 51.0543, 3.7251)."
-                    e == null -> "End: enter latitude, longitude (e.g. 51.0612, 3.7480)."
-                    extraPoints.any { it == null } ->
-                        "More cameras: line ${extraPoints.indexOf(null) + 1} is not a lat, lon pair."
-                    kmh == null || kmh <= 0 -> "Enter the speed limit in km/h."
-                    else -> null
-                }
-                if (error != null) {
-                    toast(error)
-                    return@setOnClickListener
-                }
-                try {
-                    store.upsert(
-                        Zone(
-                            id = existing?.id ?: store.newId(),
-                            name = name.text.toString().trim(),
-                            start = s!!,
-                            end = e!!,
-                            maxSpeedKmh = kmh!!,
-                            lengthMeters = len?.takeIf { it > 0 },
-                            enabled = enabled.isChecked,
-                            bidirectional = bothWays.isChecked,
-                            extraCameras = extraPoints.filterNotNull(),
-                        ),
-                    )
-                } catch (ex: IllegalArgumentException) {
-                    toast(ex.message ?: "Invalid zone")
-                    return@setOnClickListener
-                }
-                if (existing == null && (start != null || end != null || extra.isNotEmpty())) {
+        editor.show(
+            existing, start, end, extra,
+            onShowMap = { MapActivity.open(this, focusZoneId = it.id) },
+            onCreated = {
+                if (start != null || end != null || extra.isNotEmpty()) {
                     store.draftStart = null
                     store.draftEnd = null
                     store.draftExtra = emptyList()
                 }
-                dialog.dismiss()
-                refresh()
-            }
-        }
-        dialog.show()
+            },
+        )
     }
 
     // --- Points shared from OsmAnd ------------------------------------------------------------

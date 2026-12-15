@@ -84,6 +84,17 @@ if the key is lost, installed copies can't be updated any more, only uninstalled
 6. Navigate in OsmAnd as usual. The arrow appears only inside a zone and hides outside it. The
    app's notification shows the same and has a Stop button.
 
+### Zone map
+
+**Show map** on the main screen opens all zones on an OpenStreetMap map (osmdroid): drag to move,
+pinch or use the + and − buttons to zoom. Section zones are lines from start to end camera, village
+zones a ring through their cameras. Orange dashed lines are estimates, grey ones are switched off.
+Tap a zone to open its details. The details of a zone also have a **Show map** button, which opens
+the map zoomed in on that zone. The map is view only: zones are added and changed in the details.
+
+The map downloads tiles from openstreetmap.org only once it is opened, and keeps them in the app's
+cache, so areas seen before show without mobile data.
+
 ### Reporting zones
 
 **Report a new zone or a change** sends what you found to the community list (see
