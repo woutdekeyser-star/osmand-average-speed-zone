@@ -20,6 +20,7 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
+import net.trajectcontrole.engine.BuiltinZones
 import net.trajectcontrole.engine.GeoPoint
 import net.trajectcontrole.engine.SharedLocation
 import net.trajectcontrole.engine.Zone
@@ -89,9 +90,12 @@ class MainActivity : Activity() {
         }
         val buttons = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
+            // Keep all buttons the same height and top-aligned, whatever their label.
+            isBaselineAligned = false
             addView(button("Add zone") { editZone(null) })
             addView(button("Import") { pickImport() })
             addView(button("Export") { pickExport() })
+            addView(button("Built-in") { confirmRestoreBuiltin() })
         }
         val community = Community(this, store) { refresh() }
         val communityButton = Button(this).apply {
@@ -127,13 +131,14 @@ class MainActivity : Activity() {
     private fun button(label: String, onClick: () -> Unit) = Button(this).apply {
         text = label
         setOnClickListener { onClick() }
+        maxLines = 1
+        ellipsize = android.text.TextUtils.TruncateAt.END
         layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
     }
 
     private fun refresh() {
         zones = store.load()
-        adapter.clear()
-        adapter.addAll(zones.map { z ->
+        val labels = zones.map { z ->
             val both = when {
                 z.isArea -> ", village zone, ${z.cameras.size} cameras"
                 z.bidirectional -> ", both directions"
@@ -141,16 +146,24 @@ class MainActivity : Activity() {
             }
             val off = if (z.enabled) "" else "  (off)"
             "${z.name}: ${z.maxSpeedKmh.toInt()} km/h$both$off"
-        })
+        }
+        // refresh() also runs every 2 s for the status text: only touch the list when it changed,
+        // otherwise rebuilding it throws the user back to the top while scrolling.
+        if (labels != (0 until adapter.count).map { adapter.getItem(it) }) {
+            adapter.setNotifyOnChange(false)
+            adapter.clear()
+            adapter.addAll(labels)
+            adapter.notifyDataSetChanged()
+        }
         val osmand = OsmAndBridge(this, IconFactory(this)).osmandPackage
         status.text = when {
-            osmand == null -> "OsmAnd is not installed. Install OsmAnd to see the widgets on its map."
+            osmand == null -> "OsmAnd is not installed. Install OsmAnd to see the arrow on its map."
             TrackingService.isRunning && OsmAndBridge.refusedByOsmAnd ->
                 "OsmAnd is blocking this app. In OsmAnd, open Menu, Plugins, and switch on Trajectcontrole. " +
-                    "The widgets then appear under Menu, Configure screen."
+                    "The arrow widget then appears under Menu, Configure screen."
             TrackingService.isRunning ->
-                "Monitoring. In OsmAnd, open Menu, Configure screen, pick a panel (for example Right panel), " +
-                    "tap Add widget and choose the Trajectcontrole widgets."
+                "Monitoring. In OsmAnd, open Menu, Configure screen, Left panel, tap Add widget and " +
+                    "choose Trajectcontrole, Zone arrow. On Android Auto the arrow shows on the map at your position."
             else -> "Not monitoring."
         }
         if (TrackingService.isRunning) {
@@ -399,6 +412,21 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun confirmRestoreBuiltin() {
+        AlertDialog.Builder(this)
+            .setMessage(
+                "The app comes with the known trajectcontroles in Flanders (from OpenStreetMap and the " +
+                    "Agentschap Wegen en Verkeer list). Restore the built-in zones you deleted or edited? " +
+                    "Your own zones stay as they are."
+            )
+            .setPositiveButton("Restore") { _, _ ->
+                store.restoreBuiltin()
+                refresh()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
     // --- Import and export --------------------------------------------------------------------
 
     private fun pickImport() {
@@ -427,9 +455,14 @@ class MainActivity : Activity() {
                 REQ_IMPORT -> {
                     val text = contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
                     val result = ZoneCsv.parse(text)
-                    // Imported zones get fresh ids so they never overwrite existing ones.
-                    val imported = result.zones.map { it.copy(id = store.newId() + "-" + it.id) }
-                    store.save(store.load() + imported)
+                    // Imported zones get fresh ids so they never overwrite existing ones, except built-in
+                    // zones already in the list (an older export holds them too): those are skipped.
+                    val current = store.load()
+                    val have = current.map { it.id }.toSet()
+                    val imported = result.zones
+                        .filterNot { BuiltinZones.isBuiltin(it.id) && it.id in have }
+                        .map { if (BuiltinZones.isBuiltin(it.id)) it else it.copy(id = store.newId() + "-" + it.id) }
+                    store.save(current + imported)
                     val msg = "Imported ${imported.size} zones." +
                         if (result.errors.isEmpty()) "" else "\nSkipped:\n" + result.errors.take(5).joinToString("\n")
                     AlertDialog.Builder(this).setMessage(msg).setPositiveButton("OK", null).show()

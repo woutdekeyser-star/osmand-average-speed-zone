@@ -46,27 +46,30 @@ class DisplayTest {
     }
 
     @Test
-    fun `arrow pop-up shows one decimal below 2 km per hour`() {
-        assertEquals("1,4", Display.deviationLabel(1.44))
+    fun `arrow shows one decimal comma below 1 km per hour`() {
+        assertEquals("0,9", Display.deviationLabel(0.94))
         assertEquals("0,3", Display.deviationLabel(-0.3))
+        assertEquals("0,0", Display.deviationLabel(0.0))
+        assertEquals("1", Display.deviationLabel(0.96))
+        assertEquals("1", Display.deviationLabel(1.4))
         assertEquals("6", Display.deviationLabel(-6.2))
         assertEquals("13", Display.deviationLabel(12.6))
-        val over = Display.of(status(Advice.SLOW_DOWN, 66.2))
-        assertEquals(true, over.overLimit)
-        assertEquals("2", over.deviationLabel)
-        assertEquals(null, Display.idle().overLimit)
     }
 
     @Test
-    fun `arrow colour follows the current speed, direction the average`() {
-        // Average below the limit (arrow down) while driving too fast now: red.
-        val under = Display.of(status(Advice.SPEED_UP, 70.0, avg = 61.0))
+    fun `colour and direction follow one comparison of average and limit`() {
+        // Average above the limit: red arrow down, whatever the current speed.
+        val over = Display.of(status(Advice.SLOW_DOWN, 66.2).copy(currentSpeedKmh = 50.0))
+        assertEquals(true, over.overLimit)
+        assertEquals(WidgetText("2", "km/h over"), over.arrow)
+        // Average below the limit: green arrow up, even when driving too fast right now.
+        val under = Display.of(status(Advice.SPEED_UP, 70.0, avg = 61.0).copy(currentSpeedKmh = 90.0))
         assertEquals(false, under.overLimit)
-        assertEquals(true, under.speedingNow)
-        // Average above the limit (arrow up) after slowing down below the limit: green.
-        val slowedDown = Display.of(status(Advice.SLOW_DOWN, 66.2).copy(currentSpeedKmh = 65.0))
-        assertEquals(true, slowedDown.overLimit)
-        assertEquals(false, slowedDown.speedingNow)
-        assertEquals(null, Display.idle().speedingNow)
+        assertEquals("km/h under", under.arrow.caption)
+        // 1 km/h over to 0.9 km/h over: still red and down, only the number changes.
+        val nearlyOk = Display.of(status(Advice.SLOW_DOWN, 69.0, avg = 70.9))
+        assertEquals(true, nearlyOk.overLimit)
+        assertEquals("0,9", nearlyOk.arrow.value)
+        assertEquals(null, Display.idle().overLimit)
     }
 }

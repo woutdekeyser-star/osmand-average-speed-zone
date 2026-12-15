@@ -168,15 +168,16 @@ class TrackingService : Service() {
         }
         if (state == null && tracker.activeZone == null) state = Display.idle()
         state?.let {
-            bridge.show(it)
+            bridge.show(it, fix.point)
             val over = it.overLimit
-            if (over == null) overlay.hide() else overlay.show(over, it.speedingNow ?: over, it.deviationLabel)
+            if (over == null) overlay.hide() else overlay.show(over, it.deviationLabel)
             val title = if (tracker.activeZone != null) {
-                "${tracker.activeZone?.name}: ${it.advice.value}  avg ${it.average.value} / ${it.limit.value}"
+                val glyph = if (it.overLimit == true) Display.ARROW_DOWN else Display.ARROW_UP
+                "${tracker.activeZone?.name}: $glyph ${it.arrow.value} ${it.arrow.caption}"
             } else {
                 summary ?: "No zone"
             }
-            notify(title, if (tracker.activeZone != null) it.deviation.value + " " + it.deviation.caption else null)
+            notify(title, if (tracker.activeZone != null) "Average ${it.average.value} km/h, limit ${it.limit.value}" else null)
         }
     }
 

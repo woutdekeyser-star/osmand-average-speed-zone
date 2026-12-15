@@ -16,16 +16,16 @@ data class DisplayState(
     /** Everything in one widget, for drivers who want to give up only one widget's space. */
     val summary: WidgetText,
     val adviceIcon: AdviceIcon,
-    /** For the arrow pop-up: true when the zone average is above the limit, null outside a zone. */
-    val overLimit: Boolean? = null,
     /**
-     * For the arrow pop-up's colour: true (red) while the current speed is above the limit, false
-     * (green) while at or below it, null outside a zone. The arrow's direction and number follow
-     * the zone average instead ([overLimit], [deviationLabel]).
+     * The arrow, in the OsmAnd widget and the pop-up alike. True when the measured zone average is
+     * above the limit (red arrow pointing down), false when at or below it (green arrow pointing
+     * up), null outside a zone. Colour and direction both follow this one comparison.
      */
-    val speedingNow: Boolean? = null,
-    /** For the arrow pop-up: how far the average is from the limit, without sign, e.g. "1,4" or "6". */
+    val overLimit: Boolean? = null,
+    /** How far the zone average is from the limit, without sign: "0,4" below 1 km/h, else "6". */
     val deviationLabel: String = "",
+    /** The single OsmAnd widget: the deviation, with "km/h over" or "km/h under" under it. */
+    val arrow: WidgetText = WidgetText("", ""),
 )
 
 enum class AdviceIcon { NONE, UP, HOLD, DOWN }
@@ -82,18 +82,23 @@ object Display {
             ),
             adviceIcon = icon,
             overLimit = s.deviationKmh > 0.0,
-            speedingNow = s.currentSpeedKmh > s.zone.maxSpeedKmh,
             deviationLabel = deviationLabel(s.deviationKmh),
+            arrow = WidgetText(
+                deviationLabel(s.deviationKmh),
+                if (s.deviationKmh > 0.0) "km/h over" else "km/h under",
+            ),
         )
     }
 
     /**
-     * The number inside the arrow pop-up: the distance between average and limit in km/h, with one
-     * decimal (decimal comma) below 2 km/h, where it matters most, and whole numbers above.
+     * The number in the arrow: the distance between zone average and limit in km/h, with one
+     * decimal (decimal comma) below 1 km/h and whole numbers from 1 km/h up.
      */
     fun deviationLabel(deviationKmh: Double): String {
         val a = abs(deviationKmh)
-        return if (a < 1.95) "%.1f".format(java.util.Locale.ROOT, a).replace('.', ',') else a.roundToInt().toString()
+        val oneDecimal = "%.1f".format(java.util.Locale.ROOT, a)
+        // Below 1 by the shown decimal: 0.96 would print as "1,0", so it gets the whole number "1".
+        return if (oneDecimal.toDouble() < 1.0) oneDecimal.replace('.', ',') else a.roundToInt().toString()
     }
 
     /** Summary after leaving a zone, shown until the next fix outside any zone clears it. */

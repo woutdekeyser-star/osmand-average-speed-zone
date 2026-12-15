@@ -67,4 +67,11 @@ class ZoneCsvTest {
         val r = ZoneCsv.parse("A,51,4,51.1,4.1,70,,true,x\nB,51,4,51.1,4.1,70,,true,x")
         assertEquals(2, r.zones.map { it.id }.toSet().size)
     }
+
+    @Test
+    fun headerAfterCommentLinesIsSkipped() {
+        val result = ZoneCsv.parse("# a comment\n\n${ZoneCsv.HEADER}\nA,51.0,4.0,51.01,4.0,70\n")
+        assertEquals(emptyList(), result.errors)
+        assertEquals(1, result.zones.size)
+    }
 }

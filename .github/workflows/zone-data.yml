@@ -1,0 +1,56 @@
+name: Rebuild built-in zones
+
+# Run by hand (Actions tab, "Rebuild built-in zones", Run workflow) to refresh
+# app/src/main/assets/builtin-zones.csv from the latest OpenStreetMap and AWV data.
+# The result is uploaded as an artifact; review it and commit it.
+on:
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Fetch sources
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          mkdir -p data/raw
+          # OpenStreetMap extract for Belgium (ODbL).
+          curl -sfL -m 1200 https://download.geofabrik.de/europe/belgium-latest.osm.pbf -o /tmp/be.pbf
+          osmium tags-filter /tmp/be.pbf r/enforcement -o /tmp/enf.pbf
+          osmium cat /tmp/enf.pbf -o data/raw/osm-enforcement-be.osm
+          osmium tags-filter -R /tmp/be.pbf n/man_made=surveillance n/highway=speed_camera n/enforcement -o data/raw/osm-surveillance-be.osm
+          osmium tags-filter /tmp/be.pbf r/ISO3166-2=BE-VLG,BE-BRU,BE-WAL -o /tmp/regions.pbf
+          osmium export /tmp/regions.pbf -f geojson --geometry-types=polygon -o /tmp/regions-all.geojson
+          osmium tags-filter /tmp/be.pbf w/highway=motorway,trunk,primary,secondary,tertiary -o /tmp/roads.pbf
+          osmium export /tmp/roads.pbf -f geojsonseq -a id --geometry-types=linestring -o /tmp/roads.geojsonseq
+          python3 - <<'PY'
+          import gzip, json
+          d = json.load(open('/tmp/regions-all.geojson'))
+          keep = [f for f in d['features'] if f['properties'].get('ISO3166-2') in ('BE-VLG', 'BE-BRU', 'BE-WAL')]
+          json.dump({'type': 'FeatureCollection', 'features': keep}, open('data/raw/regions.geojson', 'w'))
+          with gzip.open('data/raw/roads-be.jsonl.gz', 'wt') as out:
+              for line in open('/tmp/roads.geojsonseq'):
+                  line = line.strip().lstrip('\x1e')
+                  if not line:
+                      continue
+                  f = json.loads(line); p = f['properties']
+                  out.write(json.dumps({'id': p.get('@id'), 'ref': p.get('ref'), 'hw': p.get('highway'), 'ms': p.get('maxspeed'), 'name': p.get('name'),
+                                        'ow': p.get('oneway'), 'c': [[round(x, 6), round(y, 6)] for x, y in f['geometry']['coordinates']]}) + '\n')
+          PY
+          # AWV list of trajectcontroles: the Datawrapper map embedded on wegenenverkeer.be.
+          dw=$(curl -sfL https://wegenenverkeer.be/controles/snelheidscontroles/trajectcontroles | grep -o 'https://datawrapper.dwcdn.net/[A-Za-z0-9]*/[0-9]*/' | head -1)
+          echo "AWV map: $dw"
+          curl -sfL "${dw}dataset.csv" -o data/raw/awv-trajectcontroles.csv
+
+      - name: Build zone list
+        run: python3 tools/zones/build_flanders_zones.py data/raw app/src/main/assets/builtin-zones.csv tools/zones/awv-missing-in-osm.csv | tee report.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: builtin-zones
+          path: |
+            app/src/main/assets/builtin-zones.csv
+            tools/zones/awv-missing-in-osm.csv
+            report.txt

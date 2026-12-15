@@ -18,6 +18,7 @@ import net.osmand.aidlapi.maplayer.AMapLayer
 import net.osmand.aidlapi.maplayer.AddMapLayerParams
 import net.osmand.aidlapi.maplayer.RemoveMapLayerParams
 import net.osmand.aidlapi.maplayer.point.AMapPoint
+import net.osmand.aidlapi.maplayer.point.UpdateMapPointParams
 import net.osmand.aidlapi.mapwidget.AMapWidget
 import net.osmand.aidlapi.mapwidget.AWidgetGroup
 import net.osmand.aidlapi.mapwidget.AddMapWidgetParams
@@ -25,22 +26,28 @@ import net.osmand.aidlapi.mapwidget.AddWidgetGroupParams
 import net.osmand.aidlapi.mapwidget.RemoveMapWidgetParams
 import net.osmand.aidlapi.mapwidget.RemoveWidgetGroupParams
 import net.osmand.aidlapi.mapwidget.UpdateMapWidgetParams
-import net.trajectcontrole.engine.AdviceIcon
 import net.trajectcontrole.engine.DisplayState
+import net.trajectcontrole.engine.GeoPoint
 import net.trajectcontrole.engine.WidgetText
 import net.trajectcontrole.engine.Zone
 
 /**
- * Connection to OsmAnd's AIDL service. Adds a widget group with five widgets to OsmAnd's map
- * screen and draws the zone cameras as points on the map. OsmAnd's own navigation is untouched.
+ * Connection to OsmAnd's AIDL service (this app shows up in OsmAnd as a plugin under Menu, Plugins).
  *
- * The widgets appear in OsmAnd under Menu, Configure screen, where the user can place them.
+ * - One compact arrow widget, meant for OsmAnd's left panel (Configure screen, Left panel, Add widget).
+ * - The same arrow as a marker on the map at the car's position. OsmAnd draws map layers on the
+ *   Android Auto screen too, where it shows no panel widgets.
+ * - The zone cameras as points on the map.
+ *
+ * OsmAnd's own navigation is untouched.
  */
 class OsmAndBridge(private val context: Context, private val icons: IconFactory) {
     private var api: IOsmAndAidlInterface? = null
     private var bound = false
     private var zones: List<Zone> = emptyList()
     private var lastState: DisplayState? = null
+    private var lastPosition: GeoPoint? = null
+    private var markerShown = false
 
     /** The OsmAnd package found on the device, or null when none is installed. */
     val osmandPackage: String? = OSMAND_PACKAGES.firstOrNull { isInstalled(it) }
@@ -53,9 +60,10 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
             Log.i(TAG, "connected to $name")
             connectionInfo = "Connected to ${name.packageName}"
             // OsmAnd may have restarted: (re)create everything.
+            markerShown = false
             addWidgets()
             showZones(zones)
-            lastState?.let { show(it) }
+            lastState?.let { show(it, lastPosition) }
         }
 
         override fun onServiceDisconnected(name: ComponentName) {
@@ -78,9 +86,10 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
 
     fun disconnect() {
         call { a ->
-            WIDGETS.forEach { a.removeMapWidget(RemoveMapWidgetParams(it.id)) }
+            a.removeMapWidget(RemoveMapWidgetParams(ARROW_ID))
             a.removeWidgetGroup(RemoveWidgetGroupParams(GROUP_ID))
             a.removeMapLayer(RemoveMapLayerParams(LAYER_ID))
+            a.removeMapLayer(RemoveMapLayerParams(MARKER_LAYER_ID))
         }
         if (bound) context.unbindService(connection)
         bound = false
@@ -89,18 +98,45 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         connectionInfo = null
     }
 
-    /** Pushes new widget texts. Called once per GPS fix. */
-    fun show(state: DisplayState) {
+    /** Pushes the arrow to the widget and the map marker. Called once per GPS fix. */
+    fun show(state: DisplayState, position: GeoPoint? = null) {
         lastState = state
+        if (position != null) lastPosition = position
         call { a ->
-            var missing = false
-            for (w in WIDGETS) {
-                val widget = buildWidget(w, w.text(state), if (w.id in ADVICE_ICON_IDS) state.adviceIcon else null)
-                if (!a.updateMapWidget(UpdateMapWidgetParams(widget))) missing = true
+            // OsmAnd does not know our widget: it restarted, or the user only just switched this
+            // app on in OsmAnd's Plugins screen. Register the group and widget again.
+            if (!a.updateMapWidget(UpdateMapWidgetParams(buildWidget(state)))) addWidgets()
+        }
+        showMarker(state, position)
+    }
+
+    /**
+     * The arrow as a picture on the map at the car's position, visible on the phone and on
+     * Android Auto. Removed outside a zone.
+     */
+    private fun showMarker(state: DisplayState, position: GeoPoint?) {
+        val over = state.overLimit
+        call { a ->
+            if (over == null || position == null) {
+                if (markerShown) a.removeMapLayer(RemoveMapLayerParams(MARKER_LAYER_ID))
+                markerShown = false
+                return@call
             }
-            // OsmAnd does not know our widgets: it restarted, or the user only just switched this
-            // app on in OsmAnd's Plugins screen. Register the group and widgets again.
-            if (missing) addWidgets()
+            val image = icons.arrowUri(over, state.deviationLabel)
+            val point = AMapPoint(
+                MARKER_ID, "", "Trajectcontrole", "${state.arrow.value} ${state.arrow.caption}", MARKER_LAYER_ID,
+                if (over) ArrowArt.RED else ArrowArt.GREEN, ALatLon(position.lat, position.lon), null,
+                mapOf(AMapPoint.POINT_IMAGE_URI_PARAM to image),
+            )
+            if (markerShown && a.updateMapPoint(UpdateMapPointParams(MARKER_LAYER_ID, point, false))) return@call
+            val layer = AMapLayer(MARKER_LAYER_ID, "Trajectcontrole arrow", 6.5f, listOf(point))
+            layer.setImagePoints(true)
+            // Always the big picture marker, at every zoom level.
+            layer.setCirclePointZoomBounds(0, 0)
+            layer.setSmallPointZoomBounds(0, 0)
+            layer.setBigPointZoomBounds(1, 22)
+            a.removeMapLayer(RemoveMapLayerParams(MARKER_LAYER_ID))
+            markerShown = a.addMapLayer(AddMapLayerParams(layer))
         }
     }
 
@@ -148,36 +184,35 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
 
     private fun addWidgets() {
         call { a ->
-            val group = AWidgetGroup(GROUP_ID, "Trajectcontrole", "Average speed zone monitor")
+            val group = AWidgetGroup(GROUP_ID, "Trajectcontrole", "Average speed zone arrow")
             group.setIconNames("widget_speed_day", "widget_speed_night")
             a.addWidgetGroup(AddWidgetGroupParams(group))
-            val current = lastState
-            var accepted = true
-            for (w in WIDGETS) {
-                val text = current?.let { w.text(it) } ?: WidgetText("", "")
-                val icon = if (w.id in ADVICE_ICON_IDS) current?.adviceIcon ?: AdviceIcon.NONE else null
-                if (!a.addMapWidget(AddMapWidgetParams(buildWidget(w, text, icon)))) accepted = false
-            }
+            // Earlier versions had six widgets; take them off the screen.
+            LEGACY_WIDGET_IDS.forEach { a.removeMapWidget(RemoveMapWidgetParams(it)) }
+            val accepted = a.addMapWidget(AddMapWidgetParams(buildWidget(lastState)))
             // OsmAnd lists apps that use its API under Menu, Plugins, switched off until the user
             // turns them on; until then it refuses every call.
             refusedByOsmAnd = !accepted
             connectionInfo = (connectionInfo?.substringBefore(";") ?: "Connected") +
-                if (accepted) "; OsmAnd accepted the widgets" else "; OsmAnd refused the widgets"
+                if (accepted) "; OsmAnd accepted the widget" else "; OsmAnd refused the widget"
         }
     }
 
-    private fun buildWidget(w: WidgetDef, text: WidgetText, advice: AdviceIcon?): AMapWidget {
+    /**
+     * The left-panel widget: the arrow as its icon, the deviation as its value and "km/h over" or
+     * "km/h under" below it. Outside a zone the text is empty, so OsmAnd hides the widget.
+     */
+    private fun buildWidget(state: DisplayState?): AMapWidget {
+        val text = state?.arrow ?: WidgetText("", "")
         val widget = AMapWidget(
-            w.id, "ic_action_speed", w.title, "widget_speed_day", "widget_speed_night",
-            text.value, text.caption, w.order, openAppIntent(),
+            ARROW_ID, "ic_action_speed", "Zone arrow (average vs limit)", "widget_speed_day", "widget_speed_night",
+            text.value, text.caption, 900, openAppIntent(),
         )
         widget.setGroupId(GROUP_ID)
-        val uri = when (w.id) {
-            LIMIT_ID -> icons.limitIconUri()
-            ADVICE_ID, SUMMARY_ID -> icons.adviceIconUri(advice ?: AdviceIcon.NONE)
-            else -> null
-        }
-        if (uri != null) widget.setIconUris(uri, uri, uri)
+        widget.setRightPanelByDefault(false)
+        val over = state?.overLimit
+        val uri = icons.arrowUri(over ?: false, state?.deviationLabel ?: "")
+        widget.setIconUris(uri, uri, uri)
         return widget
     }
 
@@ -202,8 +237,6 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         false
     }
 
-    private class WidgetDef(val id: String, val title: String, val order: Int, val text: (DisplayState) -> WidgetText)
-
     companion object {
         /** True while OsmAnd refuses our widgets, usually because this app is switched off in its Plugins list. */
         @Volatile
@@ -219,18 +252,9 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         val OSMAND_PACKAGES = listOf("net.osmand.plus", "net.osmand", "net.osmand.dev")
         private const val GROUP_ID = "trajectcontrole"
         private const val LAYER_ID = "trajectcontrole_zones"
-        private const val LIMIT_ID = "tc_limit"
-        private const val ADVICE_ID = "tc_advice"
-        private const val SUMMARY_ID = "tc_summary"
-        private val ADVICE_ICON_IDS = setOf(ADVICE_ID, SUMMARY_ID)
-
-        private val WIDGETS = listOf(
-            WidgetDef(LIMIT_ID, "Zone limit", 900) { it.limit },
-            WidgetDef("tc_current", "Current speed", 901) { it.current },
-            WidgetDef("tc_average", "Zone average", 902) { it.average },
-            WidgetDef(ADVICE_ID, "Speed advice", 903) { it.advice },
-            WidgetDef("tc_deviation", "Deviation from limit", 904) { it.deviation },
-            WidgetDef(SUMMARY_ID, "Zone summary (all in one)", 905) { it.summary },
-        )
+        private const val MARKER_LAYER_ID = "trajectcontrole_arrow"
+        private const val MARKER_ID = "tc_arrow_marker"
+        private const val ARROW_ID = "tc_arrow"
+        private val LEGACY_WIDGET_IDS = listOf("tc_limit", "tc_current", "tc_average", "tc_advice", "tc_deviation", "tc_summary")
     }
 }

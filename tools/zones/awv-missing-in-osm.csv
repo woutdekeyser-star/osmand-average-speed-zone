@@ -1,0 +1,144 @@
+WegNr,Richting,TC Lengte(km),Lat,Lon,Gemeente,Status
+A003,positief,7.8,50.86929286,4.495459672,Zaventem,Geïnstalleerd
+A010,negatief,7.5,51.075385,3.450114,Aalter,Geïnstalleerd
+A010,negatief,7.4,50.96470755,3.855611544,Wetteren,Geïnstalleerd
+A010,positief,8.1,50.96470755,3.855611544,Wetteren,Geïnstalleerd
+A011,positief,5.5,51.293996,3.25111,Brugge,Geïnstalleerd
+A011,negatief,4.5,51.26713,3.200725,Brugge,Geïnstalleerd
+A011,negatief,3,51.302085,3.271285,Knokke Heist,Geïnstalleerd
+A011,positief,3.7,51.307235,3.317553,Knokke Heist,Geïnstalleerd
+A012,negatief,3.4,50.94749124,4.31956953,Meise,Installatie bezig
+A012,positief,2.9,50.94475705,4.323216266,Meise,Installatie bezig
+A013,positief,1.4,51.2119242,4.4616172,Antwerpen,Geïnstalleerd
+A013,positief,5.4,51.2115029,4.5023064,Wommelgem,Geïnstalleerd
+A014,positief,2.1,51.04078,3.778497198,Gent,Geïnstalleerd
+A014,negatief,18,51.0862277,4.0195751,Lokeren,Geïnstalleerd
+A014,positief,10.05,50.85803069,3.403494091,Waregem,Geïnstalleerd
+A018,negatief,13.9,51.15852,2.935187,Gistel,Geïnstalleerd
+N003,beide,3,50.79288833,5.221259274,Sint-Truiden,Geïnstalleerd
+N005,positief,0.8,50.766708,4.382567,Sint-Genesius-Rode,Geïnstalleerd
+N008,beide,0.7,50.84227384,4.243808821,Dilbeek,Geïnstalleerd
+N008,beide,1.78,50.83639047,4.170699086,Lennik,Geïnstalleerd
+N008,beide,2.15,50.807231,3.177211,Wevelgem,Geïnstalleerd
+N009,beide,2.2,51.230399,3.038801,De Haan,Geïnstalleerd
+N009,beide,2.7,51.248253,3.126861,De Haan,Installatie bezig
+N009,beide,2.3,51.1086982,3.6154231,Lievegem,Geïnstalleerd
+N012,beide,3.7,51.306915,4.831993,Beerse,Geïnstalleerd
+N018,beide,2.85,51.1661161,5.177041,Balen,Geïnstalleerd
+N018,beide,1.3,51.2555522,5.1028408,Dessel,Geïnstalleerd
+N019,beide,2.5,51.1261069,4.9413384,Geel,Geïnstalleerd
+N019,beide,3.3,51.0576726,4.8869095,Herselt,Geïnstalleerd
+N019,beide,2.8,51.256154,4.962067,Turnhout,Geïnstalleerd
+N019,beide,3.32,51.30966998,4.948832383,Turnhout,Geïnstalleerd
+N028,beide,,50.80588472,4.056964053,Ninove,Geïnstalleerd
+N029,beide,2.5,50.928605,4.986826,Bekkevoort,Geïnstalleerd
+N029,beide,3.341,51.03729254,5.168031009,Beringen,Geïnstalleerd
+N029,beide,1.7,50.865848,4.957652,Kortenaken,Geïnstalleerd
+N029,beide,0.95,50.7851006,4.9242345,Tienen,Geïnstalleerd
+N032,beide,4.5,51.0766107,3.1109207,Torhout,Installatie bezig
+N035,beide,4.17,51.07358,2.786547,Diksmuide,Geïnstalleerd
+N035,beide,1.3,51.02739109,2.893359742,Diksmuide,Geïnstalleerd
+N035,beide,4.65,51.06853321,2.793344049,Diksmuide,Geïnstalleerd
+N035,beide,1.9,51.006797,3.178217,Koolskamp,Geïnstalleerd
+N036,beide,0.8,50.83417134,3.407356243,Anzegem,Geïnstalleerd
+N038,beide,4.8,50.8517414,2.8173314,Ieper,Geïnstalleerd
+N045,beide,4.4,50.8755489,4.0305914,Denderleeuw,Geïnstalleerd
+N046,beide,1.5,50.8845438,3.6851576,Oudenaarde,Geïnstalleerd
+N046,beide,4.5,50.8355055,3.6091598,Oudenaarde,Geïnstalleerd
+N048,beide,,50.98068105,3.873577764,Brakel,Geïnstalleerd
+N050,beide,2.1,50.781313,3.301048,Kortrijk,Geïnstalleerd
+N050,beide,,51.17605697,3.233354538,Oostkamp,Installatie bezig
+N069,beide,4,50.7649906,5.4291698,Tongeren,Geïnstalleerd
+N073,beide,0.85,51.12655716,5.38270493,Hechtel-Eksel,Geïnstalleerd
+N076,beide,4.4,51.1341428,5.5857407,Bree,Geïnstalleerd
+N076,beide,1.6,51.0845647,5.5269991,Meeuwen-Gruitrode,Geïnstalleerd
+N077,beide,3.55,50.89759201,5.645201135,Lanaken,Geïnstalleerd
+N078,beide,2.05,51.1209009,5.8009561,Kinrooi,Geïnstalleerd
+N115,beide,3.4,51.316968,4.586739,Brecht,Geïnstalleerd
+N117,beide,4,51.4252785,4.4864138,Essen,Geïnstalleerd
+N118,beide,0.6,51.20832996,5.038993614,Ravels,Geïnstalleerd
+N118,beide,2.57,51.23912102,5.069240126,Retie,Geïnstalleerd
+N124,beide,3.3,51.336297,4.912593,Merksplas,Geïnstalleerd
+N127,beide,1.2,50.998652,5.031544,Diest,Geïnstalleerd
+N127,beide,0.5,51.064906,4.9907913,Laakdal,Geïnstalleerd
+N133,beide,3,51.41539726,4.526558446,Kalmthout,Geïnstalleerd
+N139,beide,1,51.317567,5.067375,Arendonk,Geïnstalleerd
+N139,beide,1.7,51.32976183,5.095208033,Arendonk,Geïnstalleerd
+N141,beide,1.3,51.10508433,5.183365141,Leopoldsburg,Geïnstalleerd
+N152,beide,7.28,51.0898095,4.8689681,Westerlo,Geïnstalleerd
+N229,beide,2.59,50.96626176,4.693957972,Rotselaar,Geïnstalleerd
+N258,beide,2.4,50.975962,4.9298231,Scherpenheuvel-Zichem,Geïnstalleerd
+N308,beide,4.3,50.8585379,2.7001847,Poperinge,Geïnstalleerd
+N309,beide,,51.15506061,3.18797623,Zedelgem,Installatie bezig
+N313,beide,3.55,50.9350784,3.0177475,Staden,Geïnstalleerd
+N313,beide,0.9,50.9359965,3.0191222,Staden,Geïnstalleerd
+N327,beide,2.33,50.9654061,3.3612455,Dentergem,Geïnstalleerd
+N331,beide,4.8,50.8216249,2.8662616,Ieper,Geïnstalleerd
+N336,beide,4,50.7678609,2.930138,Heuvelland,Geïnstalleerd
+N363,beide,5.74,51.0599059,2.8962862,Diksmuide,Geïnstalleerd
+N363,beide,,51.07986912,3.022258717,Ichtegem,Installatie bezig
+N367,beide,,51.138839,2.924635,Gistel,Installatie bezig
+N367,beide,1,51.164425,3.013768,Oudenburg,Geïnstalleerd
+N368,beide,,51.127116,3.299772,Oostkamp Beernem,Installatie bezig
+N368,beide,1.3,51.167914,3.013478,Oudenburg,Geïnstalleerd
+N368,beide,3.3,51.1210785,3.1035076,Zedelgem,Geïnstalleerd
+N369,beide,4.11,50.991332,2.870267,Diksmuide,Geïnstalleerd
+N369,beide,1.6,51.00653779,2.8698943,Diksmuide,Geïnstalleerd
+N376,beide,1.4,51.2236318,3.2271585,Brugge,Geïnstalleerd
+N382,beide,1.2,50.82498068,3.49135697,Anzegem,Geïnstalleerd
+N382,beide,0.55,50.81203807,3.493984136,Anzegem,Geïnstalleerd
+N399,beide,,50.95666754,3.289584984,Meulebeke,Installatie bezig
+N403,beide,1.65,51.16826637,4.131785978,Sint-Niklaas,Geïnstalleerd
+N405,beide,2.3,50.8688743,4.0565652,Ninove,Geïnstalleerd
+N415,beide,6.5,50.8140312,3.7356168,Brakel,Geïnstalleerd
+N419,beide,1.4,51.215226,4.3097715,Zwijndrecht,Geïnstalleerd
+N434,beide,4.55,51.20445687,3.572238915,Eeklo,Geïnstalleerd
+N437,beide,,50.89204953,3.451097216,Waregem,Installatie bezig
+N444,beide,1.56,50.982745,3.745368,Merelbeke,Geïnstalleerd
+N445,beide,,51.04305745,3.879383054,Laarne,Geïnstalleerd
+N448,beide,,51.18119357,3.734667325,Evergem,Geïnstalleerd
+N449,beide,2.7,51.13920549,3.866651112,Lochristi,Geïnstalleerd
+N449,beide,1.6,51.1058813,3.868854051,Lochristi,Geïnstalleerd
+N453,beide,0.7,50.83339952,3.562980071,Wortegem-Petegem,Geïnstalleerd
+N456,beide,4.9,51.1442059,3.6738876,Evergem,Geïnstalleerd
+N456,beide,5.5,51.2249223,3.6187773,Kaprijke,Geïnstalleerd
+N458,beide,0.7,51.153132,3.73465,Evergem,Geïnstalleerd
+N459,beide,6.7,50.8977568,3.5319148,Kruisem,Geïnstalleerd
+N460,beide,3,50.90021368,4.004394293,Aalst,Geïnstalleerd
+N460,beide,1.45,50.811741,3.930648,Idegem,Geïnstalleerd
+N461,beide,,51.13533331,3.424752837,Aalter,Geïnstalleerd
+N493,beide,3.94,50.77499654,3.857176792,Geraardsbergen,Geïnstalleerd
+N495,beide,7.4,50.739406,3.9479483,Geraardsbergen,Geïnstalleerd
+N496,beide,,50.76787181,3.878915433,Geraardsbergen,Geïnstalleerd
+N627,beide,0.97,50.75622816,5.726031756,Voeren,Geïnstalleerd
+N712,beide,0.957,51.22368966,5.33708904,Lommel,Installatie bezig
+N715,beide,7.85,51.1298624,5.3663955,Hechtel-Eksel,Geïnstalleerd
+N716,beide,1.8,50.915581,5.1764707,Herk-De-Stad,Geïnstalleerd
+N719,beide,7.4,51.0692452,5.4210129,Peer,Geïnstalleerd
+N721,beide,3.9,51.1010208,5.6950731,Bree,Geïnstalleerd
+N722,beide,5.01,50.888772,5.28978,Alken,Geïnstalleerd
+N726,beide,2.75,50.9804573,5.4317084,Genk,Geïnstalleerd
+N729,beide,2.3,50.9660481,5.2736235,Hasselt,Geïnstalleerd
+N744,beide,2.2,50.95412967,5.557758676,Zutendaal,Installatie bezig
+N745,beide,2,50.8363595,5.5567614,Bilzen,Geïnstalleerd
+N746,beide,4.1,51.1682273,5.2778122,Lommel,Geïnstalleerd
+N747,beide,3.3,51.19096783,5.508342607,Bocholt,Installatie bezig
+N747,beide,0.5,51.152325,5.39048,Hechtel-Eksel,Geïnstalleerd
+N755,beide,1,50.706295,5.153,Gingelom,Geïnstalleerd
+N757,beide,5.1,51.112268,5.704176,Maaseik,Geïnstalleerd
+N765,beide,1.8,50.706295,5.153,Gingelom,Geïnstalleerd
+N775,beide,1.8,51.0462868,5.679837,Dilsen-Stokkem,Geïnstalleerd
+N789,beide,4.6,50.7386,5.21199,Gingelom,Geïnstalleerd
+R000,positief,2.85,50.906507,4.430933,Machelen,Geïnstalleerd
+R002,negatief,11.8,51.31651,4.344057,BERENDRECHT,Geïnstalleerd
+R002,positief,11.8,51.304682,4.308399,BERENDRECHT,Geïnstalleerd
+R002,negatief,1.9,51.270627,4.276976,Beveren,Geïnstalleerd
+R004,beide,3,51.15096309,3.74392976,Evergem,Geïnstalleerd
+R004,beide,0.5,51.2009587,3.805103,Zelzate,Geïnstalleerd
+R013,beide,0.74,51.3378477,4.9478169,Turnhout,Geïnstalleerd
+R013,positief,3.79,51.314058,4.954594,Turnhout,Geïnstalleerd
+R013,beide,3.05,51.3177783,4.9635505,Turnhout,Geïnstalleerd
+R013,beide,2.41,51.31522237,4.922479111,Turnhout,Geïnstalleerd
+R013,beide,8.91,51.333842,4.914019,Turnhout,Geïnstalleerd
+R025,beide,1.6,50.982173,4.811092,Aarschot,Geïnstalleerd
+R031,beide,1.1,51.21574092,2.892067653,Oostende,Geïnstalleerd

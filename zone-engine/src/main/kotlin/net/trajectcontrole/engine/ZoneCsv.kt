@@ -21,12 +21,16 @@ object ZoneCsv {
         val zones = mutableListOf<Zone>()
         val errors = mutableListOf<String>()
         val usedIds = mutableSetOf<String>()
+        var firstRow = true
         text.lineSequence().forEachIndexed { index, raw ->
             val line = raw.trim().removePrefix("﻿")
             if (line.isEmpty() || line.startsWith("#")) return@forEachIndexed
             val separator = if (';' in line) ';' else ','
             val f = splitLine(line, separator)
-            if (index == 0 && f.getOrNull(1)?.replace(',', '.')?.toDoubleOrNull() == null) return@forEachIndexed // header
+            // The header is the first line that is not blank or a comment.
+            val isHeader = firstRow && f.getOrNull(1)?.replace(',', '.')?.toDoubleOrNull() == null
+            firstRow = false
+            if (isHeader) return@forEachIndexed
             try {
                 require(f.size >= 6) { "expected at least 6 fields, found ${f.size}" }
                 fun num(i: Int, what: String) =
