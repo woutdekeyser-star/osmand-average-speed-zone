@@ -11,7 +11,11 @@ object CommunityZones {
     const val REPO = "woutdekeyser-star/osmandTrajectoryControl"
     const val LIST_URL = "https://raw.githubusercontent.com/$REPO/main/community/zones.json"
 
-    class ParseResult(val zones: List<Zone>, val errors: List<String>)
+    /**
+     * @property removed ids of zones whose cameras are gone (reported and approved), community
+     *   or built-in; the app deletes them from the user's list.
+     */
+    class ParseResult(val zones: List<Zone>, val errors: List<String>, val removed: Set<String> = emptySet())
 
     fun parse(json: String): ParseResult {
         val root = Json.parse(json) as? Map<*, *> ?: throw IllegalArgumentException("not a zone list")
@@ -40,27 +44,30 @@ object CommunityZones {
                 errors += "${z["id"] ?: "zone"}: ${e.message ?: e.javaClass.simpleName}"
             }
         }
-        return ParseResult(zones, errors)
+        val removed = (root["removed"] as? List<*> ?: emptyList<Any>()).mapNotNull { (it as? Map<*, *>)?.get("id") as? String }
+        return ParseResult(zones, errors, removed.toSet())
     }
 
-    class Merge(val zones: List<Zone>, val added: Int, val updated: Int)
+    class Merge(val zones: List<Zone>, val added: Int, val updated: Int, val removed: Int = 0)
 
     /**
      * Adds community zones the user doesn't have and updates the ones they have (same id) when
      * the community version differs. The user's own zones and their on/off switch are kept.
+     * Zones listed in [removed] are deleted.
      */
-    fun merge(local: List<Zone>, community: List<Zone>): Merge {
+    fun merge(local: List<Zone>, community: List<Zone>, removed: Set<String> = emptySet()): Merge {
         val byId = community.associateBy { it.id }
         var updated = 0
-        val merged = local.map { mine ->
+        val kept = local.filterNot { it.id in removed }
+        val merged = kept.map { mine ->
             val theirs = byId[mine.id] ?: return@map mine
             val next = theirs.copy(enabled = mine.enabled)
             if (next != mine) updated++
             next
         }
         val have = local.map { it.id }.toSet()
-        val added = community.filter { it.id !in have }
-        return Merge(merged + added, added.size, updated)
+        val added = community.filter { it.id !in have && it.id !in removed }
+        return Merge(merged + added, added.size, updated, local.size - kept.size)
     }
 
     /**

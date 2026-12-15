@@ -3,14 +3,13 @@ package net.trajectcontrole.app
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
 import java.net.HttpURLConnection
 import java.net.URL
 import kotlin.concurrent.thread
+import net.trajectcontrole.engine.BuiltinZones
 import net.trajectcontrole.engine.CommunityZones
 import net.trajectcontrole.engine.Zone
 
@@ -32,8 +31,8 @@ class Community(private val activity: Activity, private val store: ZoneStore, pr
             .setTitle("Community zones")
             .setMessage(
                 "Download adds zones shared by other drivers and checked by a moderator, and updates the ones " +
-                    "you already have. Your own zones are kept.\n\nSubmit sends one of your zones for review. " +
-                    "It opens a form on GitHub (a free account is needed).",
+                    "you already have. Your own zones are kept.\n\nSubmit sends one of your zones for review, " +
+                    "with photos you take in the app. It opens a form on GitHub (a free account is needed).",
             )
             .setPositiveButton("Download") { _, _ -> download() }
             .setNeutralButton("Submit a zone") { _, _ -> pickZoneToSubmit() }
@@ -60,12 +59,19 @@ class Community(private val activity: Activity, private val store: ZoneStore, pr
     }
 
     private fun apply(list: CommunityZones.ParseResult) {
-        val merge = CommunityZones.merge(store.load(), list.zones)
+        val merge = CommunityZones.merge(store.load(), list.zones, list.removed)
         store.save(merge.zones)
+        // Approved corrections of built-in zones stay when an app update ships the old version;
+        // built-in zones reported gone stay deleted.
+        store.markBuiltin(
+            customized = list.zones.map { it.id }.filter { BuiltinZones.isBuiltin(it) },
+            deleted = list.removed.filter { BuiltinZones.isBuiltin(it) },
+        )
         publishedIds = list.zones.map { it.id }.toSet()
         onChanged()
         val msg = buildString {
             append("${list.zones.size} zones in the community list: ${merge.added} new, ${merge.updated} updated.")
+            if (merge.removed > 0) append(" ${merge.removed} removed because their cameras are gone.")
             if (list.errors.isNotEmpty()) append("\n\nSkipped (needs a newer app?):\n" + list.errors.take(5).joinToString("\n"))
         }
         AlertDialog.Builder(activity).setMessage(msg).setPositiveButton("OK", null).show()
@@ -84,14 +90,14 @@ class Community(private val activity: Activity, private val store: ZoneStore, pr
             .show()
     }
 
-    private fun submit(zone: Zone) {
-        val url = CommunityZones.submissionUrl(zone, correctsPublished = zone.baseId in publishedIds)
-        try {
-            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-        } catch (e: Exception) {
-            toast("No browser found to open GitHub.")
-        }
-    }
+    /** Opens the report screen, where photos can be added before GitHub opens. */
+    private fun submit(zone: Zone) = ReportActivity.open(activity, zoneId = zone.baseId)
 
     private fun toast(msg: String) = Toast.makeText(activity, msg, Toast.LENGTH_LONG).show()
+
+    companion object {
+        /** Whether [id] came from the community list, so a report about it is a correction. */
+        fun isPublished(context: Context, id: String): Boolean =
+            id in context.getSharedPreferences("community", Context.MODE_PRIVATE).getStringSet("ids", emptySet())!!
+    }
 }

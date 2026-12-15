@@ -7,6 +7,7 @@
 
 Standard library only, so the workflows need no setup step.
 """
+import csv
 import datetime
 import json
 import math
@@ -16,10 +17,13 @@ import sys
 from pathlib import Path
 
 ZONES_FILE = Path(__file__).resolve().parent / "zones.json"
+BUILTIN_CSV = Path(__file__).resolve().parent.parent / "app" / "src" / "main" / "assets" / "builtin-zones.csv"
+BUILTIN_PREFIXES = ("osm-", "awv-", "man-")
 NEARBY_METRES = 150
 
 # Labels as they appear in the issue form (.github/ISSUE_TEMPLATE/zone.yml).
 FIELDS = {
+    "Report type": "report",
     "Zone id": "zone_id",
     "Name": "name",
     "Speed limit (km/h)": "maxspeed",
@@ -27,6 +31,8 @@ FIELDS = {
     "Official length (metres)": "length_m",
     "Both directions": "bidirectional",
     "Source or notes": "notes",
+    "App evidence": "evidence",
+    "Photos": "photos",
 }
 
 
@@ -72,11 +78,20 @@ def parse_cameras(text):
     return cams
 
 
+def builtin_zones():
+    """The zones shipped in the app, {id: name}, so reports can correct or remove them."""
+    if not BUILTIN_CSV.exists():
+        return {}
+    with BUILTIN_CSV.open(encoding="utf-8") as f:
+        return {row["id"]: row["name"] for row in csv.DictReader(f) if row.get("id")}
+
+
 def validate_zone(z):
     if not z.get("id") or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{1,79}", z["id"]):
         raise Invalid(f"bad id `{z.get('id')}`")
-    if not z["id"].startswith("c-"):
-        # osm- and awv- are the app's built-in zones; community ids stay apart from them.
+    if not z["id"].startswith("c-") and not z["id"].startswith(BUILTIN_PREFIXES):
+        # New community zones get a c- id; a correction of a built-in zone keeps the built-in id,
+        # so the app replaces the shipped version.
         raise Invalid(f"community zone ids start with `c-`, not `{z['id']}`")
     if not z.get("name", "").strip():
         raise Invalid("name is empty")
@@ -128,6 +143,34 @@ def parse_bool(text):
     return t.startswith("- [x]") or t in ("true", "yes", "ja", "1")
 
 
+def report_kind(f):
+    """`new`, `correction` or `removed`, from the Report type field (the app fills it in)."""
+    t = f.get("report", "").strip().lower()
+    if "remov" in t or "gone" in t:
+        return "removed"
+    if f.get("zone_id", "").strip() or "correct" in t:
+        return "correction"
+    return "new"
+
+
+def known_target(zone_id, registry):
+    """The name of the published or built-in zone with this id, or None."""
+    for z in registry["zones"]:
+        if z["id"] == zone_id:
+            return z["name"]
+    return builtin_zones().get(zone_id)
+
+
+def removal_from_fields(f, registry):
+    zone_id = f.get("zone_id", "").strip().lower()
+    if not zone_id:
+        raise Invalid("a removal needs the id of the zone that is gone")
+    name = known_target(zone_id, registry)
+    if name is None:
+        raise Invalid(f"there is no published or built-in zone with id `{zone_id}`")
+    return {"id": zone_id, "name": name}
+
+
 def zone_from_fields(f, registry):
     if not f.get("name"):
         raise Invalid("name is missing")
@@ -137,8 +180,8 @@ def zone_from_fields(f, registry):
         raise Invalid("cameras are missing")
     zone_id = f.get("zone_id", "").strip().lower()
     existing = {z["id"] for z in registry["zones"]}
-    if zone_id and zone_id not in existing:
-        raise Invalid(f"there is no published zone with id `{zone_id}`; leave the id empty for a new zone")
+    if zone_id and known_target(zone_id, registry) is None:
+        raise Invalid(f"there is no published or built-in zone with id `{zone_id}`; leave the id empty for a new zone")
     if not zone_id:
         base = "c-" + slug(f["name"])
         zone_id, n = base, 2
@@ -196,15 +239,51 @@ def describe(z):
     return "\n".join(lines)
 
 
+def photo_count(f):
+    """Images attached in the Photos box (GitHub turns each into a link or an <img> tag)."""
+    return len(re.findall(r"!\[[^\]]*\]\(|<img\s", f.get("photos", "")))
+
+
+def evidence_notes(f):
+    """Lines for the moderator about the photos the app recorded and the ones attached."""
+    lines = []
+    ev = f.get("evidence", "")
+    taken = len(re.findall(r"^Photo ", ev, flags=re.M))
+    attached = photo_count(f)
+    if ev:
+        lines.append(f"📷 The app recorded {taken} photo(s); {attached} attached.")
+        if "⚠️" in ev:
+            lines.append("⚠️ At least one photo was taken far from the camera it shows, see App evidence.")
+    elif attached:
+        lines.append(f"📷 {attached} photo(s) attached.")
+    if taken and attached < taken:
+        lines.append("⚠️ Not all photos the app took are attached yet.")
+    if not attached:
+        lines.append("ℹ️ No photos attached.")
+    return lines
+
+
 def cmd_check():
     registry = load()
+    f = parse_issue_body(os.environ.get("ISSUE_BODY", ""))
     try:
-        z = zone_from_fields(parse_issue_body(os.environ.get("ISSUE_BODY", "")), registry)
+        if report_kind(f) == "removed":
+            r = removal_from_fields(f, registry)
+        else:
+            z = zone_from_fields(f, registry)
     except Invalid as e:
         print(f"❌ This submission can't be published yet: {e}.\n\nPlease edit the issue to fix it; it is checked again automatically.")
         return 1
+    if report_kind(f) == "removed":
+        print("✅ Request to remove a zone whose cameras are gone. A moderator will review it.\n")
+        print(f"**{r['name']}** (`{r['id']}`)")
+        print("\n" + "\n".join(evidence_notes(f)))
+        return 0
     print("✅ Submission looks valid. A moderator will review it.\n")
     print(describe(z))
+    if f.get("zone_id"):
+        print(f"\nCorrects `{z['id']}` ({known_target(z['id'], registry)}).")
+    print("\n" + "\n".join(evidence_notes(f)))
     close = nearby(z, registry)
     if close:
         print(f"\n⚠️ Close to {len(close)} published zone(s), possibly a duplicate:")
@@ -216,6 +295,16 @@ def cmd_check():
 def cmd_apply():
     registry = load()
     f = parse_issue_body(os.environ["ISSUE_BODY"])
+    if report_kind(f) == "removed":
+        r = removal_from_fields(f, registry)
+        r["source"] = f"issue #{os.environ.get('ISSUE_NUMBER', '?')}"
+        r["approved"] = datetime.date.today().isoformat()
+        registry["zones"] = [o for o in registry["zones"] if o["id"] != r["id"]]
+        registry["removed"] = [o for o in registry.get("removed", []) if o["id"] != r["id"]] + [r]
+        registry["removed"].sort(key=lambda o: o["id"])
+        save(registry)
+        print(f"Removed **{r['name']}** (`{r['id']}`): the app deletes it at the next community download.")
+        return 0
     z = zone_from_fields(f, registry)
     z["source"] = f"issue #{os.environ.get('ISSUE_NUMBER', '?')}"
     if os.environ.get("SUBMITTER"):
@@ -223,6 +312,8 @@ def cmd_apply():
     z["approved"] = datetime.date.today().isoformat()
     replaced = any(o["id"] == z["id"] for o in registry["zones"])
     registry["zones"] = [o for o in registry["zones"] if o["id"] != z["id"]] + [z]
+    if registry.get("removed"):
+        registry["removed"] = [o for o in registry["removed"] if o["id"] != z["id"]]
     save(registry)
     print(("Updated" if replaced else "Published") + " in the community list:\n")
     print(describe(z))
@@ -239,7 +330,10 @@ def cmd_lint():
             validate_zone(z)
         except Invalid as e:
             raise SystemExit(f"{z.get('id')}: {e}")
-    print(f"zones.json OK, {len(ids)} zones")
+    removed = [r["id"] for r in registry.get("removed", [])]
+    assert len(removed) == len(set(removed)), "duplicate removed ids"
+    assert not set(removed) & set(ids), "a zone is both published and removed"
+    print(f"zones.json OK, {len(ids)} zones, {len(removed)} removed")
     return 0
 
 

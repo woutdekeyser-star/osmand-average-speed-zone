@@ -81,6 +81,12 @@ class ZoneStore(private val context: Context) {
         save(zones)
     }
 
+    /** Records built-in zones changed or removed by the community list, see [BuiltinZones.State]. */
+    fun markBuiltin(customized: Collection<String>, deleted: Collection<String>) {
+        customized.forEach { addToSet("customized", it) }
+        deleted.forEach { addToSet("deleted", it) }
+    }
+
     fun delete(id: String) {
         if (BuiltinZones.isBuiltin(id)) addToSet("deleted", id)
         save(load().filterNot { it.id == id })

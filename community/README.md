@@ -19,7 +19,22 @@ Only people with triage or write access to the repository can add labels, so onl
 Give a trusted helper the *Triage* role to let them moderate too.
 
 To correct a published zone, submit the form with its **Zone id** filled in; approval replaces it.
-To remove a zone, delete it from `zones.json` in a normal commit.
+The same works for the zones built into the app (ids starting with `osm-`, `awv-` or `man-`, checked
+against `app/src/main/assets/builtin-zones.csv`): the approved version goes into `zones.json` under
+the built-in id, and the app keeps it over the shipped version.
+
+A report with **Report type** `zone removed` and a zone id (published or built-in) asks to delete a
+zone whose cameras are gone. Approval moves it to the `removed` list in `zones.json`; the app deletes
+it at the next download. You can also delete a zone from `zones.json` in a normal commit.
+
+### Reports from the app
+
+The app fills in the form, including **App evidence**: for every photo taken in the app, where and
+when it was taken and how far from the camera it shows (⚠️ when more than 150 m), and for a zone
+recorded with the one-tap button, the length and a simplified track of the road driven between the
+cameras. The reporter attaches the photos in the **Photos** box; each photo also shows its position
+and time printed along the bottom, since GitHub strips the files' metadata. The check comment says
+how many photos the app recorded and how many are attached.
 
 ## One-time setup
 
@@ -44,6 +59,9 @@ Under Settings → Actions → General, set *Workflow permissions* to **Read and
       "submitted_by": "github-login",
       "approved": "2026-12-09"
     }
+  ],
+  "removed": [
+    {"id": "osm-123", "name": "N8 Veurne", "source": "issue #12", "approved": "2026-12-15"}
   ]
 }
 ```

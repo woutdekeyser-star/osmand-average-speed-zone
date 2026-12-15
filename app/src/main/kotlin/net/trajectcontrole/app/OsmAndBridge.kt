@@ -38,6 +38,7 @@ import net.trajectcontrole.engine.Zone
  * - The same arrow as a marker on the map at the car's position. OsmAnd draws map layers on the
  *   Android Auto screen too, where it shows no panel widgets.
  * - The zone cameras as points on the map.
+ * - A "Report camera" widget: one tap saves the car's position as a camera of a new zone.
  *
  * OsmAnd's own navigation is untouched.
  */
@@ -48,6 +49,7 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
     private var lastState: DisplayState? = null
     private var lastPosition: GeoPoint? = null
     private var markerShown = false
+    private var reportStatus: String? = null
 
     /** The OsmAnd package found on the device, or null when none is installed. */
     val osmandPackage: String? = OSMAND_PACKAGES.firstOrNull { isInstalled(it) }
@@ -87,6 +89,7 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
     fun disconnect() {
         call { a ->
             a.removeMapWidget(RemoveMapWidgetParams(ARROW_ID))
+            a.removeMapWidget(RemoveMapWidgetParams(REPORT_ID))
             a.removeWidgetGroup(RemoveWidgetGroupParams(GROUP_ID))
             a.removeMapLayer(RemoveMapLayerParams(LAYER_ID))
             a.removeMapLayer(RemoveMapLayerParams(MARKER_LAYER_ID))
@@ -108,6 +111,12 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
             if (!a.updateMapWidget(UpdateMapWidgetParams(buildWidget(state)))) addWidgets()
         }
         showMarker(state, position)
+    }
+
+    /** Updates the Report camera widget; [status] is null when no report is being recorded. */
+    fun showReportWidget(status: String?) {
+        reportStatus = status
+        call { a -> if (!a.updateMapWidget(UpdateMapWidgetParams(buildReportWidget()))) addWidgets() }
     }
 
     /**
@@ -190,6 +199,7 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
             // Earlier versions had six widgets; take them off the screen.
             LEGACY_WIDGET_IDS.forEach { a.removeMapWidget(RemoveMapWidgetParams(it)) }
             val accepted = a.addMapWidget(AddMapWidgetParams(buildWidget(lastState)))
+            a.addMapWidget(AddMapWidgetParams(buildReportWidget()))
             // OsmAnd lists apps that use its API under Menu, Plugins, switched off until the user
             // turns them on; until then it refuses every call.
             refusedByOsmAnd = !accepted
@@ -212,6 +222,25 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         widget.setRightPanelByDefault(false)
         val over = state?.overLimit
         val uri = icons.arrowUri(over ?: false, state?.deviationLabel ?: "")
+        widget.setIconUris(uri, uri, uri)
+        return widget
+    }
+
+    /**
+     * Always visible once the user adds it (Configure screen, Add widget, Trajectcontrole, Report
+     * camera). A tap opens an invisible screen that records the position and closes again.
+     */
+    private fun buildReportWidget(): AMapWidget {
+        val recording = reportStatus != null
+        val click = Intent(context, QuickReportActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+        val widget = AMapWidget(
+            REPORT_ID, "ic_action_speed", "Report camera (tap at each camera)", "widget_speed_day", "widget_speed_night",
+            if (recording) "1 of 2" else "Report", if (recording) "tap at last camera" else "camera here", 910, click,
+        )
+        widget.setGroupId(GROUP_ID)
+        widget.setRightPanelByDefault(false)
+        val uri = icons.cameraUri(recording)
         widget.setIconUris(uri, uri, uri)
         return widget
     }
@@ -255,6 +284,7 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         private const val MARKER_LAYER_ID = "trajectcontrole_arrow"
         private const val MARKER_ID = "tc_arrow_marker"
         private const val ARROW_ID = "tc_arrow"
+        private const val REPORT_ID = "tc_report"
         private val LEGACY_WIDGET_IDS = listOf("tc_limit", "tc_current", "tc_average", "tc_advice", "tc_deviation", "tc_summary")
     }
 }

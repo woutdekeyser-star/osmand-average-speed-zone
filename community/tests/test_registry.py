@@ -111,6 +111,78 @@ class RegistryTest(unittest.TestCase):
                 sys.stdout = old
         self.assertIn("possibly a duplicate", out.read_text())
 
+    def run_check(self):
+        out = Path(self.dir) / "out"
+        with open(out, "w") as f:
+            old, sys.stdout = sys.stdout, f
+            try:
+                code = registry.cmd_check()
+            finally:
+                sys.stdout = old
+        return code, out.read_text()
+
+    def use_builtin(self, rows):
+        csv_file = Path(self.dir) / "builtin.csv"
+        csv_file.write_text("name,start_lat,start_lon,end_lat,end_lon,maxspeed,length_m,enabled,id,bidirectional,extra_cameras\n" + rows)
+        old = registry.BUILTIN_CSV
+        registry.BUILTIN_CSV = csv_file
+        self.addCleanup(setattr, registry, "BUILTIN_CSV", old)
+
+    def test_app_report_corrects_builtin_zone(self):
+        self.use_builtin("N9 (estimate),51.07,3.44,51.09,3.40,70,,true,man-est-n9,false,\n")
+        body = (
+            "### Report type\n\ncorrection\n\n"
+            + BODY.replace("_No response_\n\n### Name", "man-est-n9\n\n### Name", 1)
+            + "\n### App evidence\n\n```text\nSent from the Trajectcontrole app 0.3.9\n"
+            "Photo TC_1_camera1.jpg: camera 1, taken 2026-12-15 13:20:00 UTC at 51.073200, 3.442100 (±5 m), 12 m from camera 1\n```\n"
+            "\n### Photos\n\n![TC_1_camera1](https://github.com/user-attachments/assets/abc)\n"
+        )
+        f = registry.parse_issue_body(body)
+        self.assertEqual(registry.report_kind(f), "correction")
+        os.environ.update(ISSUE_BODY=body)
+        code, text = self.run_check()
+        self.assertEqual(code, 0, text)
+        self.assertIn("Corrects `man-est-n9` (N9 (estimate))", text)
+        self.assertIn("recorded 1 photo(s); 1 attached", text)
+        registry.cmd_apply()
+        self.assertEqual(registry.load()["zones"][0]["id"], "man-est-n9")
+        registry.cmd_lint()
+
+    def test_unknown_builtin_id_is_rejected(self):
+        self.use_builtin("")
+        body = BODY.replace("_No response_\n\n### Name", "osm-404\n\n### Name", 1)
+        with self.assertRaises(registry.Invalid):
+            registry.zone_from_fields(registry.parse_issue_body(body), registry.load())
+
+    def test_removal_of_builtin_and_community_zone(self):
+        self.use_builtin("Gone,51.0,3.0,51.01,3.0,50,,true,osm-77,false,\n")
+        os.environ.update(ISSUE_BODY=BODY, ISSUE_NUMBER="3")
+        registry.cmd_apply()
+        for zone_id in ("osm-77", "c-n9-aalter-maria-aalter"):
+            body = "### Report type\n\nzone removed\n\n" + BODY.replace("_No response_\n\n### Name", zone_id + "\n\n### Name", 1)
+            os.environ.update(ISSUE_BODY=body, ISSUE_NUMBER="5")
+            code, text = self.run_check()
+            self.assertEqual(code, 0, text)
+            self.assertIn("Request to remove", text)
+            self.assertIn("No photos attached", text)
+            registry.cmd_apply()
+        reg = registry.load()
+        self.assertEqual(reg["zones"], [])
+        self.assertEqual([r["id"] for r in reg["removed"]], ["c-n9-aalter-maria-aalter", "osm-77"])
+        registry.cmd_lint()
+        # Publishing it again takes it off the removed list.
+        os.environ.update(ISSUE_BODY=BODY.replace("_No response_\n\n### Name", "osm-77\n\n### Name", 1))
+        registry.cmd_apply()
+        self.assertEqual([r["id"] for r in registry.load()["removed"]], ["c-n9-aalter-maria-aalter"])
+        registry.cmd_lint()
+
+    def test_removal_needs_a_known_id(self):
+        self.use_builtin("")
+        os.environ.update(ISSUE_BODY="### Report type\n\nzone removed\n\n" + BODY)
+        code, text = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("needs the id", text)
+
 
 if __name__ == "__main__":
     unittest.main()
