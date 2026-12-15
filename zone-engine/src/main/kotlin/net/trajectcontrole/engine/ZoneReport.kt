@@ -215,10 +215,13 @@ object ZoneReports {
         append("\n")
     }
 
-    /** The name of an estimated built-in zone without its "(estimate)" mark. */
-    fun confirmedName(name: String): String = name.replace(Regex("""\s*\(estimate\)"""), "").trim()
+    private val ESTIMATE_MARK = Regex("""\s*(\(estimate\)|-\s*estimate)\s*$""")
 
-    fun isEstimate(zone: Zone): Boolean = zone.name.contains("(estimate)")
+    /** The name of an estimated built-in zone without its "- estimate" (or older "(estimate)") mark. */
+    fun confirmedName(name: String): String = name.replace(ESTIMATE_MARK, "").trim()
+
+    /** Estimated built-in zones have ids starting with man-est- and a name ending in "estimate". */
+    fun isEstimate(zone: Zone): Boolean = zone.baseId.startsWith("man-est-") || ESTIMATE_MARK.containsMatchIn(zone.name)
 
     internal fun num(d: Double) = if (d == Math.floor(d)) d.toLong().toString() else d.toString()
 

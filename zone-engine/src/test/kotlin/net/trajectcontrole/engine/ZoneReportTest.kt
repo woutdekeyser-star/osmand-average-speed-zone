@@ -74,6 +74,9 @@ class ZoneReportTest {
         assertTrue("Photos: none" in p["evidence"]!!)
         assertEquals("N36 Roeselare", ZoneReports.confirmedName("N36 Roeselare (estimate)"))
         assertTrue(ZoneReports.isEstimate(zone.copy(name = "A (estimate)")))
+        assertEquals("A11 - Brugge - richting noordoost", ZoneReports.confirmedName("A11 - Brugge - richting noordoost - estimate"))
+        assertTrue(ZoneReports.isEstimate(zone.copy(id = "man-est-a011")))
+        assertFalse(ZoneReports.isEstimate(zone))
     }
 
     @Test
