@@ -18,6 +18,7 @@ needs a token: GITHUB_TOKEN or GH_TOKEN, the GitHub CLI (gh auth login), or type
 """
 import argparse
 import base64
+import copy
 import csv
 import getpass
 import io
@@ -301,6 +302,7 @@ class GitHub:
             "Authorization": f"Bearer {self.token}",
             "X-GitHub-Api-Version": "2022-11-28",
             "User-Agent": "trajectcontrole-zone-editor",
+            "Content-Type": "application/json",
         })
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -344,7 +346,7 @@ class GitHubEditor:
             return {"error": _explain(e)}
         comments, zones, errors = parse_csv(text)
         with self.lock:
-            self.base, self.sha = zones, sha
+            self.base, self.sha = copy.deepcopy(zones), sha
         return {"path": self.label(), "where": "github", "zones": zones, "errors": errors, "comments": comments}
 
     def save(self, zones):
@@ -378,7 +380,7 @@ class GitHubEditor:
                 problems = validate(zones)
                 if problems:
                     return {"ok": False, "problems": ["after merging the newer version on GitHub: " + p for p in problems]}
-            self.base, self.sha = zones, new_sha
+            self.base, self.sha = copy.deepcopy(zones), new_sha
         msg = f"Saved to {self.gh.branch} on GitHub. {message[len('Zone editor: '):]}."
         if merged:
             msg += " The file had changed on GitHub since you loaded it; those changes were kept and the list is refreshed."
