@@ -55,6 +55,9 @@ Heist-op-den-Berg - Kleine steenweg,51.047487,4.774888,51.041876,4.776678,50,,tr
 Herenthout - Bouwelse Steenweg / Herenthoutse steenweg,51.146431,4.752935,51.157022,4.749248,70,,true,osm-20049449-20049451,true,,false
 Herenthout - Itegemse Steenweg / 's Herenweg - richting zuidwest,51.123969,4.760606,51.102559,4.740510,70,,true,osm-20088630-20088632,false,51.123566 4.759879,false
 Ieper - Middelstraat - Noordschote - estimate,50.934789,2.822161,50.954525,2.810441,50,2360,true,man-lo-reninge-noordschote,true,,true
+Kapelle-op-den-Bos - Hogerheidestraat,51.007331,4.352961,50.995687,4.338917,50,1632,true,man-kapelle-op-den-bos-hogerheidestraat,true,,false
+Kapelle-op-den-Bos - Londerzeelseweg,51.012700,4.342111,51.010558,4.332515,50,720,true,man-kapelle-op-den-bos-londerzeelseweg,true,,false
+Kapelle-op-den-Bos - Molenstraat,50.992577,4.362407,50.986873,4.354540,50,847,true,man-kapelle-op-den-bos-molenstraat,true,,false
 Kortrijk - Rekkemsestraat,50.811904,3.235339,50.803354,3.221153,50,,true,osm-12405140-15665446,true,,false
 Leest - Centrum,51.031970,4.410477,51.034762,4.421313,30,892,true,man-leest-centrum,true,51.028238 4.421678|51.035903 4.417701,false
 Leest - Juniorslaan - 50,51.032194,4.406156,51.031970,4.410477,50,311,true,man-leest-juniorslaan-50,true,,false
@@ -64,16 +67,17 @@ Lier - Liersesteenweg / Berlaarsesteenweg,51.125378,4.603199,51.119147,4.636661,
 Lievegem - Durmstraat,51.113124,3.562423,51.103978,3.567521,50,,true,osm-14946997-14947021,true,,false
 Lo-Reninge - Ieperstraat / Dorpplaats - Reninge - estimate,50.944040,2.790904,50.948476,2.791774,30,660,true,man-lo-reninge-reninge,true,,true
 Maaseik - Weg naar As,51.042827,5.623564,51.044988,5.625586,50,,true,osm-16439434-16439435,true,,false
-Mechelen - Bankstraat,51.012755,4.440455,51.015049,4.448858,30,,true,osm-17354887-17354888,true,,false
-Mechelen - Bankstraat - richting oost,51.008427,4.410799,51.012755,4.440455,70,,true,osm-17354886,false,,false
-Mechelen - Bankstraat - richting west,51.012754,4.440771,51.008344,4.411032,30,,true,osm-17354889,false,,false
+Mechelen - Bankstraat,51.012693,4.440751,51.015135,4.448859,30,664,true,osm-17354887-17354888,true,,false
+Mechelen - Bankstraat - richting oost,51.008427,4.410799,51.012697,4.440743,50,2269,true,osm-17354886,false,,false
+Mechelen - Bankstraat - richting west,51.012692,4.440738,51.008344,4.411032,50,2250,true,osm-17354889,false,,false
 Mechelen - Gijsbeekstraat - richting oost,51.011594,4.391364,51.008427,4.410799,70,,true,osm-17354885,false,,false
-Mechelen - Gijsbeekstraat - richting west,51.008387,4.411050,51.011606,4.391356,50,,true,osm-17354890,false,,false
+Mechelen - Gijsbeekstraat - richting west,51.008387,4.411050,51.011606,4.391356,70,1485,true,osm-17354890,true,,false
 Mechelen - Kapellebaan - richting oost,51.012138,4.387925,51.011594,4.391364,50,,true,osm-17354884,false,,false
-Mechelen - Kapellebaan - richting west,51.011551,4.391482,51.012162,4.388139,70,,true,osm-17354891,false,,false
+Mechelen - Kapellebaan - richting west,51.011551,4.391482,51.012162,4.388139,50,,true,osm-17354891,false,,false
 Mechelen - Leestesteenweg,51.038512,4.436749,51.035617,4.423467,50,997,true,man-mechelen-leestesteenweg,true,,false
 Mechelen - Vijfhoek / Bruul - richting noord,51.022508,4.482127,51.028932,4.484652,30,,true,osm-11124364,false,,false
-Meise - Hoogstraat,50.953937,4.313274,50.951104,4.309422,30,,true,osm-17279920-17279921,true,,false
+Meise - Hoogstraat,50.953885,4.313153,50.951067,4.309334,30,420,true,osm-17279920-17279921,true,,false
+Meise - Stationsstraat,50.951148,4.307756,50.948197,4.315681,30,652,true,man-meise-stationsstraat,false,,false
 N1 - Mechelen - Brusselsesteenweg,50.996303,4.474266,51.002868,4.473782,50,,true,osm-16278312-16278313,true,,false
 N10 - Aarschot - Liersesteenweg - estimate,51.000367,4.830313,51.018594,4.796945,70,3330,true,man-est-n010-aarschot-3-33-beide,true,,true
 N10 - Begijnendijk - Liersesteenweg - Aarschot,51.019194,4.795743,51.007117,4.815671,70,2000,true,awv-n010-aarschot-2-beide,true,,false
@@ -128,7 +132,7 @@ N19 - Rotselaar - Aarschotsesteenweg,50.940136,4.737879,50.937123,4.732201,70,60
 N19 - Rotselaar - Aarschotsesteenweg - Aarschot,50.953509,4.759905,50.973459,4.804602,70,3950,true,awv-n019-aarschot-3-95-beide,true,,false
 N20 - Hasselt - Tongersesteenweg - Kortessem - estimate,50.856761,5.387603,50.861462,5.381724,50,750,true,man-est-n020-kortessem-0-75-beide,true,,true
 N21 - Haacht - Provinciesteenweg,50.967393,4.614272,50.971364,4.622340,70,750,true,osm-16124379-16124380,true,,false
-N211 - Meise - Merchtemsesteenweg,50.952019,4.302466,50.951174,4.307686,30,,true,osm-16251346-16251347,true,,false
+N211 - Meise - Merchtemsesteenweg,50.952048,4.302510,50.951212,4.307687,30,393,true,osm-16251346-16251347,true,,false
 N223 - Lubbeek - Tiensesteenweg - estimate,50.864271,4.891285,50.838826,4.916543,70,3550,true,man-est-n223-lubbeek-3-55-beide,true,,true
 N229 - Rotselaar - Provinciebaan - estimate,50.966262,4.693958,50.948583,4.716296,70,2590,true,man-est-n229-rotselaar-2-59-beide,true,,true
 N258 - Scherpenheuvel-Zichem - Schransstraat - estimate,50.975962,4.929823,50.958089,4.930522,70,2400,true,man-est-n258-scherpenheuvel-zichem-2-4-beide,true,,true
