@@ -1,8 +1,10 @@
 # Zone editor
 
-A small local editor for the app's built-in zone list, `app/src/main/assets/builtin-zones.csv`.
-It runs on your own computer (Linux, macOS or Windows) with nothing but Python 3.8 or newer and a
-web browser.
+A small editor for the app's built-in zone list, `app/src/main/assets/builtin-zones.csv`. It runs
+on your own computer (Linux, macOS or Windows) with nothing but Python 3.8 or newer and a web
+browser. It reads the list from the **main branch on GitHub** and every save is a commit on main,
+so the app's **Built-in** button (Manage zones) picks the change up right away. You don't need to
+clone the repository or keep a local copy up to date: the script file alone is enough.
 
 ```sh
 python3 tools/zone-editor/zone_editor.py
@@ -12,9 +14,31 @@ This opens <http://127.0.0.1:8765/> in your browser. The server only listens on 
 Stop it with Ctrl+C in the terminal. Options:
 
 ```sh
-python3 tools/zone-editor/zone_editor.py path/to/other-zones.csv   # edit another zone CSV
+python3 tools/zone-editor/zone_editor.py --local                   # edit the CSV in this checkout instead of GitHub
+python3 tools/zone-editor/zone_editor.py path/to/other-zones.csv   # edit another CSV on this computer
+python3 tools/zone-editor/zone_editor.py --branch my-branch        # save to another GitHub branch
 python3 tools/zone-editor/zone_editor.py --port 9000 --no-browser
 ```
+
+### GitHub token
+
+Saving to GitHub needs a token of an account that may push to the repository. The editor looks for
+one in this order:
+
+1. the `GITHUB_TOKEN` or `GH_TOKEN` environment variable;
+2. the GitHub CLI, if you have run `gh auth login` once;
+3. otherwise it asks for it in the terminal (hidden input, only kept until you stop the editor).
+
+To make one: GitHub, Settings, Developer settings, Personal access tokens, **Fine-grained tokens**,
+Generate new token. Resource owner: the repository owner; Repository access: *Only select
+repositories*, `osmandTrajectoryControl`; Permissions: **Contents: Read and write**. Copy it into a
+password manager. To save typing it each time, set it before starting, for example
+`set GITHUB_TOKEN=github_pat_...` (Windows) or `export GITHUB_TOKEN=github_pat_...` (macOS, Linux).
+
+Each save makes one commit with a message such as `Zone editor: Add N16 - ...; Change E17 - ...`.
+If someone else changed the list on main after you loaded it, the editor puts your changes on top
+of theirs (matched by zone id), keeps theirs for zones you didn't touch, and shows the merged list.
+When you both changed the same zone, your version is kept and the message names that zone.
 
 ## What you can do
 
@@ -39,10 +63,11 @@ python3 tools/zone-editor/zone_editor.py --port 9000 --no-browser
   for **New zone from this relation**.
 - **Create**: **New zone**, type the name, then click the map at the start camera and at the end
   camera (or paste coordinates).
-- **Delete**: **Delete zone**. Nothing is written until you save; **Reload file** discards all
-  unsaved changes.
-- **Save file** (or Ctrl+S) checks every zone, writes the CSV and keeps the previous version as
-  `builtin-zones.csv.bak`. Zones are sorted by name, like the generator does.
+- **Delete**: **Delete zone**. Nothing is written until you save; **Reload** discards all unsaved
+  changes and reads the list again.
+- **Save to GitHub** (or Ctrl+S) checks every zone and commits the list to main. Zones are sorted
+  by name, like the generator does. With `--local` the button is **Save file**: it writes the CSV
+  and keeps the previous version as `builtin-zones.csv.bak`.
 - **Estimates**: zones whose second camera is guessed (ids `man-est-`, see below) are drawn as
   orange dashed lines and marked *estimate* in the list. The list filter shows all zones,
   confirmed ones only or estimates only. Tick or untick **Estimate, not confirmed** in a zone to
@@ -51,7 +76,8 @@ python3 tools/zone-editor/zone_editor.py --port 9000 --no-browser
   camera poles and gantries.
 
 The page needs internet access for the map library, map tiles, the Overpass API (OSM cameras), the
-OpenStreetMap API (node links) and OSRM (road length). The file itself never leaves your computer.
+OpenStreetMap API (node links) and OSRM (road length). The GitHub token stays in the Python
+process on your computer; the page in the browser never sees it.
 
 ## Ids and rebuilds
 
@@ -63,8 +89,8 @@ and `awv-` zones from OpenStreetMap and the AWV list, so hand edits to those zon
 rebuild. Zones with a `man-` id are carried over. For a lasting fix to an `osm-` zone, also correct
 it in OpenStreetMap.
 
-Phones pick up the edited list with the next app version (the built-in list is merged once per
-version), so bump `versionCode` when you ship a changed list.
+Phones get the edited list from main with **Manage zones, Built-in, Update** in the app. New
+installs also get it with the next app version (the list is bundled in the APK).
 
 ## Estimated zones
 

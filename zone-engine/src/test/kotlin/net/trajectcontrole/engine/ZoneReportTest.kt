@@ -110,4 +110,12 @@ class ZoneReportTest {
         assertEquals(1, m.removed)
         assertTrue(m.zones.isEmpty())
     }
+
+    @Test
+    fun reportAddressIsStoredEncoded() {
+        val address = ZoneReports.REPORT_EMAIL
+        assertTrue(Regex("^[^@\\s]+@[^@\\s]+\\.[a-z]+$").matches(address), "not an email address")
+        assertEquals(address, ZoneReports.decodeAddress(ZoneReports.encodeAddress(address)))
+        assertFalse('@' in ZoneReports.encodeAddress(address))
+    }
 }

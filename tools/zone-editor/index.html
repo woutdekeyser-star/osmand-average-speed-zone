@@ -78,8 +78,8 @@
 <header>
   <h1>Zone editor</h1>
   <span class="path" id="path"></span>
-  <button id="reload" title="Discard unsaved changes and read the file again">Reload file</button>
-  <button id="save" class="primary">Save file</button>
+  <button id="reload" title="Discard unsaved changes and read the list again">Reload</button>
+  <button id="save" class="primary">Save</button>
 </header>
 
 <section id="list">
@@ -496,7 +496,7 @@ function renderEdit() {
     zones = zones.filter(x => x !== z);
     if (!isNew(z)) deleted.push(z);
     selKey = null; pick = null; refresh();
-    status(`Deleted "${z.name}". Reload file to undo before saving.`);
+    status(`Deleted "${z.name}". Reload to undo before saving.`);
   });
   $("cams").addEventListener("click", e => {
     const t = e.target;
@@ -565,6 +565,11 @@ async function load() {
   const j = await r.json();
   if (j.error) { status(j.error, true, 0); return; }
   $("path").textContent = j.path;
+  const gh = j.where === "github";
+  $("save").textContent = gh ? "Save to GitHub" : "Save file";
+  $("save").title = gh ? "Commit the list to GitHub; the app's Built-in button downloads it from there" : "Write the file on this computer";
+  $("reload").textContent = gh ? "Reload from GitHub" : "Reload file";
+  $("reload").title = gh ? "Discard unsaved changes and read the list from GitHub again" : "Discard unsaved changes and read the file again";
   zones = j.zones.map(z => ({key: nextKey++, ...z}));
   original = new Map(zones.map(z => [z.key, snapshot(z)]));
   deleted = []; selKey = null; pick = null;
@@ -578,13 +583,29 @@ $("save").onclick = async () => {
   const bad = zones.map(z => [z, zoneProblems(z)]).filter(([, p]) => p.length);
   if (bad.length) { select(bad[0][0].key, true); status(`Fix "${bad[0][0].name}" first: ${bad[0][1].join(" ")}`, true, 6000); return; }
   const payload = zones.map(({key, ...z}) => z);
-  const r = await fetch("/api/zones", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({zones: payload})});
-  const j = await r.json();
+  $("save").disabled = true;
+  status("Saving...", false, 0);
+  let j;
+  try {
+    const r = await fetch("/api/zones", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({zones: payload})});
+    j = await r.json();
+  } catch (e) {
+    j = {ok: false, error: "the editor did not answer (is it still running?)"};
+  } finally {
+    $("save").disabled = false;
+  }
   if (!j.ok) { status("Not saved: " + (j.problems || [j.error]).join("; "), true, 0); return; }
+  if (j.zones) {
+    // The list changed on GitHub meanwhile and was merged: show the merged list.
+    const sel = zones.find(z => z.key === selKey);
+    zones = j.zones.map(z => ({key: nextKey++, ...z}));
+    selKey = sel ? (zones.find(z => z.id === sel.id) || {}).key ?? null : null;
+    pick = null;
+  }
   original = new Map(zones.map(z => [z.key, snapshot(z)]));
   deleted = [];
   refresh();
-  status(`Saved ${j.count} zones. The previous file is kept as .bak.`);
+  status(j.message, false, j.zones ? 0 : 8000);
 };
 window.addEventListener("beforeunload", e => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
 document.addEventListener("keydown", e => {
