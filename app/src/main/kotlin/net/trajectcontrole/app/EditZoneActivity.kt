@@ -672,7 +672,7 @@ class EditZoneActivity : Activity() {
         val steps = buildString {
             append("Your email app opens with the report written out")
             append(if (photos.isEmpty()) "." else " and your ${photos.size} photo(s) attached.")
-            append(" Check it and tap Send. It goes to ${ZoneReports.REPORT_EMAIL}, who checks reports before they go in the shared list.")
+            append(" Check it and tap Send. It goes to the zone list's moderator, who checks reports before they go in the shared list.")
             if (photos.isEmpty()) append("\n\nYou took no photos. Without them the report may be hard to check.")
             append("\n\nHave a GitHub account? You can file it there instead; then attach the photos from Pictures/${ReportPhotos.ALBUM} yourself.")
         }
@@ -716,7 +716,7 @@ class EditZoneActivity : Activity() {
             startActivity(intent)
             true
         } catch (e: ActivityNotFoundException) {
-            toast("No email app found. Use GitHub instead, or email ${ZoneReports.REPORT_EMAIL} yourself.")
+            toast("No email app found. Use GitHub instead.")
             false
         }
     }

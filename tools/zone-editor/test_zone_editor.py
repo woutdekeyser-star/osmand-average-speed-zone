@@ -76,5 +76,83 @@ class CsvTest(unittest.TestCase):
                 self.assertTrue(f.read().startswith("name,"))
 
 
+class FakeGitHub:
+    """Stands in for ze.GitHub: keeps the file in memory and refuses writes with an old sha, like GitHub does."""
+
+    def __init__(self, zones):
+        self.repo, self.branch, self.path = ze.GITHUB_REPO, "main", ze.GITHUB_PATH
+        self.text, self.version, self.commits = ze.write_csv([], zones), 1, []
+
+    def read(self):
+        return self.text, f"sha{self.version}"
+
+    def write(self, text, sha, message):
+        if sha != f"sha{self.version}":
+            raise ze.GitHubError(409, "GitHub answered 409 does not match")
+        self.text, self.version = text, self.version + 1
+        self.commits.append(message)
+        return f"https://github.com/x/commit/{self.version}", f"sha{self.version}"
+
+
+class GitHubSaveTest(unittest.TestCase):
+    def setUp(self):
+        self.a, self.b = zone(name="A", id="man-a"), zone(name="B", id="man-b", maxspeed=50)
+        self.gh = FakeGitHub([self.a, self.b])
+        self.ed = ze.GitHubEditor(self.gh)
+        self.ed.load()
+
+    def zones_on_github(self):
+        return {z["id"]: z for z in ze.parse_csv(self.gh.text)[1]}
+
+    def test_save_commits_with_summary(self):
+        res = self.ed.save([zone(name="A", id="man-a", maxspeed=90), zone(name="C", id="man-c")])
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(["Zone editor: Add C; Change A; Remove B"], self.gh.commits)
+        self.assertEqual({"man-a", "man-c"}, set(self.zones_on_github()))
+        self.assertNotIn("zones", res)  # nothing merged, page keeps its list
+        # A second save from the same page works without reloading.
+        self.assertTrue(self.ed.save([zone(name="A", id="man-a", maxspeed=80)])["ok"])
+        self.assertEqual(2, len(self.gh.commits))
+
+    def test_nothing_changed_makes_no_commit(self):
+        self.assertTrue(self.ed.save([dict(self.a), dict(self.b)])["ok"])
+        self.assertEqual([], self.gh.commits)
+
+    def test_invalid_list_is_not_sent(self):
+        self.assertFalse(self.ed.save([zone(id="bad")])["ok"])
+        self.assertEqual([], self.gh.commits)
+
+    def test_changes_made_elsewhere_meanwhile_are_kept(self):
+        # Someone else adds D and changes B on GitHub after the page loaded.
+        other = ze.GitHubEditor(self.gh)
+        other.load()
+        self.assertTrue(other.save([self.a, zone(name="B", id="man-b", maxspeed=30), zone(name="D", id="man-d")])["ok"])
+        res = self.ed.save([zone(name="A", id="man-a", maxspeed=90), self.b])
+        self.assertTrue(res["ok"], res)
+        on_gh = self.zones_on_github()
+        self.assertEqual({"man-a", "man-b", "man-d"}, set(on_gh))
+        self.assertEqual(90, on_gh["man-a"]["maxspeed"])
+        self.assertEqual(30, on_gh["man-b"]["maxspeed"])  # untouched here, so their change stays
+        self.assertEqual(3, len(res["zones"]))
+        self.assertIn("changed on GitHub", res["message"])
+
+    def test_same_zone_changed_on_both_sides_keeps_mine_and_says_so(self):
+        other = ze.GitHubEditor(self.gh)
+        other.load()
+        other.save([zone(name="A", id="man-a", maxspeed=30), self.b])
+        res = self.ed.save([zone(name="A", id="man-a", maxspeed=90), self.b])
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(90, self.zones_on_github()["man-a"]["maxspeed"])
+        self.assertIn("your version kept: A", res["message"])
+
+    def test_other_errors_are_reported(self):
+        def refuse(*_):
+            raise ze.GitHubError(403, "GitHub answered 403 Resource not accessible")
+        self.gh.write = refuse
+        res = self.ed.save([zone(name="A", id="man-a", maxspeed=90), self.b])
+        self.assertFalse(res["ok"])
+        self.assertIn("Contents: read and write", res["error"])
+
+
 if __name__ == "__main__":
     unittest.main()

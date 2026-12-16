@@ -165,8 +165,21 @@ object ZoneReports {
             .joinToString("&") { (k, v) -> k + "=" + URLEncoder.encode(v, "UTF-8").replace("+", "%20") }
     }
 
-    /** Where the app sends reports by email; the moderator puts approved ones in the community list. */
-    const val REPORT_EMAIL = "woutdekeyser@gmail.com"
+    /**
+     * Where the app sends reports by email; the moderator puts approved ones in the community list.
+     * The address is stored encoded (each character XOR 0x5A, as hex) so it doesn't appear as plain
+     * text in the source code or the APK, where address harvesters look. It is not a secret: the
+     * email app shows it to everyone who sends a report. The app's own screens don't show it.
+     */
+    val REPORT_EMAIL: String by lazy { decodeAddress("2d352f2e3e3f313f23293f281a3d373b333674393537") }
+
+    /** Reverses the encoding of [REPORT_EMAIL]. */
+    internal fun decodeAddress(hex: String): String =
+        hex.chunked(2).map { (it.toInt(16) xor 0x5A).toChar() }.joinToString("")
+
+    /** Encodes an address the way [REPORT_EMAIL] is stored, to change it. */
+    internal fun encodeAddress(address: String): String =
+        address.map { "%02x".format(it.code xor 0x5A) }.joinToString("")
 
     fun emailSubject(report: ZoneReport): String = "Trajectcontrole report: ${report.kind.label}, ${report.zone.name}"
 

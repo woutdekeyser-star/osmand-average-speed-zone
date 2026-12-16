@@ -3,27 +3,36 @@
 
 Run it from anywhere:
 
-    python3 tools/zone-editor/zone_editor.py [path/to/builtin-zones.csv] [--port 8765] [--no-browser]
+    python3 tools/zone-editor/zone_editor.py [--local | path/to/zones.csv] [--port 8765] [--no-browser]
 
 It starts a small web server on http://127.0.0.1:8765 (this computer only) and opens it in the
 browser. The page lists all zones on an OpenStreetMap map; you can edit, delete and add zones,
 place cameras by clicking the map, pasting coordinates or links, or picking a camera that is
-already mapped in OpenStreetMap. "Save file" writes the CSV back (the previous version is kept as
-builtin-zones.csv.bak).
+already mapped in OpenStreetMap. "Save to GitHub" commits the list to the main branch on GitHub, where
+the app's Built-in button downloads it. With --local (or a file path) it edits a CSV on this computer
+instead, keeping the previous version as .bak.
 
 Only the Python standard library is used. The page loads the map library (Leaflet) and map tiles
-from the internet, and asks the Overpass API for cameras mapped in OpenStreetMap.
+from the internet, and asks the Overpass API for cameras mapped in OpenStreetMap. Saving to GitHub
+needs a token: GITHUB_TOKEN or GH_TOKEN, the GitHub CLI (gh auth login), or typed at start.
 """
 import argparse
+import base64
+import copy
 import csv
+import getpass
 import io
 import json
 import math
 import os
 import re
 import shutil
+import subprocess
 import sys
 import threading
+import urllib.error
+import urllib.parse
+import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -33,6 +42,11 @@ DEFAULT_CSV = os.path.join(REPO, "app", "src", "main", "assets", "builtin-zones.
 HEADER = ["name", "start_lat", "start_lon", "end_lat", "end_lon", "maxspeed", "length_m",
           "enabled", "id", "bidirectional", "extra_cameras", "estimate"]
 BUILTIN_PREFIXES = ("osm-", "awv-", "man-")  # must match BuiltinZones.PREFIXES in the app
+# Where the app's "Built-in" button downloads the list from.
+GITHUB_REPO = "woutdekeyser-star/osmandTrajectoryControl"
+GITHUB_BRANCH = "main"
+GITHUB_PATH = "app/src/main/assets/builtin-zones.csv"
+
 # ---------- CSV reading and writing (same rules as ZoneCsv.kt in the app) ----------
 
 def _split(line, sep):
@@ -193,9 +207,54 @@ def write_csv(comments, zones):
     return out.getvalue()
 
 
-# ---------- web server ----------
+# ---------- comparing zone lists ----------
+
+def _key(z):
+    """A zone's CSV line, used to tell whether two versions of a zone differ."""
+    return write_csv([], [z]).splitlines()[1]
+
+
+def diff_zones(base, mine):
+    """What the editor changed: (added, changed, removed) lists of zones, matched by id."""
+    old = {z["id"]: z for z in base}
+    new = {z["id"]: z for z in mine}
+    added = [z for i, z in new.items() if i not in old]
+    changed = [z for i, z in new.items() if i in old and _key(z) != _key(old[i])]
+    removed = [z for i, z in old.items() if i not in new]
+    return added, changed, removed
+
+
+def merge_zones(base, mine, theirs):
+    """Puts the changes made in the editor (base -> mine) on top of a newer list (theirs).
+    Returns (zones, overwritten): overwritten names zones that were also changed elsewhere."""
+    added, changed, removed = diff_zones(base, mine)
+    old = {z["id"]: z for z in base}
+    result = {z["id"]: z for z in theirs}
+    overwritten = []
+    for z in added + changed:
+        other = result.get(z["id"])
+        if other is not None and _key(other) != _key(z) and (z["id"] not in old or _key(other) != _key(old[z["id"]])):
+            overwritten.append(z["name"])
+        result[z["id"]] = z
+    for z in removed:
+        result.pop(z["id"], None)
+    return list(result.values()), overwritten
+
+
+def commit_message(added, changed, removed):
+    parts = []
+    for verb, zs in (("Add", added), ("Change", changed), ("Remove", removed)):
+        if zs:
+            names = ", ".join(z["name"] for z in zs[:3]) + (f" and {len(zs) - 3} more" if len(zs) > 3 else "")
+            parts.append(f"{verb} {names}")
+    return "Zone editor: " + "; ".join(parts)
+
+
+# ---------- where the list is kept ----------
 
 class Editor:
+    """Edits a zone CSV on this computer (the --local mode)."""
+
     def __init__(self, path):
         self.path = path
         self.lock = threading.Lock()
@@ -203,7 +262,7 @@ class Editor:
     def load(self):
         with open(self.path, encoding="utf-8") as f:
             comments, zones, errors = parse_csv(f.read())
-        return {"path": self.path, "zones": zones, "errors": errors, "comments": comments}
+        return {"path": self.path, "where": "file", "zones": zones, "errors": errors, "comments": comments}
 
     def save(self, zones):
         problems = validate(zones)
@@ -219,8 +278,148 @@ class Editor:
             with open(tmp, "w", encoding="utf-8", newline="") as f:
                 f.write(text)
             os.replace(tmp, self.path)
-        return {"ok": True, "count": len(zones)}
+        return {"ok": True, "count": len(zones), "message": f"Saved {len(zones)} zones. The previous file is kept as .bak."}
 
+
+class GitHubError(Exception):
+    def __init__(self, status, message):
+        super().__init__(message)
+        self.status = status
+
+
+class GitHub:
+    """The GitHub contents API for one file on one branch."""
+
+    def __init__(self, token, repo=GITHUB_REPO, branch=GITHUB_BRANCH, path=GITHUB_PATH, api="https://api.github.com"):
+        self.token, self.repo, self.branch, self.path, self.api = token, repo, branch, path, api
+
+    def _call(self, method, body=None):
+        url = f"{self.api}/repos/{self.repo}/contents/{self.path}"
+        if method == "GET":
+            url += "?ref=" + urllib.parse.quote(self.branch)
+        req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body else None, headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {self.token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "trajectcontrole-zone-editor",
+            "Content-Type": "application/json",
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            try:
+                msg = json.loads(e.read().decode("utf-8")).get("message", "")
+            except ValueError:
+                msg = ""
+            raise GitHubError(e.code, f"GitHub answered {e.code} {msg}".strip())
+        except urllib.error.URLError as e:
+            raise GitHubError(0, f"Could not reach GitHub: {e.reason}")
+
+    def read(self):
+        """Returns (text, sha) of the file on the branch."""
+        j = self._call("GET")
+        return base64.b64decode(j["content"]).decode("utf-8"), j["sha"]
+
+    def write(self, text, sha, message):
+        """Commits the new text on the branch, if the file there still has this sha. Returns (commit URL, new sha)."""
+        j = self._call("PUT", {"message": message, "content": base64.b64encode(text.encode("utf-8")).decode("ascii"),
+                               "sha": sha, "branch": self.branch})
+        return j["commit"]["html_url"], j["content"]["sha"]
+
+
+class GitHubEditor:
+    """Edits the zone CSV on the main branch on GitHub: every save is a commit on main."""
+
+    def __init__(self, github):
+        self.gh = github
+        self.lock = threading.Lock()
+        self.base, self.sha = None, None
+
+    def label(self):
+        return f"GitHub {self.gh.repo}, branch {self.gh.branch}, {self.gh.path}"
+
+    def load(self):
+        try:
+            text, sha = self.gh.read()
+        except GitHubError as e:
+            return {"error": _explain(e)}
+        comments, zones, errors = parse_csv(text)
+        with self.lock:
+            self.base, self.sha = copy.deepcopy(zones), sha
+        return {"path": self.label(), "where": "github", "zones": zones, "errors": errors, "comments": comments}
+
+    def save(self, zones):
+        problems = validate(zones)
+        if problems:
+            return {"ok": False, "problems": problems}
+        with self.lock:
+            if self.base is None:
+                return {"ok": False, "error": "Reload from GitHub first."}
+            added, changed, removed = diff_zones(self.base, zones)
+            if not (added or changed or removed):
+                return {"ok": True, "count": len(zones), "message": "Nothing changed, so nothing was saved."}
+            message = commit_message(added, changed, removed)
+            base, sha, overwritten, merged = self.base, self.sha, [], False
+            for attempt in range(3):
+                try:
+                    url, new_sha = self.gh.write(write_csv([], zones), sha, message)
+                    break
+                except GitHubError as e:
+                    if e.status not in (409, 422) or attempt == 2:
+                        return {"ok": False, "error": _explain(e)}
+                # Someone changed the file on GitHub since it was loaded: put these changes on top of theirs.
+                try:
+                    text, sha = self.gh.read()
+                except GitHubError as e:
+                    return {"ok": False, "error": _explain(e)}
+                theirs = parse_csv(text)[1]
+                zones, clash = merge_zones(base, zones, theirs)
+                base, merged = theirs, True
+                overwritten += [n for n in clash if n not in overwritten]
+                problems = validate(zones)
+                if problems:
+                    return {"ok": False, "problems": ["after merging the newer version on GitHub: " + p for p in problems]}
+            self.base, self.sha = copy.deepcopy(zones), new_sha
+        msg = f"Saved to {self.gh.branch} on GitHub. {message[len('Zone editor: '):]}."
+        if merged:
+            msg += " The file had changed on GitHub since you loaded it; those changes were kept and the list is refreshed."
+        if overwritten:
+            msg += " Also changed there, your version kept: " + ", ".join(overwritten) + "."
+        result = {"ok": True, "count": len(zones), "message": msg, "commit": url}
+        if merged:
+            result["zones"] = zones
+        return result
+
+
+def _explain(e):
+    if e.status == 401:
+        return f"{e} The GitHub token was refused. Make a new one (see the README) and start the editor again."
+    if e.status in (403, 404):
+        return (f"{e} Check that your GitHub token has 'Contents: read and write' on {GITHUB_REPO} "
+                "and that your account may push to it.")
+    if e.status == 0 and "CERTIFICATE" in str(e).upper():
+        return f"{e} On macOS, run 'Install Certificates.command' from your Python folder once."
+    return str(e)
+
+
+def find_token():
+    """A GitHub token from GITHUB_TOKEN / GH_TOKEN, the GitHub CLI (gh auth login), or typed in the terminal."""
+    for var in ("GITHUB_TOKEN", "GH_TOKEN"):
+        if os.environ.get(var, "").strip():
+            return os.environ[var].strip()
+    try:
+        out = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=10)
+        if out.returncode == 0 and out.stdout.strip():
+            return out.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    print("The editor saves to GitHub and needs a token with 'Contents: read and write' on " + GITHUB_REPO + ".")
+    print("See tools/zone-editor/README.md. The token is only kept in memory until you stop the editor.")
+    return getpass.getpass("GitHub token (input is hidden): ").strip()
+
+
+# ---------- web server ----------
 
 def make_handler(editor):
     page = os.path.join(HERE, "index.html")
@@ -269,17 +468,32 @@ def make_handler(editor):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Edit builtin-zones.csv in the browser.")
-    ap.add_argument("csv", nargs="?", default=DEFAULT_CSV, help="zone CSV to edit (default: the app's builtin-zones.csv)")
+    ap = argparse.ArgumentParser(description="Edit the app's built-in zone list in the browser. "
+                                 "By default every save is a commit on the main branch on GitHub.")
+    ap.add_argument("csv", nargs="?", help="edit this CSV file on this computer instead of GitHub")
+    ap.add_argument("--local", action="store_true", help="edit the repository's builtin-zones.csv on this computer instead of GitHub")
+    ap.add_argument("--branch", default=GITHUB_BRANCH, help="GitHub branch to save to (default: main)")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-browser", action="store_true", help="do not open the browser")
     a = ap.parse_args()
-    path = os.path.abspath(a.csv)
-    if not os.path.exists(path):
-        sys.exit(f"File not found: {path}")
-    server = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(Editor(path)))
+    if a.csv or a.local:
+        path = os.path.abspath(a.csv or DEFAULT_CSV)
+        if not os.path.exists(path):
+            sys.exit(f"File not found: {path}")
+        editor, what = Editor(path), path
+    else:
+        token = find_token()
+        if not token:
+            sys.exit("No GitHub token given. Use --local to edit the file on this computer instead.")
+        editor = GitHubEditor(GitHub(token, branch=a.branch))
+        try:
+            editor.gh.read()
+        except GitHubError as e:
+            sys.exit(_explain(e))
+        what = editor.label()
+    server = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(editor))
     url = f"http://127.0.0.1:{a.port}/"
-    print(f"Editing {path}\nOpen {url} (Ctrl+C to stop)")
+    print(f"Editing {what}\nOpen {url} (Ctrl+C to stop)")
     if not a.no_browser:
         threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
