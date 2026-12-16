@@ -56,6 +56,9 @@ Herenthout - Bouwelse Steenweg / Herenthoutse steenweg,51.146431,4.752935,51.157
 Herenthout - Itegemse Steenweg / 's Herenweg - richting zuidwest,51.123969,4.760606,51.102559,4.740510,70,,true,osm-20088630-20088632,false,51.123566 4.759879,false
 Ieper - Middelstraat - Noordschote - estimate,50.934789,2.822161,50.954525,2.810441,50,2360,true,man-lo-reninge-noordschote,true,,true
 Kortrijk - Rekkemsestraat,50.811904,3.235339,50.803354,3.221153,50,,true,osm-12405140-15665446,true,,false
+Leest - Centrum,51.031970,4.410477,51.034762,4.421313,30,892,true,man-leest-centrum,true,51.028238 4.421678|51.035903 4.417701,false
+Leest - Juniorslaan - 50,51.032194,4.406156,51.031970,4.410477,50,311,true,man-leest-juniorslaan-50,true,,false
+Leest - Juniorslaan - 70,51.031756,4.397407,51.032194,4.406156,70,618,true,man-leest-juniorslaan-70,true,,false
 Leest - Pastoor De Heuckstraat,51.035617,4.423467,51.034762,4.421313,30,198,true,man-leest-pastoor-de-heuckstraat,true,,false
 Lier - Liersesteenweg / Berlaarsesteenweg,51.125378,4.603199,51.119147,4.636661,70,,true,osm-19784690,true,,false
 Lievegem - Durmstraat,51.113124,3.562423,51.103978,3.567521,50,,true,osm-14946997-14947021,true,,false
@@ -68,6 +71,7 @@ Mechelen - Gijsbeekstraat - richting oost,51.011594,4.391364,51.008427,4.410799,
 Mechelen - Gijsbeekstraat - richting west,51.008387,4.411050,51.011606,4.391356,50,,true,osm-17354890,false,,false
 Mechelen - Kapellebaan - richting oost,51.012138,4.387925,51.011594,4.391364,50,,true,osm-17354884,false,,false
 Mechelen - Kapellebaan - richting west,51.011551,4.391482,51.012162,4.388139,70,,true,osm-17354891,false,,false
+Mechelen - Leestesteenweg,51.038512,4.436749,51.035617,4.423467,50,997,true,man-mechelen-leestesteenweg,true,,false
 Mechelen - Vijfhoek / Bruul - richting noord,51.022508,4.482127,51.028932,4.484652,30,,true,osm-11124364,false,,false
 Meise - Hoogstraat,50.953937,4.313274,50.951104,4.309422,30,,true,osm-17279920-17279921,true,,false
 N1 - Mechelen - Brusselsesteenweg,50.996303,4.474266,51.002868,4.473782,50,,true,osm-16278312-16278313,true,,false
