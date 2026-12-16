@@ -16,7 +16,7 @@ android {
         // Every CI build gets a higher version number, so Android always accepts it as an update.
         val build = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0
         versionCode = 100 + build
-        versionName = "0.3.$build"
+        versionName = "0.4.$build"
     }
 
     signingConfigs {

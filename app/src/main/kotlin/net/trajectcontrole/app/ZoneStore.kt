@@ -11,10 +11,13 @@ import net.trajectcontrole.engine.ZoneCsv
  * The user's zone list, kept as a CSV file in the app's private storage.
  *
  * The known Flemish zones shipped in assets/builtin-zones.csv are merged in once per app version,
- * see [BuiltinZones] for how the user's own edits and deletions are kept.
+ * see [BuiltinZones] for how the user's own edits and deletions are kept. The Built-in button
+ * downloads the newest list from GitHub ([BUILTIN_URL]); it is kept in [latestFile] and used
+ * instead of the shipped one until the next app update.
  */
 class ZoneStore(private val context: Context) {
     private val file = File(context.filesDir, "zones.csv")
+    private val latestFile = File(context.filesDir, "builtin-zones-latest.csv")
     private val prefs = context.getSharedPreferences("draft", Context.MODE_PRIVATE)
     private val builtinPrefs = context.getSharedPreferences("builtin_zones", Context.MODE_PRIVATE)
 
@@ -36,7 +39,11 @@ class ZoneStore(private val context: Context) {
     }
 
     private fun shippedZones(): List<Zone> = try {
-        context.assets.open(BUILTIN_ASSET).bufferedReader().use { ZoneCsv.parse(it.readText()).zones }
+        if (latestFile.exists()) {
+            ZoneCsv.parse(latestFile.readText()).zones
+        } else {
+            context.assets.open(BUILTIN_ASSET).bufferedReader().use { ZoneCsv.parse(it.readText()).zones }
+        }
     } catch (e: java.io.IOException) {
         emptyList()
     }
@@ -50,16 +57,33 @@ class ZoneStore(private val context: Context) {
             mergedFor = version
             return
         }
+        // A new app version ships a list at least as new as an earlier download.
+        latestFile.delete()
         val merged = BuiltinZones.merge(readFile(), shippedZones(), builtinState())
         builtinPrefs.edit().putLong("merged_for", version).apply()
         mergedFor = version
         writeFile(merged)
     }
 
-    /** Puts the zone list back to the shipped built-in zones the user deleted or edited. */
-    fun restoreBuiltin() {
-        builtinPrefs.edit().remove("deleted").remove("customized").apply()
-        save(BuiltinZones.merge(readFile().filterNot { BuiltinZones.isBuiltin(it.id) }, shippedZones(), builtinState()))
+    /**
+     * Takes [csv], the newest built-in list downloaded from GitHub, and merges it in. With
+     * [restore], built-in zones the user deleted or edited come back as the list has them;
+     * otherwise the user's edits and deletions are kept. Returns the number of zones in the list.
+     */
+    fun updateBuiltin(csv: String, restore: Boolean): Int {
+        val list = ZoneCsv.parse(csv).zones.filter { BuiltinZones.isBuiltin(it.id) }
+        require(list.isNotEmpty()) { "the downloaded list holds no zones" }
+        val tmp = File(latestFile.parentFile, "builtin-zones-latest.csv.tmp")
+        tmp.writeText(csv)
+        tmp.renameTo(latestFile)
+        val stored = if (restore) {
+            builtinPrefs.edit().remove("deleted").remove("customized").apply()
+            readFile().filterNot { BuiltinZones.isBuiltin(it.id) }
+        } else {
+            readFile()
+        }
+        save(BuiltinZones.merge(stored, list, builtinState()))
+        return list.size
     }
 
     fun save(zones: List<Zone>) {
@@ -133,6 +157,16 @@ class ZoneStore(private val context: Context) {
 
     companion object {
         const val BUILTIN_ASSET = "builtin-zones.csv"
+
+        /** The newest built-in list, as on the repository's main branch. */
+        const val BUILTIN_URL =
+            "https://raw.githubusercontent.com/${net.trajectcontrole.engine.CommunityZones.REPO}/main/app/src/main/assets/$BUILTIN_ASSET"
+
+        /**
+         * Whether [id] is a zone everyone has (built-in, or from the shared list in earlier app
+         * versions), so a report about it is a correction rather than a new zone.
+         */
+        fun isShared(id: String) = BuiltinZones.isBuiltin(id) || id.startsWith("c-")
 
         /** App version whose built-in list was merged in this process, to skip the prefs check. */
         @Volatile private var mergedFor = -1L

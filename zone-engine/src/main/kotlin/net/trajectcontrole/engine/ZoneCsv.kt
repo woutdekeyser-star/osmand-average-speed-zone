@@ -27,7 +27,8 @@ object ZoneCsv {
         text.lineSequence().forEachIndexed { index, raw ->
             val line = raw.trim().removePrefix("﻿")
             if (line.isEmpty() || line.startsWith("#")) return@forEachIndexed
-            val separator = if (';' in line) ';' else ','
+            // A semicolon inside a quoted name does not make it a semicolon file.
+            val separator = if (hasUnquoted(line, ';')) ';' else ','
             val f = splitLine(line, separator)
             // The header is the first line that is not blank or a comment.
             val isHeader = firstRow && f.getOrNull(1)?.replace(',', '.')?.toDoubleOrNull() == null
@@ -98,6 +99,14 @@ object ZoneCsv {
 
     private fun quote(s: String) =
         if (s.any { it == ',' || it == ';' || it == '"' || it == '\n' }) "\"" + s.replace("\"", "\"\"") + "\"" else s
+
+    private fun hasUnquoted(line: String, c: Char): Boolean {
+        var inQuotes = false
+        for (ch in line) {
+            if (ch == '"') inQuotes = !inQuotes else if (ch == c && !inQuotes) return true
+        }
+        return false
+    }
 
     private fun splitLine(line: String, sep: Char): List<String> {
         val out = mutableListOf<String>()

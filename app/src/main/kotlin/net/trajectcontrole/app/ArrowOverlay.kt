@@ -118,6 +118,18 @@ class ArrowOverlay(private val context: Context) {
         private const val WIDTH_DP = 110f
         private const val HEIGHT_DP = 140f
 
-        fun canShow(context: Context) = Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(context)
+        fun canShow(context: Context): Boolean {
+            if (Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(context)) return true
+            // Android 8 can keep answering false until the app restarts; the app-ops entry is up to date.
+            return try {
+                val ops = context.getSystemService(Context.APP_OPS_SERVICE) as android.app.AppOpsManager
+                @Suppress("DEPRECATION")
+                ops.checkOpNoThrow(
+                    android.app.AppOpsManager.OPSTR_SYSTEM_ALERT_WINDOW, android.os.Process.myUid(), context.packageName,
+                ) == android.app.AppOpsManager.MODE_ALLOWED
+            } catch (e: RuntimeException) {
+                false
+            }
+        }
     }
 }

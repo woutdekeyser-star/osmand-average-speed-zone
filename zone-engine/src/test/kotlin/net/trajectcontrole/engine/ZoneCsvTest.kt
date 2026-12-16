@@ -7,6 +7,14 @@ import kotlin.test.assertTrue
 
 class ZoneCsvTest {
     @Test
+    fun `a semicolon inside a quoted name survives a write and read`() {
+        val z = Zone("z1", "Leest; Mechelen", GeoPoint(51.03, 4.42), GeoPoint(51.04, 4.43), 50.0)
+        val r = ZoneCsv.parse(ZoneCsv.write(listOf(z)))
+        assertEquals(emptyList(), r.errors)
+        assertEquals(listOf(z), r.zones)
+    }
+
+    @Test
     fun `parses minimal lines with header, comments and defaults`() {
         val r = ZoneCsv.parse(
             """
