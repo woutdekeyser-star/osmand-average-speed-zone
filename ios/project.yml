@@ -1,0 +1,87 @@
+# XcodeGen project description: CI runs `xcodegen generate` to make Trajectcontrole.xcodeproj.
+# On a Mac: `brew install xcodegen`, then `cd ios && xcodegen generate` and open the project.
+name: Trajectcontrole
+options:
+  bundleIdPrefix: net.trajectcontrole
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "0.4.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+packages:
+  ZoneEngine:
+    path: ZoneEngine
+targets:
+  Trajectcontrole:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Sources
+      - path: App/Assets.xcassets
+      - path: Shared
+      - path: ../app/src/main/assets/builtin-zones.csv
+        buildPhase: resources
+    dependencies:
+      - package: ZoneEngine
+      - target: TrajectcontroleWidget
+        embed: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Trajectcontrole
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIBackgroundModes: [location, audio]
+        NSSupportsLiveActivities: true
+        NSLocationWhenInUseUsageDescription: "Trajectcontrole reads your position to measure your average speed in average-speed zones, also while OsmAnd is on screen."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Trajectcontrole reads your position to measure your average speed in average-speed zones, also while OsmAnd is on screen."
+        NSCameraUsageDescription: "Photos of cameras and speed signs for a zone report."
+        NSPhotoLibraryAddUsageDescription: "Report photos are saved in your photo library."
+        LSApplicationQueriesSchemes: [osmandmaps]
+        CFBundleURLTypes:
+          - CFBundleURLName: net.trajectcontrole.links
+            CFBundleURLSchemes: [trajectcontrole, geo]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: CSV
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.comma-separated-values-text]
+        LSSupportsOpeningDocumentsInPlace: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.trajectcontrole.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) MAIN_APP
+        TARGETED_DEVICE_FAMILY: "1"
+  TrajectcontroleWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+      - path: Shared
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Trajectcontrole
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.trajectcontrole.app.widget
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  Trajectcontrole:
+    build:
+      targets:
+        Trajectcontrole: all
+        TrajectcontroleWidget: all
+    archive:
+      config: Release
