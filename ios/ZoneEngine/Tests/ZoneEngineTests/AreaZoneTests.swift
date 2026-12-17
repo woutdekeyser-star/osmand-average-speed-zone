@@ -25,7 +25,7 @@ final class AreaZoneTests: XCTestCase {
     }
 
     func testWestInNorthOut() {
-        let events = run(ZoneTracker([village]), drive([(-800, 0), (0, 0), (0, 800)], kmh: 36))
+        let events = feed(ZoneTracker([village]), drive([(-800, 0), (0, 0), (0, 800)], kmh: 36))
         XCTAssertEqual(events.entered.count, 1)
         let exit = events.exits.single
         XCTAssertEqual(exit.reason, .completed)
@@ -37,17 +37,17 @@ final class AreaZoneTests: XCTestCase {
     }
 
     func testStraightThrough() {
-        let exit = run(ZoneTracker([village]), drive([(800, 0), (-800, 0)], kmh: 25)).exits.single
+        let exit = feed(ZoneTracker([village]), drive([(800, 0), (-800, 0)], kmh: 25)).exits.single
         XCTAssertEqual(exit.reason, .completed)
         XCTAssertEqual(exit.averageSpeedKmh, 25, accuracy: 0.5)
     }
 
     func testLeavingBySameCamera() {
-        XCTAssertEqual(run(ZoneTracker([village]), drive([(-800, 0), (-200, 0), (-800, 0)], kmh: 30)).exits.single.reason, .leftZone)
+        XCTAssertEqual(feed(ZoneTracker([village]), drive([(-800, 0), (-200, 0), (-800, 0)], kmh: 30)).exits.single.reason, .leftZone)
     }
 
     func testRoadOutsideDoesNotStart() {
-        XCTAssertTrue(run(ZoneTracker([village]), drive([(-1500, 700), (1500, 700)], kmh: 50)).isEmpty)
+        XCTAssertTrue(feed(ZoneTracker([village]), drive([(-1500, 700), (1500, 700)], kmh: 50)).isEmpty)
     }
 
     func testCamerasInTheMiddleAreRejected() {

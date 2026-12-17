@@ -27,4 +27,4 @@ extension Array where Element == ZoneEvent {
     var entered: [Zone] { compactMap { if case .entered(let z, _) = $0 { return z } else { return nil } } }
 }
 
-func run(_ tracker: ZoneTracker, _ fixes: [Fix]) -> [ZoneEvent] { fixes.flatMap { tracker.onFix($0) } }
+func feed(_ tracker: ZoneTracker, _ fixes: [Fix]) -> [ZoneEvent] { fixes.flatMap { tracker.onFix($0) } }
