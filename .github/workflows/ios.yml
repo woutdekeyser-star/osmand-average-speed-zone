@@ -1,0 +1,21 @@
+name: iOS
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["ios/**", "app/src/main/assets/builtin-zones.csv", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", "app/src/main/assets/builtin-zones.csv", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+jobs:
+  engine:
+    name: Zone engine tests (Swift)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Swift version
+        run: swift --version
+      - name: Test the zone engine
+        working-directory: ios/ZoneEngine
+        run: swift test
