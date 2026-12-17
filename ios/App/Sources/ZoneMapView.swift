@@ -32,6 +32,7 @@ private final class ZoneLine: MKPolyline {
     var color = UIColor.black
     var dash: [NSNumber]?
     var selected = false
+    var off = false
 }
 
 private final class ZoneArea: MKPolygon {
@@ -56,7 +57,7 @@ struct ZoneMap: UIViewRepresentable {
     func makeUIView(context: Context) -> MKMapView {
         let map = MKMapView()
         map.delegate = context.coordinator
-        // OpenStreetMap tiles, as in the Android app; iOS caches them, so areas seen before show offline.
+        // OpenStreetMap tiles, as in the Android app. They load only while this map is open.
         let tiles = MKTileOverlay(urlTemplate: "https://tile.openstreetmap.org/{z}/{x}/{y}.png")
         tiles.canReplaceMapContent = true
         tiles.maximumZ = 19
@@ -110,7 +111,7 @@ struct ZoneMap: UIViewRepresentable {
                 map.addOverlay(a, level: .aboveLabels)
             } else {
                 let l = ZoneLine(coordinates: &pts, count: pts.count)
-                l.zoneId = z.id; l.color = color; l.dash = dash; l.selected = isSel
+                l.zoneId = z.id; l.color = color; l.dash = dash; l.selected = isSel; l.off = !z.enabled
                 map.addOverlay(l, level: .aboveLabels)
             }
         }
@@ -142,7 +143,7 @@ struct ZoneMap: UIViewRepresentable {
             if let t = overlay as? MKTileOverlay { return MKTileOverlayRenderer(tileOverlay: t) }
             if let l = overlay as? ZoneLine {
                 let r = MKPolylineRenderer(polyline: l)
-                r.strokeColor = l.color.withAlphaComponent(l.dash == [4, 6] && !l.selected ? 0.6 : 0.86)
+                r.strokeColor = l.color.withAlphaComponent(l.off && !l.selected ? 0.6 : 0.86)
                 r.lineWidth = l.selected ? 6 : 4
                 r.lineCap = .round
                 r.lineDashPattern = l.dash
@@ -177,10 +178,10 @@ struct ZoneMap: UIViewRepresentable {
                 }
                 if z.isArea && inside && (best == nil || best!.1 > tolerance) { best = (z.id, tolerance) }
             }
-            guard let (id, d) = best, d <= tolerance else { return }
-            selectedId = id
+            guard let best, best.1 <= tolerance else { return }
+            selectedId = best.0
             parent.draw(map, self)
-            parent.onTap(id)
+            parent.onTap(best.0)
         }
 
         static func segmentDistance(_ p: CGPoint, _ a: CGPoint, _ b: CGPoint) -> CGFloat {

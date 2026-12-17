@@ -92,9 +92,12 @@ final class PiPArrow: NSObject, ObservableObject, AVPictureInPictureSampleBuffer
 
     private static func sampleBuffer(from image: CGImage) -> CMSampleBuffer? {
         var pixel: CVPixelBuffer?
-        let attrs = [kCVPixelBufferCGImageCompatibilityKey: true, kCVPixelBufferCGBitmapContextCompatibilityKey: true,
-                     kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary
-        CVPixelBufferCreate(kCFAllocatorDefault, image.width, image.height, kCVPixelFormatType_32BGRA, attrs, &pixel)
+        let attrs: [CFString: Any] = [
+            kCVPixelBufferCGImageCompatibilityKey: true,
+            kCVPixelBufferCGBitmapContextCompatibilityKey: true,
+            kCVPixelBufferIOSurfacePropertiesKey: [String: Any]()
+        ]
+        CVPixelBufferCreate(kCFAllocatorDefault, image.width, image.height, kCVPixelFormatType_32BGRA, attrs as CFDictionary, &pixel)
         guard let pixel else { return nil }
         CVPixelBufferLockBaseAddress(pixel, [])
         let ctx = CGContext(
