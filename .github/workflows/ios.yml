@@ -53,6 +53,10 @@ jobs:
         run: |
           mkdir -p build/Payload
           cp -R build/Trajectcontrole.xcarchive/Products/Applications/Trajectcontrole.app build/Payload/
+          # The Live Activity widget and the built-in zone list must be inside.
+          ls build/Payload/Trajectcontrole.app/PlugIns/TrajectcontroleWidget.appex
+          ls -l build/Payload/Trajectcontrole.app/builtin-zones.csv
+          du -sh build/Payload/Trajectcontrole.app
           cd build && zip -qry Trajectcontrole-unsigned.ipa Payload && ls -l Trajectcontrole-unsigned.ipa
       - name: Upload .ipa
         uses: actions/upload-artifact@v4

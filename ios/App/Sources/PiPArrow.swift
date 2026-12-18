@@ -86,8 +86,9 @@ final class PiPArrow: NSObject, ObservableObject, AVPictureInPictureSampleBuffer
         let renderer = ImageRenderer(content: content.frame(width: size.width, height: size.height).background(Color.black))
         renderer.scale = 2
         guard let cg = renderer.cgImage, let buffer = PiPArrow.sampleBuffer(from: cg) else { return }
-        if layer.status == .failed { layer.flush() }
-        layer.enqueue(buffer)
+        let renderer2 = layer.sampleBufferRenderer
+        if renderer2.status == .failed { renderer2.flush() }
+        renderer2.enqueue(buffer)
     }
 
     private static func sampleBuffer(from image: CGImage) -> CMSampleBuffer? {
