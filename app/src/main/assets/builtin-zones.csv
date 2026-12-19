@@ -4,7 +4,7 @@ A11 - Brugge - richting noordoost - estimate,51.267130,3.200725,51.292126,3.2473
 A11 - Knokke-Heist - richting oost - estimate,51.300124,3.266175,51.307235,3.317553,120,3700,true,man-est-a011-knokke-heist-3-7-positief,false,,true
 A11 - Knokke-Heist - richting west - estimate,51.306926,3.319878,51.293996,3.251110,120,5500,true,man-est-a011-brugge-5-5-positief,false,,true
 A12 - Antwerpen - richting noord - estimate,51.160271,4.384245,51.186984,4.401625,90,3500,true,man-est-a012-antwerpen-3-5-positief,false,,true
-A12 - Meise,50.977623,4.315609,50.948782,4.317895,120,3427,true,man-est-a012-meise-3-4-negatief,true,,false
+A12 - Meise,50.970658,4.315782,50.948782,4.317895,120,3427,true,man-est-a012-meise-3-4-negatief,true,,false
 A12 - Meise - richting zuidoost,50.948787,4.317919,50.921933,4.339442,120,2900,true,man-est-a012-meise-2-9-positief,false,,false
 Asse - Kasteelstraat,50.933055,4.224668,50.930058,4.227329,30,,true,osm-18614428,true,,false
 Beersel - Beerselsestraat,50.762962,4.284929,50.768050,4.276788,50,,true,osm-21232421-21232422,true,,false
@@ -282,7 +282,8 @@ N9 - Lievegem - Grote Baan - estimate,51.108698,3.615423,51.095688,3.641016,70,2
 N9 - Zuienkerke - Oostendse Steenweg - estimate,51.248253,3.126861,51.238191,3.093672,70,2700,true,man-est-n009-de-haan-2-7-beide,true,,true
 Oudsbergen - Weg naar Opoeteren,51.050995,5.610169,51.053857,5.619308,50,,true,osm-17287330-17287331,true,,false
 Oudsbergen - Weg naar Zwartberg,51.028327,5.533585,51.031280,5.543244,50,,true,osm-17287511-17287512,true,,false
-R0 - Machelen - richting west,50.907046,4.430204,50.911890,4.394476,50,,true,osm-18621624,false,50.911819 4.396884,false
+R0 - Machelen - Richting Oost,50.911780,4.394443,50.906967,4.430149,50,2926,true,man-r0-machelen-richting-oost,false,,false
+R0 - Machelen - Richting West,50.906068,4.431089,50.911819,4.396884,50,2888,true,osm-18621624,false,50.905828 4.431880,false
 R12 - Mechelen - Koningin Astridlaan - richting zuid,51.026980,4.469785,51.022740,4.472266,50,,true,osm-17452556,false,,false
 R13 - Turnhout - Kempenlaan - estimate,51.315222,4.922479,51.334393,4.914638,70,2410,true,man-est-r013-turnhout-2-41-beide,true,,true
 R13 - Turnhout - Nassaulaan - estimate,51.333842,4.914019,51.309086,5.004939,70,8910,true,man-est-r013-turnhout-8-91-beide,true,,true
