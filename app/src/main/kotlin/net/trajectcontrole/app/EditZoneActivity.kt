@@ -680,16 +680,37 @@ class EditZoneActivity : Activity() {
             .setTitle("Send report")
             .setMessage(steps)
             .setPositiveButton("Email") { _, _ -> if (sendEmail(report, version)) done() }
-            .setNeutralButton("GitHub") { _, _ ->
-                try {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ZoneReports.issueUrl(report, version))))
-                    done()
-                } catch (e: ActivityNotFoundException) {
-                    toast("No browser found to open GitHub.")
-                }
-            }
+            .setNeutralButton("GitHub") { _, _ -> if (photos.isEmpty()) openGitHub(report, version) else explainGitHubPhotos(report, version) }
             .setNegativeButton("Cancel", null)
             .show()
+    }
+
+    /**
+     * GitHub's issue form can't receive files through a link, so the photos have to be attached by
+     * hand in the form's Photos box. Say so, with the file names, before opening GitHub.
+     */
+    private fun explainGitHubPhotos(report: ZoneReport, version: String) {
+        val names = report.photos.joinToString("\n") { "• ${it.fileName}" }
+        AlertDialog.Builder(this)
+            .setTitle("Attach the photos on GitHub")
+            .setMessage(
+                "GitHub can't receive photos from the app; you attach them in the form yourself.\n\n" +
+                    "Scroll down to Photos, tap that box, then the paperclip or \"Paste, drop, or click to add files\", " +
+                    "and pick these from Pictures/${ReportPhotos.ALBUM}:\n\n$names\n\n" +
+                    "Wait until each photo shows as a link in the box, then tap Create.",
+            )
+            .setPositiveButton("Open GitHub") { _, _ -> openGitHub(report, version) }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun openGitHub(report: ZoneReport, version: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ZoneReports.issueUrl(report, version))))
+            done()
+        } catch (e: ActivityNotFoundException) {
+            toast("No browser found to open GitHub.")
+        }
     }
 
     /**

@@ -160,10 +160,22 @@ object ZoneReports {
             "length_m" to (zone.lengthMeters?.let { num(it) } ?: ""),
             "notes" to notes,
             "evidence" to evidence(report, appVersion),
+            "photos" to photoReminder(report),
         )
         return "https://github.com/${CommunityZones.REPO}/issues/new?" + fields.filterValues { it.isNotEmpty() }.entries
             .joinToString("&") { (k, v) -> k + "=" + URLEncoder.encode(v, "UTF-8").replace("+", "%20") }
     }
+
+    /**
+     * Text put in the issue form's Photos box. GitHub can't take files through a link, so the user
+     * has to attach the photos there by hand; this tells them which ones.
+     */
+    fun photoReminder(report: ZoneReport): String =
+        if (report.photos.isEmpty()) "" else buildString {
+            append("Attach these photos from the Trajectcontrole album here (tap this box, then pick the files):")
+            report.photos.forEach { append("\n- ").append(it.fileName) }
+            append("\n")
+        }
 
     /**
      * Where the app sends reports by email; the moderator puts approved ones in the community list.
