@@ -20,7 +20,6 @@ import android.widget.Toast
 import net.trajectcontrole.engine.GeoPoint
 import net.trajectcontrole.engine.SharedLocation
 import net.trajectcontrole.engine.Zone
-import net.trajectcontrole.engine.ZoneReports
 
 /**
  * The main screen: start and stop the zone monitor, the zone list (tap a zone to open its edit
@@ -33,15 +32,12 @@ class MainActivity : Activity() {
     private lateinit var toggle: Button
     private lateinit var overlayButton: Button
     private lateinit var draft: TextView
-    private lateinit var pendingReports: TextView
-    private lateinit var reports: ReportStore
     private lateinit var adapter: ArrayAdapter<String>
     private var zones: List<Zone> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         store = ZoneStore(this)
-        reports = ReportStore(this)
         setContentView(buildLayout())
         handleShare(intent)
     }
@@ -58,17 +54,13 @@ class MainActivity : Activity() {
         }
     }
 
-    private val reportChanged: () -> Unit = { refresh() }
-
     override fun onResume() {
         super.onResume()
-        TrackingService.reportListeners += reportChanged
         ticker.run()
     }
 
     override fun onPause() {
         status.removeCallbacks(ticker)
-        TrackingService.reportListeners -= reportChanged
         super.onPause()
     }
 
@@ -92,11 +84,6 @@ class MainActivity : Activity() {
             setPadding(0, pad / 2, 0, pad / 2)
             setOnClickListener { onDraftClicked() }
         }
-        pendingReports = TextView(this).apply {
-            setPadding(0, pad / 2, 0, pad / 2)
-            setTextColor(android.graphics.Color.rgb(230, 81, 0))
-            setOnClickListener { pickPendingReport() }
-        }
         val manageButton = Button(this).apply {
             text = "Manage zones"
             setOnClickListener { ManageZonesActivity.open(this@MainActivity) }
@@ -116,7 +103,6 @@ class MainActivity : Activity() {
         root.addView(toggle)
         root.addView(overlayButton)
         root.addView(draft)
-        root.addView(pendingReports)
         root.addView(manageButton)
         root.addView(mapButton)
         root.addView(TextView(this).apply {
@@ -171,18 +157,6 @@ class MainActivity : Activity() {
         overlayButton.visibility = if (ArrowOverlay.canShow(this)) View.GONE else View.VISIBLE
         toggle.text = if (TrackingService.isRunning) "Stop monitoring" else "Start monitoring"
 
-        val waiting = reports.pending().size
-        val recording = reports.recordingStart != null
-        pendingReports.visibility = if (waiting == 0 && !recording) View.GONE else View.VISIBLE
-        pendingReports.text = listOfNotNull(
-            if (recording) "Recording a zone report: camera 1 saved, tap Camera here at the last camera." else null,
-            when (waiting) {
-                0 -> null
-                1 -> "1 zone report from driving is waiting. Tap to finish and send it."
-                else -> "$waiting zone reports from driving are waiting. Tap to finish one."
-            },
-        ).joinToString("\n")
-
         val s = store.draftStart
         val e = store.draftEnd
         val extra = store.draftExtra.size
@@ -230,25 +204,6 @@ class MainActivity : Activity() {
         if (zones.none { it.enabled }) toast("No zones yet: add one under Manage zones so there is something to monitor.")
         TrackingService.start(this)
         toggle.postDelayed({ refresh() }, 300)
-    }
-
-    // --- Reports recorded while driving --------------------------------------------------------
-
-    private fun pickPendingReport() {
-        val list = reports.pending()
-        if (list.isEmpty()) return
-        if (list.size == 1) {
-            EditZoneActivity.open(this, pendingId = list[0].id)
-            return
-        }
-        val fmt = java.text.SimpleDateFormat("d MMM HH:mm", java.util.Locale.getDefault())
-        AlertDialog.Builder(this)
-            .setTitle("Finish which report?")
-            .setItems(list.map { "Recorded ${fmt.format(java.util.Date(it.start.timeMillis))}, ${ZoneReports.length(it.track).toInt()} m" }.toTypedArray()) { _, i ->
-                EditZoneActivity.open(this, pendingId = list[i].id)
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
     }
 
     // --- Points shared from OsmAnd ------------------------------------------------------------

@@ -27,19 +27,6 @@ class IconFactory(private val context: Context) {
             ArrowArt.draw(c, w * 0.8f, h, over, label, showUnit = false)
         }
 
-    /** A camera for the Report camera widget, orange while the first camera is saved. */
-    fun cameraUri(recording: Boolean): String = uri(if (recording) "camera_on" else "camera_off", 128, 128) { c, w, h ->
-        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-            color = if (recording) android.graphics.Color.rgb(239, 108, 0) else android.graphics.Color.rgb(55, 71, 79)
-        }
-        c.drawRoundRect(android.graphics.RectF(w * 0.36f, h * 0.2f, w * 0.64f, h * 0.34f), 6f, 6f, paint)
-        c.drawRoundRect(android.graphics.RectF(w * 0.1f, h * 0.28f, w * 0.9f, h * 0.82f), 16f, 16f, paint)
-        paint.color = android.graphics.Color.WHITE
-        c.drawCircle(w * 0.5f, h * 0.55f, w * 0.19f, paint)
-        paint.color = if (recording) android.graphics.Color.rgb(239, 108, 0) else android.graphics.Color.rgb(55, 71, 79)
-        c.drawCircle(w * 0.5f, h * 0.55f, w * 0.12f, paint)
-    }
-
     private fun safe(label: String) = label.replace(',', '_')
 
     private fun uri(name: String, width: Int, height: Int, draw: (Canvas, Float, Float) -> Unit): String = uris.getOrPut(name) {

@@ -64,6 +64,8 @@ class ZoneReportTest {
         assertTrue("1111 m from camera 1 ⚠️ far from the camera" in ev, ev)
         assertTrue("2223 m by GPS" in ev || "2224 m by GPS" in ev, ev)
         assertTrue("Track (2 points)" in ev, ev)
+        val photos = p["photos"]!!
+        assertTrue("- TC_1_sign.jpg" in photos && "- TC_2_cam1.jpg" in photos, photos)
     }
 
     @Test
@@ -72,6 +74,7 @@ class ZoneReportTest {
         assertFalse("zone_id" in p)
         assertEquals("new zone", p["report"])
         assertTrue("Photos: none" in p["evidence"]!!)
+        assertFalse("photos" in p)
         assertEquals("N36 Roeselare", ZoneReports.confirmedName("N36 Roeselare (estimate)"))
         assertTrue(ZoneReports.isEstimate(zone.copy(name = "A (estimate)")))
         assertEquals("A11 - Brugge - richting noordoost", ZoneReports.confirmedName("A11 - Brugge - richting noordoost - estimate"))

@@ -36,8 +36,8 @@ import net.trajectcontrole.engine.ZoneReport
 import net.trajectcontrole.engine.ZoneReports
 
 /**
- * The edit zone screen. Opened without a zone it shows three buttons: a new zone while driving
- * (one tap at each camera), a new zone now (entered by hand or from photos), or a change to a zone
+ * The edit zone screen. Opened without a zone it shows two buttons: a new zone (entered by hand or
+ * from photos taken at each camera), or a change to a zone
  * nearby. With a zone it shows the zone's details, and for a zone everyone has (built-in) buttons
  * for the kind of change to report: speed limit, camera position, cameras gone, estimate right.
  *
@@ -48,12 +48,10 @@ import net.trajectcontrole.engine.ZoneReports
  */
 class EditZoneActivity : Activity() {
     private lateinit var store: ZoneStore
-    private lateinit var reports: ReportStore
     private lateinit var kind: ZoneReport.Kind
     private var change: String? = null
     private var original: Zone? = null
     private var targetId: String? = null
-    private var pending: ReportStore.Pending? = null
     private val fromDraft get() = intent.getBooleanExtra(EXTRA_FROM_DRAFT, false)
 
     private lateinit var name: EditText
@@ -74,7 +72,6 @@ class EditZoneActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        reports = ReportStore(this)
         store = ZoneStore(this)
         if (intent.getBooleanExtra(EXTRA_CHOOSER, false)) {
             title = "Add or change a zone"
@@ -84,7 +81,6 @@ class EditZoneActivity : Activity() {
         val zoneId = intent.getStringExtra(EXTRA_ZONE_ID)
         original = zoneId?.let { id -> store.load().firstOrNull { it.id == id } }
         change = intent.getStringExtra(EXTRA_CHANGE)
-        pending = intent.getStringExtra(EXTRA_PENDING_ID)?.let { reports.find(it) }
         val orig = original
         if (zoneId != null && orig == null) {
             Toast.makeText(this, "This zone is no longer in your list.", Toast.LENGTH_LONG).show()
@@ -108,7 +104,7 @@ class EditZoneActivity : Activity() {
         renderPhotos()
     }
 
-    // --- Add or change a zone: the three choices ----------------------------------------------
+    // --- Add or change a zone: the choices ----------------------------------------------
 
     private fun buildChooser(): View {
         val pad = (16 * resources.displayMetrics.density).toInt()
@@ -121,7 +117,6 @@ class EditZoneActivity : Activity() {
             textSize = 18f
             setPadding(0, 0, 0, pad / 2)
         })
-        root.addView(bigButton("New zone: register while driving by tapping the screen when passing a camera") { explainOneTap() })
         root.addView(bigButton("New zone: register manually") {
             open(this)
             finish()
@@ -136,36 +131,6 @@ class EditZoneActivity : Activity() {
         val pad = (12 * resources.displayMetrics.density).toInt()
         setPadding(pad, pad, pad, pad)
         setOnClickListener { onClick() }
-    }
-
-    private fun explainOneTap() {
-        AlertDialog.Builder(this)
-            .setTitle("New zone while driving")
-            .setMessage(
-                "Tap Camera here when you pass the first camera, and again at the last one. The app saves both " +
-                    "positions and the road in between, with a beep each time.\n\n" +
-                    "The button is in this app's notification while monitoring runs. For a button on OsmAnd's map, " +
-                    "open Menu, Configure screen, Left panel, Add widget, Trajectcontrole, Report camera.\n\n" +
-                    "When you're parked, the zone waits on the main screen: add the speed limit and photos, then " +
-                    "save it or send it.",
-            )
-            .setPositiveButton(if (TrackingService.isRunning) "OK" else "Start monitoring") { _, _ ->
-                if (!TrackingService.isRunning) startMonitoring()
-            }
-            .show()
-    }
-
-    private fun startMonitoring() {
-        val needed = buildList {
-            add(Manifest.permission.ACCESS_FINE_LOCATION)
-            if (android.os.Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
-        }.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
-        if (needed.isNotEmpty()) {
-            requestPermissions(needed.toTypedArray(), REQ_MONITOR_PERMISSIONS)
-            return
-        }
-        TrackingService.start(this)
-        toast("Monitoring started.")
     }
 
     /** The zones closest to the phone's last known position, to pick the one that changed. */
@@ -337,32 +302,10 @@ class EditZoneActivity : Activity() {
                 }
             })
         }
-        if (pending != null) {
-            form.addView(Button(this).apply {
-                text = "Discard this report"
-                setOnClickListener {
-                    AlertDialog.Builder(this@EditZoneActivity)
-                        .setMessage("Delete this zone report?")
-                        .setPositiveButton("Delete") { _, _ ->
-                            reports.remove(pending!!.id)
-                            finish()
-                        }
-                        .setNegativeButton("Cancel", null)
-                        .show()
-                }
-            })
-        }
         return ScrollView(this).apply { addView(form) }
     }
 
     private fun intro(): String = when {
-        pending != null -> {
-            val p = pending!!
-            "Recorded while driving: camera 1 and camera 2 and ${ZoneReports.length(p.track).toInt()} m of road " +
-                "in between. Add the name and the speed limit. Then save the zone or send the zone to the " +
-                "moderator so it can go in the built-in list for everyone. Photos of both cameras " +
-                "and the sign help the moderator approve it."
-        }
         change == CHANGE_SPEED -> "Enter the new speed limit and take a photo of the speed sign."
         change == CHANGE_POSITION ->
             "Stand where the camera really is and take a photo of it: the app offers to move the camera to " +
@@ -378,7 +321,6 @@ class EditZoneActivity : Activity() {
 
     private fun prefill() {
         val z = original
-        val p = pending
         if (z != null) {
             name.setText(if (change == CHANGE_CONFIRM) ZoneReports.confirmedName(z.name) else z.name)
             limit.setText(z.maxSpeedKmh.toInt().toString())
@@ -392,8 +334,6 @@ class EditZoneActivity : Activity() {
                 limit.hint = "New speed limit (was ${z.maxSpeedKmh.toInt()} km/h)"
                 limit.requestFocus()
             }
-        } else if (p != null) {
-            cameras.setText(pt(p.start.point) + "\n" + pt(p.end.point))
         } else if (fromDraft) {
             // Cameras shared from OsmAnd (long-press on the map, Share).
             cameras.setText(listOfNotNull(store.draftStart, store.draftEnd).plus(store.draftExtra).joinToString("\n") { pt(it) })
@@ -432,14 +372,6 @@ class EditZoneActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == REQ_MONITOR_PERMISSIONS) {
-            if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-                startMonitoring()
-            } else {
-                toast("Location permission is needed to record the cameras.")
-            }
-            return
-        }
         val target = waitingPermissionFor ?: return
         waitingPermissionFor = null
         if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
@@ -635,7 +567,6 @@ class EditZoneActivity : Activity() {
             return
         }
         store.upsert(zone)
-        pending?.let { reports.remove(it.id) }
         clearDraft()
         toast("Saved in your zone list.")
         finish()
@@ -653,7 +584,7 @@ class EditZoneActivity : Activity() {
             CHANGE_POSITION -> "camera in another place"
             CHANGE_REMOVED -> "cameras are gone"
             CHANGE_CONFIRM -> "estimated zone confirmed"
-            else -> if (pending != null) "recorded with the one-tap button while driving" else ""
+            else -> ""
         }
         val report = ZoneReport(
             kind = kind,
@@ -662,7 +593,6 @@ class EditZoneActivity : Activity() {
             reason = reason,
             notes = notes.text.toString(),
             photos = photos.sortedBy { it.camera ?: 99 },
-            track = pending?.track ?: emptyList(),
         )
         val version = try {
             packageManager.getPackageInfo(packageName, 0).versionName ?: "?"
@@ -680,46 +610,106 @@ class EditZoneActivity : Activity() {
             .setTitle("Send report")
             .setMessage(steps)
             .setPositiveButton("Email") { _, _ -> if (sendEmail(report, version)) done() }
-            .setNeutralButton("GitHub") { _, _ ->
-                try {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ZoneReports.issueUrl(report, version))))
-                    done()
-                } catch (e: ActivityNotFoundException) {
-                    toast("No browser found to open GitHub.")
-                }
-            }
+            .setNeutralButton("GitHub") { _, _ -> if (photos.isEmpty()) openGitHub(report, version) else explainGitHubPhotos(report, version) }
             .setNegativeButton("Cancel", null)
             .show()
     }
 
     /**
-     * Opens an email app with the report and the photos attached. Only email apps are offered
-     * (the mailto: selector), so the photos can't end up in a chat app by mistake.
+     * GitHub's issue form can't receive files through a link, so the photos have to be attached by
+     * hand in the form's Photos box. Say so, with the file names, before opening GitHub.
+     */
+    private fun explainGitHubPhotos(report: ZoneReport, version: String) {
+        val names = report.photos.joinToString("\n") { "• ${it.fileName}" }
+        AlertDialog.Builder(this)
+            .setTitle("Attach the photos on GitHub")
+            .setMessage(
+                "GitHub can't receive photos from the app; you attach them in the form yourself.\n\n" +
+                    "Scroll down to Photos, tap that box, then the paperclip or \"Paste, drop, or click to add files\", " +
+                    "and pick these from Pictures/${ReportPhotos.ALBUM}:\n\n$names\n\n" +
+                    "Wait until each photo shows as a link in the box, then tap Create.",
+            )
+            .setPositiveButton("Open GitHub") { _, _ -> openGitHub(report, version) }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun openGitHub(report: ZoneReport, version: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ZoneReports.issueUrl(report, version))))
+            done()
+        } catch (e: ActivityNotFoundException) {
+            toast("No browser found to open GitHub.")
+        }
+    }
+
+    /**
+     * Opens an email app with the report and the photos attached. Only email apps are offered,
+     * so the photos can't end up in a chat app by mistake.
+     *
+     * Email apps are found by asking which apps handle a "mailto:" link; the SEND intent with the
+     * attachments is then addressed to each of those apps by package name. (The earlier approach,
+     * a SEND intent with a mailto: selector, is rejected by recent Android versions for Gmail,
+     * which showed up as "No email app found" with Gmail installed.)
      */
     private fun sendEmail(report: ZoneReport, version: String): Boolean {
         val uris = ArrayList(report.photos.mapNotNull { p ->
             ReportPhotos.sharedFile(this, p.fileName)?.let { FileProvider.getUriForFile(this, "$packageName.fileprovider", it) }
         })
-        val intent = Intent(if (uris.isEmpty()) Intent.ACTION_SEND else Intent.ACTION_SEND_MULTIPLE)
+        val send = Intent(if (uris.isEmpty()) Intent.ACTION_SEND else Intent.ACTION_SEND_MULTIPLE)
             .setType(if (uris.isEmpty()) "text/plain" else "image/jpeg")
             .putExtra(Intent.EXTRA_EMAIL, arrayOf(ZoneReports.REPORT_EMAIL))
             .putExtra(Intent.EXTRA_SUBJECT, ZoneReports.emailSubject(report))
             .putExtra(Intent.EXTRA_TEXT, ZoneReports.emailBody(report, version))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         if (uris.isNotEmpty()) {
-            intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
-            intent.clipData = ClipData.newRawUri("photo", uris[0]).apply { uris.drop(1).forEach { addItem(ClipData.Item(it)) } }
+            send.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+            send.clipData = ClipData.newRawUri("photo", uris[0]).apply { uris.drop(1).forEach { addItem(ClipData.Item(it)) } }
         }
-        intent.selector = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
         if (uris.size < report.photos.size) toast("Some photos were cleared from the app's cache: attach them from the gallery.")
+
+        // Gmail is always tried, even if it doesn't show up as a mailto: handler on this phone.
+        val mailApps = (emailPackages() + GMAIL).distinct()
+        val targets = mailApps.map { Intent(send).setPackage(it) }
+            .filter { resolves(it) }
+        val launch = when {
+            targets.size == 1 -> targets[0]
+            targets.size > 1 -> Intent.createChooser(targets[0], "Send report with")
+                .putExtra(Intent.EXTRA_INITIAL_INTENTS, targets.drop(1).toTypedArray())
+            else -> {
+                // No email app recognised: let the user pick any app that can send the report.
+                toast("Pick your email app to send the report.")
+                Intent.createChooser(send, "Send report with")
+            }
+        }
         return try {
-            startActivity(intent)
+            startActivity(launch)
             true
         } catch (e: ActivityNotFoundException) {
-            toast("No email app found. Use GitHub instead.")
+            toast("Couldn't open an app to send the report. Use GitHub instead.")
             false
         }
     }
+
+    /** Packages of the apps that handle mailto: links (Gmail, Outlook, K-9, ...). */
+    @Suppress("DEPRECATION")
+    private fun emailPackages(): List<String> {
+        val mailto = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+        val found = if (android.os.Build.VERSION.SDK_INT >= 33) {
+            packageManager.queryIntentActivities(mailto, PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()))
+        } else {
+            packageManager.queryIntentActivities(mailto, PackageManager.MATCH_DEFAULT_ONLY)
+        }
+        return found.map { it.activityInfo.packageName }.distinct()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun resolves(intent: Intent): Boolean =
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            packageManager.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong())).isNotEmpty()
+        } else {
+            packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY).isNotEmpty()
+        }
 
     private fun clearDraft() {
         if (!fromDraft) return
@@ -729,7 +719,6 @@ class EditZoneActivity : Activity() {
     }
 
     private fun done() {
-        pending?.let { reports.remove(it.id) }
         clearDraft()
         finish()
     }
@@ -766,18 +755,17 @@ class EditZoneActivity : Activity() {
     companion object {
         const val EXTRA_ZONE_ID = "zone_id"
         const val EXTRA_CHANGE = "change"
-        const val EXTRA_PENDING_ID = "pending_id"
         const val EXTRA_CHOOSER = "chooser"
         const val EXTRA_FROM_MAP = "from_map"
         const val EXTRA_FROM_DRAFT = "from_draft"
         const val CHANGE_SPEED = "speed"
+        private const val GMAIL = "com.google.android.gm"
         const val CHANGE_POSITION = "position"
         const val CHANGE_REMOVED = "removed"
         const val CHANGE_CONFIRM = "confirm"
 
         private const val REQ_PHOTO = 1
         private const val REQ_PERMISSIONS = 2
-        private const val REQ_MONITOR_PERMISSIONS = 3
         private const val SIGN = -1
         private const val RECENT_FIX_MILLIS = 20_000L
         private const val LOCATION_WAIT_MILLIS = 20_000L
@@ -792,12 +780,11 @@ class EditZoneActivity : Activity() {
         private const val ID_NOTES = 0x7f0a1006
         private const val ID_ENABLED = 0x7f0a1007
 
-        /** The edit zone screen for one zone, a change to it, a zone recorded while driving, or a new zone. */
+        /** The edit zone screen for one zone, a change to it, or a new zone. */
         fun open(
             context: Context,
             zoneId: String? = null,
             change: String? = null,
-            pendingId: String? = null,
             fromMap: Boolean = false,
             fromDraft: Boolean = false,
         ) {
@@ -805,13 +792,12 @@ class EditZoneActivity : Activity() {
                 Intent(context, EditZoneActivity::class.java)
                     .putExtra(EXTRA_ZONE_ID, zoneId)
                     .putExtra(EXTRA_CHANGE, change)
-                    .putExtra(EXTRA_PENDING_ID, pendingId)
                     .putExtra(EXTRA_FROM_MAP, fromMap)
                     .putExtra(EXTRA_FROM_DRAFT, fromDraft),
             )
         }
 
-        /** Add or change a zone: the three choices. */
+        /** Add or change a zone: the choices. */
         fun openChooser(context: Context) {
             context.startActivity(Intent(context, EditZoneActivity::class.java).putExtra(EXTRA_CHOOSER, true))
         }

@@ -34,9 +34,7 @@ attached. The email ends with a prefilled issue link: open it, attach the photos
 `approved` to publish. Reporters with a GitHub account can open the issue themselves instead.
 
 The app fills in the form, including **App evidence**: for every photo taken in the app, where and
-when it was taken and how far from the camera it shows (⚠️ when more than 150 m), and for a zone
-recorded with the one-tap button, the length and a simplified track of the road driven between the
-cameras. The reporter attaches the photos in the **Photos** box; each photo also shows its position
+when it was taken and how far from the camera it shows (⚠️ when more than 150 m). The reporter attaches the photos in the **Photos** box; each photo also shows its position
 and time printed along the bottom, since GitHub strips the files' metadata. The check comment says
 how many photos the app recorded and how many are attached.
 
