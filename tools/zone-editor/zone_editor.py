@@ -301,7 +301,7 @@ class GitHub:
             "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {self.token}",
             "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "trajectcontrole-zone-editor",
+            "User-Agent": "average-speed-zone-editor",
             "Content-Type": "application/json",
         })
         try:

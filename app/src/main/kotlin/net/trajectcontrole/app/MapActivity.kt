@@ -155,9 +155,9 @@ class MapActivity : Activity() {
         val pts = (zone?.let { outline(it) } ?: zones.flatMap { it.cameras })
             .map { GeoPoint(it.lat, it.lon) }
         if (pts.isEmpty()) {
-            // No zones at all: show Flanders.
+            // No zones at all: show the middle of Belgium.
             map.controller.setZoom(8.5)
-            map.controller.setCenter(GeoPoint(51.0, 4.3))
+            map.controller.setCenter(GeoPoint(50.85, 4.35))
             return
         }
         val box = BoundingBox.fromGeoPoints(pts)

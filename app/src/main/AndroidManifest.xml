@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Keeps the nightly zone download planned after a restart of the phone. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Draws the arrow pop-up over OsmAnd. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- Saves report photos in the gallery; only needed up to Android 9. -->
@@ -87,6 +89,17 @@
         <activity
             android:name=".MapActivity"
             android:exported="false" />
+
+        <!-- Version, zone list and its nightly download, OsmAnd connection, credits. -->
+        <activity
+            android:name=".AboutActivity"
+            android:exported="false" />
+
+        <!-- Downloads the built-in zone list every night. -->
+        <service
+            android:name=".BuiltinUpdateJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <service
             android:name=".TrackingService"

@@ -58,7 +58,7 @@ class BuiltinZonesTest {
             ?: java.io.File("../app/src/main/assets/builtin-zones.csv").readText()
         val result = ZoneCsv.parse(text)
         assertEquals(emptyList(), result.errors)
-        assertTrue(result.zones.size > 100, "expected the Flemish list, got ${result.zones.size} zones")
+        assertTrue(result.zones.size > 100, "expected the full list, got ${result.zones.size} zones")
         assertTrue(result.zones.all { BuiltinZones.isBuiltin(it.id) })
         assertEquals(result.zones.size, result.zones.map { it.id }.toSet().size, "ids must be unique")
         assertTrue(result.zones.all { it.maxSpeedKmh in 20.0..120.0 })

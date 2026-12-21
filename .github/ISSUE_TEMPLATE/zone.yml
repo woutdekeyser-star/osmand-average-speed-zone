@@ -1,12 +1,12 @@
 name: Submit or correct a zone
-description: Propose a new trajectcontrole (average speed zone), a correction to one already in the list, or report one whose cameras are gone.
+description: Propose a new average speed zone, a correction to one already in the list, or report one whose cameras are gone.
 title: "Zone: "
 labels: ["zone-submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for contributing. A moderator checks every submission before it is published.
+        Thanks for contributing. A moderator checks every submission before it goes in the app.
         The app fills this form in for you; you can also fill it in by hand.
   - type: input
     id: report
@@ -18,7 +18,7 @@ body:
     id: zone_id
     attributes:
       label: Zone id
-      description: Leave empty for a new zone. To correct or remove a zone (published or built into the app), give its id.
+      description: Leave empty for a new zone. To correct or remove a zone in the app, give its id.
   - type: input
     id: name
     attributes:
@@ -74,6 +74,6 @@ body:
     attributes:
       label: Photos
       description: |
-        Attach the photos the app took (Pictures/Trajectcontrole in your gallery): tap or click here
+        Attach the photos the app took (Pictures/Average speed zone in your gallery): tap or click here
         and choose the files. Photos of the cameras and of the speed sign let a moderator check the report.
         They are public, so keep faces and number plates out of them.

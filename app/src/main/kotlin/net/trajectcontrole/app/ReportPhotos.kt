@@ -27,11 +27,11 @@ import kotlin.math.abs
  *   moderator still sees them after GitHub strips the file's metadata;
  * - only GPS position and time written as EXIF data: everything else the camera app stored
  *   (phone model, settings, its own location) is dropped;
- * - saved in the gallery under Pictures/Trajectcontrole, and a copy kept in the app's cache
+ * - saved in the gallery under Pictures/Average speed zone, and a copy kept in the app's cache
  *   ([sharedFile]) to attach to the report email.
  */
 object ReportPhotos {
-    const val ALBUM = "Trajectcontrole"
+    const val ALBUM = "Average speed zone"
     private const val MAX_SIDE = 2048
 
     fun fileName(camera: Int?, timeMillis: Long): String {
@@ -100,7 +100,7 @@ object ReportPhotos {
                 (if (it.hasAccuracy()) " ±${it.accuracy.toInt()} m" else "")
         } ?: "no GPS position"
         val pad = text * 0.6f
-        c.drawText("Trajectcontrole report: $subject   $time", pad, bitmap.height - band + text * 1.3f, paint)
+        c.drawText("Average speed zone report: $subject   $time", pad, bitmap.height - band + text * 1.3f, paint)
         c.drawText(where, pad, bitmap.height - band + text * 2.7f, paint)
     }
 

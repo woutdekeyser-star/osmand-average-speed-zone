@@ -350,7 +350,7 @@ function drawRelation(rel) {
     const b = document.createElement("button"); b.className = "small"; b.textContent = "New zone from this relation";
     b.onclick = () => {
       const limit = parseInt(t.maxspeed, 10);
-      const name = t.name || (t.ref ? `Trajectcontrole ${t.ref}` : `Trajectcontrole OSM ${rel.id}`);
+      const name = t.name || (t.ref ? `Zone ${t.ref}` : `Zone OSM ${rel.id}`);
       createZone({name, cameras: cams.map(c => [+c[0].toFixed(6), +c[1].toFixed(6)]), maxspeed: isFinite(limit) ? limit : 70});
       map.closePopup();
     };

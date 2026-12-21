@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Trajectcontrole</string>
-    <string name="share_target_label">Add to trajectcontrole</string>
+    <string name="app_name">Average speed zone</string>
+    <string name="share_target_label">Add to average speed zones</string>
 </resources>

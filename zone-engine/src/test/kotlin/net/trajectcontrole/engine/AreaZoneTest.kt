@@ -53,9 +53,7 @@ class AreaZoneTest {
         assertEquals(ExitReason.COMPLETED, exit.reason)
         assertEquals(36.0, exit.averageSpeedKmh, 0.5)
         val mid = events.filterIsInstance<ZoneEvent.Update>().map { it.status }[40]
-        assertTrue(mid.distanceRemainingMeters.isNaN())
         assertEquals(6.0, mid.deviationKmh, 0.5)
-        assertEquals(Advice.SLOW_DOWN, mid.advice)
     }
 
     @Test
@@ -76,13 +74,6 @@ class AreaZoneTest {
     fun `a road passing outside the cameras does not start the zone`() {
         val events = run(drive(-1500.0 to 700.0, 1500.0 to 700.0, kmh = 50.0))
         assertTrue(events.isEmpty(), "got $events")
-    }
-
-    @Test
-    fun `simulated drive through a village zone completes`() {
-        val tracker = ZoneTracker(listOf(village))
-        val events = DriveSimulator.drive(village, 0L, entryCamera = 2, exitCamera = 3).flatMap { tracker.onFix(it.fix) }
-        assertEquals(ExitReason.COMPLETED, events.filterIsInstance<ZoneEvent.Exited>().single().reason)
     }
 
     @Test

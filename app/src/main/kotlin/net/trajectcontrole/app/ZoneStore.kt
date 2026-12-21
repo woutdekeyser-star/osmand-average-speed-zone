@@ -2,6 +2,8 @@ package net.trajectcontrole.app
 
 import android.content.Context
 import java.io.File
+import java.text.DateFormat
+import java.util.Date
 import net.trajectcontrole.engine.BuiltinZones
 import net.trajectcontrole.engine.GeoPoint
 import net.trajectcontrole.engine.Zone
@@ -10,10 +12,10 @@ import net.trajectcontrole.engine.ZoneCsv
 /**
  * The user's zone list, kept as a CSV file in the app's private storage.
  *
- * The known Flemish zones shipped in assets/builtin-zones.csv are merged in once per app version,
+ * The known zones shipped in assets/builtin-zones.csv are merged in once per app version,
  * see [BuiltinZones] for how the user's own edits and deletions are kept. The Built-in button
- * downloads the newest list from GitHub ([BUILTIN_URL]); it is kept in [latestFile] and used
- * instead of the shipped one until the next app update.
+ * and the nightly [BuiltinUpdateJob] download the newest list from GitHub; it is kept in
+ * [latestFile] and used instead of the shipped one until the next app update.
  */
 class ZoneStore(private val context: Context) {
     private val file = File(context.filesDir, "zones.csv")
@@ -73,18 +75,36 @@ class ZoneStore(private val context: Context) {
     fun updateBuiltin(csv: String, restore: Boolean): Int {
         val list = ZoneCsv.parse(csv).zones.filter { BuiltinZones.isBuiltin(it.id) }
         require(list.isNotEmpty()) { "the downloaded list holds no zones" }
+        // First handle a just installed app version, which would otherwise put its own list back later.
+        mergeBuiltinIfNeeded()
+        val before = readFile()
         val tmp = File(latestFile.parentFile, "builtin-zones-latest.csv.tmp")
         tmp.writeText(csv)
         tmp.renameTo(latestFile)
         val stored = if (restore) {
             builtinPrefs.edit().remove("deleted").remove("customized").apply()
-            readFile().filterNot { BuiltinZones.isBuiltin(it.id) }
+            before.filterNot { BuiltinZones.isBuiltin(it.id) }
         } else {
-            readFile()
+            before
         }
-        save(BuiltinZones.merge(stored, list, builtinState()))
+        val merged = BuiltinZones.merge(stored, list, builtinState())
+        if (merged != before) save(merged)
+        builtinPrefs.edit().putLong("downloaded_at", System.currentTimeMillis()).apply()
         return list.size
     }
+
+    /** When the built-in list was last downloaded, by hand or at night; null when never. */
+    val lastDownload: Long?
+        get() = builtinPrefs.getLong("downloaded_at", 0L).takeIf { it > 0 }
+
+    fun lastDownloadText(): String = lastDownload?.let {
+        "Latest download: " + DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(it))
+    } ?: "Not downloaded yet: this is the list that came with the app."
+
+    /** Whether the built-in list is downloaded every night, see [BuiltinUpdateJob]. On by default. */
+    var nightlyUpdate: Boolean
+        get() = builtinPrefs.getBoolean("nightly_update", true)
+        set(value) = builtinPrefs.edit().putBoolean("nightly_update", value).apply()
 
     fun save(zones: List<Zone>) {
         writeFile(zones)
@@ -103,12 +123,6 @@ class ZoneStore(private val context: Context) {
         if (i >= 0 && BuiltinZones.isBuiltin(zone.id) && BuiltinZones.isCustomized(zones[i], zone)) addToSet("customized", zone.id)
         if (i >= 0) zones[i] = zone else zones += zone
         save(zones)
-    }
-
-    /** Records built-in zones changed or removed by the community list, see [BuiltinZones.State]. */
-    fun markBuiltin(customized: Collection<String>, deleted: Collection<String>) {
-        customized.forEach { addToSet("customized", it) }
-        deleted.forEach { addToSet("deleted", it) }
     }
 
     fun delete(id: String) {
@@ -157,16 +171,6 @@ class ZoneStore(private val context: Context) {
 
     companion object {
         const val BUILTIN_ASSET = "builtin-zones.csv"
-
-        /** The newest built-in list, as on the repository's main branch. */
-        const val BUILTIN_URL =
-            "https://raw.githubusercontent.com/${net.trajectcontrole.engine.CommunityZones.REPO}/main/app/src/main/assets/$BUILTIN_ASSET"
-
-        /**
-         * Whether [id] is a zone everyone has (built-in, or from the shared list in earlier app
-         * versions), so a report about it is a correction rather than a new zone.
-         */
-        fun isShared(id: String) = BuiltinZones.isBuiltin(id) || id.startsWith("c-")
 
         /** App version whose built-in list was merged in this process, to skip the prefs check. */
         @Volatile private var mergedFor = -1L

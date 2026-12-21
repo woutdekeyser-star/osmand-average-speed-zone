@@ -2,7 +2,6 @@ package net.trajectcontrole.engine
 
 import kotlin.math.abs
 import kotlin.math.max
-import kotlin.math.min
 
 /**
  * Follows GPS fixes and reports when the driver enters, drives through and leaves a zone.
@@ -171,64 +170,21 @@ class ZoneTracker(
 
     private fun status(a: Active, fix: Fix, previous: Fix, elapsedSeconds: Double): ZoneStatus {
         val zone = a.prepared.zone
-        val limitKmh = zone.maxSpeedKmh
-        val currentKmh = kmh(
-            fix.speedMps ?: (Geo.distance(previous.point, fix.point) /
-                ((fix.timeMillis - previous.timeMillis) / 1000.0)),
-        )
         val driven = a.distanceDriven
-        val averageKmh = if (elapsedSeconds >= 1.0) kmh(driven / elapsedSeconds) else currentKmh
-
-        // Area zones: the exit camera is unknown, so there is no remaining distance.
-        val remaining = when {
-            zone.isArea -> Double.NaN
-            zone.lengthMeters != null -> max(zone.lengthMeters - driven, 0.0)
-            else -> Geo.distance(fix.point, zone.end)
-        }
-
-        val targetKmh: Double
-        val projectedKmh: Double
-        if (remaining.isNaN()) {
-            // Without knowing the rest of the route, aim to bring the average back to the limit.
-            targetKmh = if (averageKmh > limitKmh) max(0.0, 2 * limitKmh - averageKmh) else limitKmh
-            projectedKmh = averageKmh
-        } else {
-            // The legal minimum time for the whole section is driving it at exactly the limit.
-            // Whatever of that minimum is still left must be spent on the remaining distance.
-            val minimumSecondsLeft = (driven + remaining) / mps(limitKmh) - elapsedSeconds
-            val rawTarget = when {
-                remaining <= 0.0 -> limitKmh
-                // Already slower than the minimum time: the average cannot end above the limit.
-                minimumSecondsLeft <= 0.0 -> Double.POSITIVE_INFINITY
-                else -> kmh(remaining / minimumSecondsLeft)
-            }
-            targetKmh = if (config.capTargetAtLimit) min(rawTarget, limitKmh) else rawTarget
-            projectedKmh = if (currentKmh > 0.5 && remaining > 0.0) {
-                kmh((driven + remaining) / (elapsedSeconds + remaining / mps(currentKmh)))
-            } else {
-                averageKmh
-            }
-        }
-
-        val advice = when {
-            currentKmh > targetKmh + config.adviceHysteresisKmh -> Advice.SLOW_DOWN
-            currentKmh < targetKmh - config.adviceHysteresisKmh -> Advice.SPEED_UP
-            else -> Advice.HOLD
-        }
-
-        val deviation = averageKmh - limitKmh
+        val averageKmh = kmh(
+            when {
+                elapsedSeconds >= 1.0 -> driven / elapsedSeconds
+                // Too short to average yet: the current speed.
+                fix.speedMps != null -> fix.speedMps
+                else -> Geo.distance(previous.point, fix.point) / ((fix.timeMillis - previous.timeMillis) / 1000.0)
+            },
+        )
         return ZoneStatus(
             zone = zone,
             elapsedSeconds = elapsedSeconds,
             distanceDrivenMeters = driven,
-            distanceRemainingMeters = remaining,
-            currentSpeedKmh = currentKmh,
             averageSpeedKmh = averageKmh,
-            deviationKmh = deviation,
-            deviationPercent = deviation / limitKmh * 100.0,
-            targetSpeedKmh = targetKmh,
-            projectedAverageKmh = projectedKmh,
-            advice = advice,
+            deviationKmh = averageKmh - zone.maxSpeedKmh,
         )
     }
 

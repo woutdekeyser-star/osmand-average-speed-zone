@@ -9,7 +9,7 @@ import zone_editor as ze  # noqa: E402
 
 
 def zone(**kw):
-    z = {"name": "Trajectcontrole N1", "cameras": [[51.1, 4.4], [51.2, 4.5]], "maxspeed": 70,
+    z = {"name": "Zone N1", "cameras": [[51.1, 4.4], [51.2, 4.5]], "maxspeed": 70,
          "length_m": None, "enabled": True, "id": "man-n1", "bidirectional": False}
     z.update(kw)
     return z
@@ -69,7 +69,7 @@ class CsvTest(unittest.TestCase):
             self.assertTrue(os.path.exists(path + ".bak"))
             data = ed.load()
             self.assertEqual([], data["comments"])
-            self.assertEqual(["Area", "Trajectcontrole N1"], [z["name"] for z in data["zones"]])
+            self.assertEqual(["Area", "Zone N1"], [z["name"] for z in data["zones"]])
             self.assertEqual(950, data["zones"][0]["length_m"])
             self.assertTrue(data["zones"][0]["bidirectional"])
             with open(path, encoding="utf-8") as f:

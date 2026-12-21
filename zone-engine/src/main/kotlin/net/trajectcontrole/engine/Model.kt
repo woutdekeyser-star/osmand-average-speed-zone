@@ -1,7 +1,7 @@
 package net.trajectcontrole.engine
 
 /**
- * One trajectcontrole: either a **section** between a start and an end camera, or an **area**
+ * One average speed zone: either a **section** between a start and an end camera, or an **area**
  * (for example a village centre) with three or more cameras on its edge, where the average counts
  * from whichever camera you enter by to whichever other camera you leave by.
  *
@@ -10,7 +10,7 @@ package net.trajectcontrole.engine
  * @property extraCameras cameras 3 and up. Any extra camera makes this an area zone.
  * @property maxSpeedKmh the limit the average is checked against.
  * @property lengthMeters official section length along the road, if known. Without it the
- *   engine uses the distance driven according to GPS, plus the straight line to the end camera.
+ *   engine uses the distance driven according to GPS, from camera to camera.
  * @property bidirectional the zone is also enforced the other way, from [end] to [start], as when
  *   both carriageways have cameras at the same places.
  */
@@ -68,38 +68,14 @@ data class Fix(
     val speedMps: Double? = null,
 )
 
-enum class Advice {
-    /** Current speed is below the target: there is room to go faster. */
-    SPEED_UP,
-
-    /** Current speed is close to the target. */
-    HOLD,
-
-    /** Current speed is above the target: slow down to keep the average legal. */
-    SLOW_DOWN,
-}
-
 /** Live numbers while driving through a zone. Speeds in km/h, distances in metres. */
 data class ZoneStatus(
     val zone: Zone,
     val elapsedSeconds: Double,
     val distanceDrivenMeters: Double,
-    val distanceRemainingMeters: Double,
-    val currentSpeedKmh: Double,
     val averageSpeedKmh: Double,
     /** Average minus limit; negative means under the limit. */
     val deviationKmh: Double,
-    /** Deviation as a percentage of the limit. */
-    val deviationPercent: Double,
-    /**
-     * Speed to hold for the rest of the zone so the final average lands on the limit.
-     * Never above the limit when [TrackerConfig.capTargetAtLimit] is set (the default).
-     * Without the cap it is infinite once the average can no longer end above the limit.
-     */
-    val targetSpeedKmh: Double,
-    /** Final average if the current speed is kept until the end camera. */
-    val projectedAverageKmh: Double,
-    val advice: Advice,
 )
 
 enum class ExitReason {
@@ -141,8 +117,6 @@ sealed interface ZoneEvent {
  *   at least this much...
  * @property corridorFraction ...or this fraction of the start-end distance, whichever is larger,
  *   so curved roads on long sections are not cut off.
- * @property adviceHysteresisKmh the HOLD band around the target speed.
- * @property capTargetAtLimit never advise a target above the limit itself.
  * @property timeoutFactor a zone ends after this many times the legal driving time, plus
  *   [timeoutExtraSeconds], to cover traffic jams.
  */
@@ -150,8 +124,6 @@ data class TrackerConfig(
     val gateHalfWidthMeters: Double = 40.0,
     val minCorridorHalfWidthMeters: Double = 300.0,
     val corridorFraction: Double = 0.3,
-    val adviceHysteresisKmh: Double = 2.0,
-    val capTargetAtLimit: Boolean = true,
     val timeoutFactor: Double = 4.0,
     val timeoutExtraSeconds: Double = 15 * 60.0,
 )

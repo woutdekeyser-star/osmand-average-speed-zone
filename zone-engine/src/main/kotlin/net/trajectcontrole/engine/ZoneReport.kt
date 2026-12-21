@@ -9,22 +9,19 @@ import java.util.TimeZone
 /**
  * A report sent from the app about a zone: a new zone, a correction of a known one, or a zone
  * whose cameras are gone. It becomes a prefilled "Submit or correct a zone" GitHub issue (see
- * .github/ISSUE_TEMPLATE/zone.yml and community/registry.py), with the evidence the app collected:
- * where and when each photo was taken and how far that is from the camera it shows, and the GPS
- * track driven between the two cameras of a one-tap report.
+ * .github/ISSUE_TEMPLATE/zone.yml and community/check_submission.py), with the evidence the app collected:
+ * where and when each photo was taken and how far that is from the camera it shows.
  */
 data class ZoneReport(
     val kind: Kind,
     /** The zone as the reporter says it is now. For [Kind.REMOVED], the zone that is gone. */
     val zone: Zone,
-    /** Id of the published or built-in zone this report corrects or removes; null for a new zone. */
+    /** Id of the built-in zone this report corrects or removes; null for a new zone. */
     val targetId: String? = null,
     /** What changed, in a few words, for example "speed limit changed". */
     val reason: String = "",
     val notes: String = "",
     val photos: List<ReportPhoto> = emptyList(),
-    /** GPS track from camera 1 to camera 2 of a one-tap report. */
-    val track: List<GeoPoint> = emptyList(),
 ) {
     enum class Kind(val label: String) {
         NEW("new zone"),
@@ -59,57 +56,12 @@ object ZoneReports {
         return Geo.distance(p, cam)
     }
 
-    /** Length of a GPS track in metres. */
-    fun length(track: List<GeoPoint>): Double = track.zipWithNext { a, b -> Geo.distance(a, b) }.sum()
+    /** Distance between two points in metres. */
+    fun distance(a: GeoPoint, b: GeoPoint): Double = Geo.distance(a, b)
 
-    /**
-     * Drops track points that lie within [toleranceMeters] of the line through their neighbours
-     * (Douglas-Peucker), so a long drive fits in an issue.
-     */
-    fun simplify(track: List<GeoPoint>, toleranceMeters: Double = 15.0): List<GeoPoint> {
-        if (track.size < 3) return track
-        val keep = BooleanArray(track.size)
-        keep[0] = true
-        keep[track.lastIndex] = true
-        val stack = ArrayDeque<Pair<Int, Int>>()
-        stack.addLast(0 to track.lastIndex)
-        while (stack.isNotEmpty()) {
-            val (from, to) = stack.removeLast()
-            var worst = -1
-            var worstDist = toleranceMeters
-            for (i in from + 1 until to) {
-                val d = offLine(track[i], track[from], track[to])
-                if (d > worstDist) {
-                    worst = i
-                    worstDist = d
-                }
-            }
-            if (worst >= 0) {
-                keep[worst] = true
-                stack.addLast(from to worst)
-                stack.addLast(worst to to)
-            }
-        }
-        return track.filterIndexed { i, _ -> keep[i] }
-    }
-
-    /** Distance in metres from [p] to the segment [a]-[b], in a local flat frame. */
-    private fun offLine(p: GeoPoint, a: GeoPoint, b: GeoPoint): Double {
-        val k = Math.cos(Math.toRadians(a.lat)) * 111_320.0
-        val bx = (b.lon - a.lon) * k
-        val by = (b.lat - a.lat) * 110_540.0
-        val px = (p.lon - a.lon) * k
-        val py = (p.lat - a.lat) * 110_540.0
-        val len2 = bx * bx + by * by
-        val t = if (len2 == 0.0) 0.0 else ((px * bx + py * by) / len2).coerceIn(0.0, 1.0)
-        val dx = px - t * bx
-        val dy = py - t * by
-        return Math.sqrt(dx * dx + dy * dy)
-    }
-
-    /** The "App evidence" block of the issue: photos, distances and the driven track. */
+    /** The "App evidence" block of the issue: photos and distances. */
     fun evidence(report: ZoneReport, appVersion: String): String = buildString {
-        append("Sent from the Trajectcontrole app $appVersion\n")
+        append("Sent from the Average speed zone app $appVersion\n")
         if (report.reason.isNotBlank()) append("Reason: ${report.reason}\n")
         if (report.photos.isEmpty()) append("Photos: none taken in the app\n")
         for (photo in report.photos) {
@@ -125,13 +77,6 @@ object ZoneReports {
                     if (d > PHOTO_NEAR_METERS) append(" ⚠️ far from the camera")
                 }
             }
-            append("\n")
-        }
-        if (report.track.size >= 2) {
-            append("Driven from camera 1 to camera 2: ${length(report.track).toInt()} m by GPS\n")
-            val simple = simplify(report.track)
-            append("Track (${simple.size} points): ")
-            append(simple.joinToString(" ") { "${fmt(it.lat)},${fmt(it.lon)}" })
             append("\n")
         }
     }
@@ -162,7 +107,7 @@ object ZoneReports {
             "evidence" to evidence(report, appVersion),
             "photos" to photoReminder(report),
         )
-        return "https://github.com/${CommunityZones.REPO}/issues/new?" + fields.filterValues { it.isNotEmpty() }.entries
+        return "${Repository.URL}/issues/new?" + fields.filterValues { it.isNotEmpty() }.entries
             .joinToString("&") { (k, v) -> k + "=" + URLEncoder.encode(v, "UTF-8").replace("+", "%20") }
     }
 
@@ -172,13 +117,13 @@ object ZoneReports {
      */
     fun photoReminder(report: ZoneReport): String =
         if (report.photos.isEmpty()) "" else buildString {
-            append("Attach these photos from the Trajectcontrole album here (tap this box, then pick the files):")
+            append("Attach these photos from the Average speed zone album here (tap this box, then pick the files):")
             report.photos.forEach { append("\n- ").append(it.fileName) }
             append("\n")
         }
 
     /**
-     * Where the app sends reports by email; the moderator puts approved ones in the community list.
+     * Where the app sends reports by email; the moderator adds approved ones with the zone editor.
      * The address is stored encoded (each character XOR 0x5A, as hex) so it doesn't appear as plain
      * text in the source code or the APK, where address harvesters look. It is not a secret: the
      * email app shows it to everyone who sends a report. The app's own screens don't show it.
@@ -193,11 +138,11 @@ object ZoneReports {
     internal fun encodeAddress(address: String): String =
         address.map { "%02x".format(it.code xor 0x5A) }.joinToString("")
 
-    fun emailSubject(report: ZoneReport): String = "Trajectcontrole report: ${report.kind.label}, ${report.zone.name}"
+    fun emailSubject(report: ZoneReport): String = "Average speed zone report: ${report.kind.label}, ${report.zone.name}"
 
     /**
      * The email body: a short explanation for the sender, the zone, the app's evidence, and for
-     * the moderator the prefilled issue link that puts the report through the community registry.
+     * the moderator the prefilled issue link that files and checks the report on GitHub.
      */
     fun emailBody(report: ZoneReport, appVersion: String): String = buildString {
         val z = report.zone
@@ -205,13 +150,13 @@ object ZoneReports {
         append(
             when (report.kind) {
                 ZoneReport.Kind.NEW ->
-                    "I'd like to report a trajectcontrole (average speed check) that is not yet in the Trajectcontrole app, " +
-                        "so it can be added to the shared zone list after a check."
+                    "I'd like to report an average speed zone that is not yet in the Average speed zone app, " +
+                        "so it can be added to the built-in zone list after a check."
                 ZoneReport.Kind.CORRECTION ->
-                    "Something has changed in a trajectcontrole in the Trajectcontrole app (${report.reason.ifBlank { "correction" }}). " +
-                        "Below is the zone as it is now, so the shared zone list can be corrected after a check."
+                    "Something has changed in a zone in the Average speed zone app (${report.reason.ifBlank { "correction" }}). " +
+                        "Below is the zone as it is now, so the built-in zone list can be corrected after a check."
                 ZoneReport.Kind.REMOVED ->
-                    "The cameras of a trajectcontrole in the Trajectcontrole app are gone. Could it be removed from the shared zone list after a check?"
+                    "The cameras of a zone in the Average speed zone app are gone. Could it be removed from the built-in zone list after a check?"
             },
         )
         append("\n\n")
@@ -234,8 +179,8 @@ object ZoneReports {
             append("\nThe ${report.photos.size} photo(s) are attached; each shows where and when it was taken along the bottom.\n")
         }
         append("\nThank you!\n\n")
-        append("---\nFor the moderator: this link opens the report as a prefilled GitHub issue for the community list ")
-        append("(attach the photos there, then add the label approved):\n")
+        append("---\nFor the moderator: this link opens the report as a prefilled GitHub issue, which checks it ")
+        append("(attach the photos there). Add or change the zone itself in the zone editor:\n")
         append(issueUrl(report, appVersion))
         append("\n")
     }

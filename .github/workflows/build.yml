@@ -29,7 +29,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: trajectcontrole-debug-apk
+          name: average-speed-zone-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
@@ -57,6 +57,6 @@ jobs:
         if: steps.release.outputs.built == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: trajectcontrole-release-apk
+          name: average-speed-zone-release-apk
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error

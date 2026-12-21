@@ -10,6 +10,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
+        // Never change this id: Android would see a different app, and updates would no longer install.
         applicationId = "net.trajectcontrole.app"
         minSdk = 24
         targetSdk = 36

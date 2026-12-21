@@ -11,8 +11,6 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
-import java.net.HttpURLConnection
-import java.net.URL
 import kotlin.concurrent.thread
 import net.trajectcontrole.engine.BuiltinZones
 import net.trajectcontrole.engine.ZoneCsv
@@ -23,6 +21,7 @@ import net.trajectcontrole.engine.ZoneCsv
  */
 class ManageZonesActivity : Activity() {
     private lateinit var store: ZoneStore
+    private lateinit var builtinText: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,26 +30,36 @@ class ManageZonesActivity : Activity() {
         setContentView(buildLayout())
     }
 
+    override fun onResume() {
+        super.onResume()
+        showBuiltinText()
+    }
+
+    private fun showBuiltinText() {
+        builtinText.text = "Get the newest list of known average speed zones.\n" + store.lastDownloadText()
+    }
+
     private fun buildLayout(): View {
         val pad = (16 * resources.displayMetrics.density).toInt()
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad, pad, pad)
         }
-        fun entry(label: String, explanation: String, onClick: () -> Unit) {
+        fun entry(label: String, explanation: String, onClick: () -> Unit): TextView {
             root.addView(Button(this).apply {
                 text = label
                 setOnClickListener { onClick() }
             })
-            root.addView(TextView(this).apply {
+            return TextView(this).apply {
                 text = explanation
                 setPadding(pad / 4, 0, pad / 4, pad)
-            })
+                root.addView(this)
+            }
         }
         entry("Add or change a zone", "Add, change or delete a zone, save the change or report it to the moderator so it can go into the built-in list for everyone.") {
             EditZoneActivity.openChooser(this)
         }
-        entry("Built-in", "Get the newest list of known trajectcontroles in Flanders from GitHub.") { confirmBuiltin() }
+        builtinText = entry("Built-in", "") { confirmBuiltin() }
         entry("Create backup", "Save all your zones as a CSV file on your phone.") { pickExport() }
         entry("Restore backup", "Add zones from a CSV file on your phone.") { pickImport() }
         return ScrollView(this).apply { addView(root) }
@@ -62,7 +71,7 @@ class ManageZonesActivity : Activity() {
         AlertDialog.Builder(this)
             .setTitle("Built-in zones")
             .setMessage(
-                "Downloads the newest list of known trajectcontroles in Flanders (from OpenStreetMap and the " +
+                "Downloads the newest list of known average speed zones (from OpenStreetMap and the " +
                     "Agentschap Wegen en Verkeer list) from GitHub.\n\n" +
                     "Update keeps the built-in zones you edited or deleted as they are. Update and restore " +
                     "also brings those back as the list has them. Your own zones always stay.",
@@ -81,23 +90,13 @@ class ManageZonesActivity : Activity() {
         waiting.show()
         val app = applicationContext
         thread {
-            val result = runCatching {
-                val conn = URL(ZoneStore.BUILTIN_URL).openConnection() as HttpURLConnection
-                conn.connectTimeout = 15_000
-                conn.readTimeout = 30_000
-                conn.useCaches = false
-                try {
-                    if (conn.responseCode != 200) throw RuntimeException("GitHub answered ${conn.responseCode}")
-                    conn.inputStream.bufferedReader().use { it.readText() }
-                } finally {
-                    conn.disconnect()
-                }
-            }
+            val result = runCatching { BuiltinUpdateJob.download() }
             runOnUiThread {
                 // Saved on the main thread: a running monitor listens to zone changes there.
                 val updated = result.mapCatching { csv -> ZoneStore(app).updateBuiltin(csv, restore) }
                 if (isDestroyed) return@runOnUiThread
                 waiting.dismiss()
+                showBuiltinText()
                 updated.fold(
                     { n -> message("Updated: the newest built-in list has $n zones.") },
                     { message("Download failed: ${it.message}. Check your internet connection and try again.") },
@@ -120,7 +119,7 @@ class ManageZonesActivity : Activity() {
         val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
             .addCategory(Intent.CATEGORY_OPENABLE)
             .setType("text/csv")
-            .putExtra(Intent.EXTRA_TITLE, "trajectcontrole-backup.csv")
+            .putExtra(Intent.EXTRA_TITLE, "average-speed-zones-backup.csv")
         startActivityForResult(intent, REQ_EXPORT)
     }
 

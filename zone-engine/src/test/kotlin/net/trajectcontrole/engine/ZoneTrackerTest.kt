@@ -55,7 +55,7 @@ class ZoneTrackerTest {
     private fun List<ZoneEvent>.exits() = filterIsInstance<ZoneEvent.Exited>()
 
     @Test
-    fun `steady drive under the limit completes with that average and advises speeding up`() {
+    fun `steady drive under the limit completes with that average`() {
         val events = run(ZoneTracker(listOf(zone)), drive(0.0, 3000.0) { 60.0 })
 
         assertIs<ZoneEvent.Entered>(events.first())
@@ -67,56 +67,23 @@ class ZoneTrackerTest {
         val mid = events.updates()[events.updates().size / 2]
         assertEquals(60.0, mid.averageSpeedKmh, 0.3)
         assertEquals(-10.0, mid.deviationKmh, 0.3)
-        assertEquals(Advice.SPEED_UP, mid.advice)
-        assertEquals(70.0, mid.targetSpeedKmh, 0.01) // capped at the limit
     }
 
     @Test
-    fun `steady drive over the limit advises slowing down and reports the deviation`() {
+    fun `steady drive over the limit reports the deviation`() {
         val events = run(ZoneTracker(listOf(zone)), drive(0.0, 3000.0) { 80.0 })
 
         val mid = events.updates()[events.updates().size / 2]
-        assertEquals(Advice.SLOW_DOWN, mid.advice)
         assertEquals(10.0, mid.deviationKmh, 0.3)
-        assertEquals(100.0 * 10 / 70, mid.deviationPercent, 0.5)
-        assertTrue(mid.targetSpeedKmh < 70.0)
         assertEquals(80.0, events.exits().single().averageSpeedKmh, 0.3)
     }
 
     @Test
-    fun `target speed compensates for a fast first half`() {
+    fun `average covers a fast first half and a slow second half`() {
         // 90 km/h for the first kilometre of the zone, then 50 km/h.
         val events = run(ZoneTracker(listOf(zone)), drive(0.0, 3000.0) { x -> if (x < 1500) 90.0 else 50.0 })
-
-        // Last update still at 90 km/h, just before the 1000 m mark.
-        val halfway = events.updates().last { it.distanceDrivenMeters < 1000.0 }
-        // Budget at 70 km/h: 2000 m / 19.44 m/s = 102.9 s. After 1000 m at 90 km/h (40 s),
-        // 1000 m remain in 62.9 s: 57.3 km/h.
-        assertEquals(57.3, halfway.targetSpeedKmh, 1.0)
-        assertEquals(90.0, halfway.averageSpeedKmh, 0.5)
-        assertEquals(Advice.SLOW_DOWN, halfway.advice)
-
-        val lateUpdate = events.updates().last()
-        assertEquals(Advice.SPEED_UP, lateUpdate.advice) // 50 km/h overcorrects
-        assertTrue(events.exits().single().averageSpeedKmh < 70.0)
-    }
-
-    @Test
-    fun `without the cap the target may exceed the limit after a slow start`() {
-        val slowStart = drive(0.0, 3000.0) { x -> if (x < 1500) 40.0 else 70.0 }
-        val capped = run(ZoneTracker(listOf(zone)), slowStart).updates()
-            .first { it.distanceDrivenMeters > 1000 }
-        val uncapped = run(ZoneTracker(listOf(zone), TrackerConfig(capTargetAtLimit = false)), slowStart).updates()
-            .first { it.distanceDrivenMeters > 1000 }
-
-        assertEquals(70.0, capped.targetSpeedKmh, 0.01)
-        assertTrue(uncapped.targetSpeedKmh > 100.0, "was ${uncapped.targetSpeedKmh}")
-    }
-
-    @Test
-    fun `projected average equals current speed when driving steadily`() {
-        val status = run(ZoneTracker(listOf(zone)), drive(0.0, 3000.0) { 75.0 }).updates()[30]
-        assertEquals(75.0, status.projectedAverageKmh, 0.5)
+        assertEquals(90.0, events.updates().last { it.distanceDrivenMeters < 1000.0 }.averageSpeedKmh, 0.5)
+        assertEquals(2 / (1 / 90.0 + 1 / 50.0), events.exits().single().averageSpeedKmh, 0.5)
     }
 
     @Test
@@ -202,7 +169,6 @@ class ZoneTrackerTest {
         val exit = westbound.exits().single()
         assertEquals(ExitReason.COMPLETED, exit.reason)
         assertEquals(80.0, exit.averageSpeedKmh, 0.3)
-        assertEquals(Advice.SLOW_DOWN, westbound.updates()[westbound.updates().size / 2].advice)
     }
 
     @Test
