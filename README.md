@@ -99,18 +99,13 @@ cache, so areas seen before show without mobile data.
 ### Adding and changing zones: the edit zone screen
 
 Tap a zone in the list (or on the map) to open its edit zone screen, or use **Manage zones, Add or
-change a zone**, which offers three buttons: a new zone while driving, a new zone now (typed in or
-from photos), or something changed in a zone near you.
+change a zone**, which offers two buttons: a new zone (typed in or from photos taken at each
+camera), or something changed in a zone near you.
 
 On the edit zone screen, **Save** keeps the zone or the change in your own list only; nothing is
 sent. **Send by email** also reports it to the moderator, who checks it before it goes in the
 built-in list for everyone.
 
-- **While driving, one tap per camera.** Tap **Camera here** as you pass the first camera, and
-  again at the last one; a beep confirms each tap. The button is in the app's notification while
-  monitoring runs. For a button on OsmAnd's map, add the widget *Trajectcontrole, Report camera*
-  (Configure screen, Left panel, Add widget). The app saves both positions and the road driven in
-  between; the report waits in the app until you're parked.
 - **Photos.** On the report screen, take photos of each camera and of the speed sign. They are
   taken with the phone's camera from inside the app (not picked from the gallery), so the app knows
   where and when: it prints position, accuracy and time on the photo, keeps only position and time
