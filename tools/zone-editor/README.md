@@ -31,7 +31,7 @@ one in this order:
 
 To make one: GitHub, Settings, Developer settings, Personal access tokens, **Fine-grained tokens**,
 Generate new token. Resource owner: the repository owner; Repository access: *Only select
-repositories*, `osmandTrajectoryControl`; Permissions: **Contents: Read and write**. Copy it into a
+repositories*, `osmand-average-speed-zone`; Permissions: **Contents: Read and write**. Copy it into a
 password manager. To save typing it each time, set it before starting, for example
 `set GITHUB_TOKEN=github_pat_...` (Windows) or `export GITHUB_TOKEN=github_pat_...` (macOS, Linux).
 
