@@ -693,33 +693,77 @@ class EditZoneActivity : Activity() {
     }
 
     /**
-     * Opens an email app with the report and the photos attached. Only email apps are offered
-     * (the mailto: selector), so the photos can't end up in a chat app by mistake.
+     * Opens an email app with the report and the photos attached. Only email apps are offered,
+     * so the photos can't end up in a chat app by mistake.
+     *
+     * Email apps are found by asking which apps handle a "mailto:" link; the SEND intent with the
+     * attachments is then addressed to each of those apps by package name. (The earlier approach,
+     * a SEND intent with a mailto: selector, is rejected by recent Android versions for Gmail,
+     * which showed up as "No email app found" with Gmail installed.)
      */
     private fun sendEmail(report: ZoneReport, version: String): Boolean {
         val uris = ArrayList(report.photos.mapNotNull { p ->
             ReportPhotos.sharedFile(this, p.fileName)?.let { FileProvider.getUriForFile(this, "$packageName.fileprovider", it) }
         })
-        val intent = Intent(if (uris.isEmpty()) Intent.ACTION_SEND else Intent.ACTION_SEND_MULTIPLE)
+        val send = Intent(if (uris.isEmpty()) Intent.ACTION_SEND else Intent.ACTION_SEND_MULTIPLE)
             .setType(if (uris.isEmpty()) "text/plain" else "image/jpeg")
             .putExtra(Intent.EXTRA_EMAIL, arrayOf(ZoneReports.REPORT_EMAIL))
             .putExtra(Intent.EXTRA_SUBJECT, ZoneReports.emailSubject(report))
             .putExtra(Intent.EXTRA_TEXT, ZoneReports.emailBody(report, version))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         if (uris.isNotEmpty()) {
-            intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
-            intent.clipData = ClipData.newRawUri("photo", uris[0]).apply { uris.drop(1).forEach { addItem(ClipData.Item(it)) } }
+            send.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+            send.clipData = ClipData.newRawUri("photo", uris[0]).apply { uris.drop(1).forEach { addItem(ClipData.Item(it)) } }
         }
-        intent.selector = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
         if (uris.size < report.photos.size) toast("Some photos were cleared from the app's cache: attach them from the gallery.")
+
+        val mailApps = emailPackages()
+        val targets = mailApps.map { Intent(send).setPackage(it) }
+            .filter { resolves(it) }
+        val launch = when {
+            targets.size == 1 -> targets[0]
+            targets.size > 1 -> Intent.createChooser(targets[0], "Send report with")
+                .putExtra(Intent.EXTRA_INITIAL_INTENTS, targets.drop(1).toTypedArray())
+            mailApps.isNotEmpty() -> {
+                // An email app exists but doesn't accept attachments this way: let the user pick
+                // any app that can send the report.
+                toast("Pick your email app to send the report.")
+                Intent.createChooser(send, "Send report with")
+            }
+            else -> null
+        }
+        if (launch == null) {
+            toast("No email app found. Use GitHub instead.")
+            return false
+        }
         return try {
-            startActivity(intent)
+            startActivity(launch)
             true
         } catch (e: ActivityNotFoundException) {
             toast("No email app found. Use GitHub instead.")
             false
         }
     }
+
+    /** Packages of the apps that handle mailto: links (Gmail, Outlook, K-9, ...). */
+    @Suppress("DEPRECATION")
+    private fun emailPackages(): List<String> {
+        val mailto = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+        val found = if (android.os.Build.VERSION.SDK_INT >= 33) {
+            packageManager.queryIntentActivities(mailto, PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()))
+        } else {
+            packageManager.queryIntentActivities(mailto, PackageManager.MATCH_DEFAULT_ONLY)
+        }
+        return found.map { it.activityInfo.packageName }.distinct()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun resolves(intent: Intent): Boolean =
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            packageManager.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong())).isNotEmpty()
+        } else {
+            packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY).isNotEmpty()
+        }
 
     private fun clearDraft() {
         if (!fromDraft) return
