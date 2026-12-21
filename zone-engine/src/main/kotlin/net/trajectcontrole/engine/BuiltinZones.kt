@@ -1,7 +1,7 @@
 package net.trajectcontrole.engine
 
 /**
- * Merges the zone list shipped with the app (known trajectcontroles in Flanders) into the user's
+ * Merges the zone list shipped with the app (known average speed zones) into the user's
  * own list.
  *
  * Built-in zones have ids starting with [PREFIXES]. The user's choices win:

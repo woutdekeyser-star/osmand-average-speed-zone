@@ -146,7 +146,7 @@ class TrackingService : Service() {
             } else {
                 summary ?: "No zone"
             }
-            notify(title, if (tracker.activeZone != null) "Average ${it.average.value} km/h, limit ${it.limit.value}" else null)
+            notify(title, if (tracker.activeZone != null) "Average ${it.average} km/h, limit ${it.limit}" else null)
         }
     }
 

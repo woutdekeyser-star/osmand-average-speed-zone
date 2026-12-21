@@ -9,6 +9,8 @@ import android.os.Build
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.view.Menu
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
@@ -23,7 +25,7 @@ import net.trajectcontrole.engine.Zone
 
 /**
  * The main screen: start and stop the zone monitor, the zone list (tap a zone to open its edit
- * zone screen, [EditZoneActivity]), the map, and Manage zones ([ManageZonesActivity]). Also builds
+ * zone screen, [EditZoneActivity]), the map, Manage zones ([ManageZonesActivity]) and About ([AboutActivity]). Also builds
  * a zone from points shared from OsmAnd (long-press on the map, Share).
  */
 class MainActivity : Activity() {
@@ -39,7 +41,20 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         store = ZoneStore(this)
         setContentView(buildLayout())
+        if (savedInstanceState == null) BuiltinUpdateJob.plan(this)
         handleShare(intent)
+    }
+
+    /** The question mark at the top right, which opens the About screen. */
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menu.add("About")
+            .setIcon(R.drawable.ic_help)
+            .setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_ALWAYS)
+            .setOnMenuItemClickListener {
+                AboutActivity.open(this)
+                true
+            }
+        return true
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -134,26 +149,9 @@ class MainActivity : Activity() {
             adapter.addAll(labels)
             adapter.notifyDataSetChanged()
         }
-        val osmand = OsmAndBridge(this, IconFactory(this)).osmandPackage
-        status.text = when {
-            osmand == null -> "OsmAnd is not installed. Install OsmAnd to see the arrow on its map."
-            TrackingService.isRunning && OsmAndBridge.refusedByOsmAnd ->
-                "OsmAnd is blocking this app. In OsmAnd, open Menu, Plugins, and switch on Trajectcontrole. " +
-                    "The arrow widget then appears under Menu, Configure screen."
-            // OsmAnd took the widget but it is on no panel yet: say how to add it.
-            TrackingService.isRunning && OsmAndBridge.widgetOnPanel == false ->
-                "Monitoring. OsmAnd accepted the arrow widget, but it is not on the screen yet. In OsmAnd, open " +
-                    "Menu, Configure screen, Left panel, tap Add widget and choose Trajectcontrole, Zone arrow."
-            // Once OsmAnd took the widget, the user knows where to find it: no need to explain again.
-            TrackingService.isRunning && OsmAndBridge.widgetAccepted(this) -> "Monitoring."
-            TrackingService.isRunning ->
-                "Monitoring. In OsmAnd, open Menu, Configure screen, Left panel, tap Add widget and " +
-                    "choose Trajectcontrole, Zone arrow. On Android Auto the arrow shows on the map at your position."
-            else -> "Not monitoring."
-        }
-        if (TrackingService.isRunning) {
-            OsmAndBridge.connectionInfo?.let { status.append("\n\nOsmAnd: $it.") }
-        }
+        val message = statusMessage()
+        status.text = message
+        status.visibility = if (message == null) View.GONE else View.VISIBLE
         overlayButton.visibility = if (ArrowOverlay.canShow(this)) View.GONE else View.VISIBLE
         toggle.text = if (TrackingService.isRunning) "Stop monitoring" else "Start monitoring"
 
@@ -168,6 +166,27 @@ class MainActivity : Activity() {
             "Picked: $picked. Tap to create the zone."
         } else {
             "Picked: $picked. Share more cameras from OsmAnd (a zone needs at least a start and an end), or tap to cancel."
+        }
+    }
+
+    /** What the user has to know or do, or null while monitoring with everything set up in OsmAnd. */
+    private fun statusMessage(): String? {
+        val addWidget = "In OsmAnd, open Menu, Configure screen, Left panel, tap Add widget and choose " +
+            "${getString(R.string.app_name)}, Zone arrow."
+        return when {
+            OsmAndBridge(this, IconFactory(this)).osmandPackage == null ->
+                "OsmAnd is not installed. Install OsmAnd to see the arrow on its map."
+            !TrackingService.isRunning -> "Not monitoring."
+            OsmAndBridge.connectionProblem != null -> OsmAndBridge.connectionProblem
+            OsmAndBridge.refusedByOsmAnd ->
+                "OsmAnd is blocking this app. In OsmAnd, open Menu, Plugins, and switch on ${getString(R.string.app_name)}. " +
+                    "The arrow widget then appears under Menu, Configure screen."
+            // OsmAnd took the widget but it is on no panel yet: say how to add it.
+            OsmAndBridge.widgetOnPanel == false ->
+                "OsmAnd accepted the arrow widget, but it is not on the screen yet. $addWidget"
+            // Once OsmAnd took the widget, the user knows where to find it: no need to explain again.
+            OsmAndBridge.widgetAccepted(this) -> null
+            else -> "$addWidget On Android Auto the arrow shows on the map at your position."
         }
     }
 

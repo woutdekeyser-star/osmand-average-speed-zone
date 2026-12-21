@@ -17,7 +17,7 @@ jobs:
       - name: Validate
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
-        run: python3 community/registry.py check > result.md || true
+        run: python3 community/check_submission.py > result.md || true
       - name: Comment result
         env:
           GH_TOKEN: ${{ github.token }}

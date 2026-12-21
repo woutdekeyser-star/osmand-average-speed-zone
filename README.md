@@ -1,7 +1,7 @@
-# OsmAnd Trajectory Control
+# Average speed zone
 
 An Android companion app for [OsmAnd](https://osmand.net) that helps you keep your average speed legal in
-average-speed zones (trajectcontroles / section control).
+average speed zones (section control).
 
 While OsmAnd keeps navigating as usual, the app shows one arrow in OsmAnd, on the phone and on
 Android Auto, comparing your average speed since the start camera with the zone's limit:
@@ -24,8 +24,10 @@ the free OsmAnd, OsmAnd+ and the F-Droid build.
 
 | Module | What it is | Status |
 | --- | --- | --- |
-| `zone-engine` | Pure Kotlin: zone tracking, widget texts, CSV zone lists, parsing shared locations, GPX replay | Unit-tested |
-| `app` | Android app: GPS foreground service, OsmAnd widgets and map points, zone list editor | Builds in CI, not yet road-tested |
+| `zone-engine` | Pure Kotlin: zone tracking, display texts, CSV zone lists, parsing shared locations | Unit-tested |
+| `app` | Android app: GPS foreground service, OsmAnd widget and map points, zone list editor | Builds in CI |
+| `tools/zone-editor` | Local web page to edit the built-in zone list | Unit-tested |
+| `community` | Check of zone reports sent as GitHub issues | Unit-tested |
 
 ## Building and testing
 
@@ -45,8 +47,8 @@ the `app` configuration on a phone with OsmAnd installed, or build an APK:
 
 Every push and pull request is built by GitHub Actions. Each run has two artifacts:
 
-- `trajectcontrole-release-apk`: the APK to install and share, signed with the private release key.
-- `trajectcontrole-debug-apk`: signed with the public debug key in the repository, for testing only.
+- `average-speed-zone-release-apk`: the APK to install and share, signed with the private release key.
+- `average-speed-zone-debug-apk`: signed with the public debug key in the repository, for testing only.
   Anyone can sign an APK with that key, so don't hand debug builds to other people.
 
 The two are signed differently, so Android won't install one over the other: switching between them
@@ -69,20 +71,24 @@ if the key is lost, installed copies can't be updated any more, only uninstalled
 ## Using the app
 
 1. Install OsmAnd (free, OsmAnd+ or the F-Droid build) and this app.
-2. The known zones in Flanders are already in the list. **Manage zones** has **Add or change a
+2. The known zones are already in the list. **Manage zones** has **Add or change a
    zone**, **Built-in** (gets the newest built-in list from GitHub), **Import** and **Export** (CSV,
    see below). You can also, in OsmAnd, long-press the start camera, tap **Share** and pick *Add to
-   trajectcontrole*, then do the same for the end camera.
+   average speed zones*, then do the same for the end camera.
 3. Tap **Start monitoring** and allow location access.
-4. In OsmAnd, open **Menu, Plugins** and switch on **Trajectcontrole**. OsmAnd lists every app that
+4. In OsmAnd, open **Menu, Plugins** and switch on **Average speed zone**. OsmAnd lists every app that
    uses its API there, switched off until you allow it, and ignores the app's widgets until then.
 5. In OsmAnd, open **Menu, Configure screen, Left panel**, tap **Add widget** and add
-   *Trajectcontrole, Zone arrow*: the arrow as its icon, the deviation as its number and
+   *Average speed zone, Zone arrow*: the arrow as its icon, the deviation as its number and
    "km/h over" or "km/h under" below it. The zone cameras appear on the map as S and E points.
    (Older versions had six widgets; they are removed automatically.) Once OsmAnd has accepted the
    widget, the app stops showing these instructions.
 6. Navigate in OsmAnd as usual. The arrow appears only inside a zone and hides outside it. The
    app's notification shows the same and has a Stop button.
+
+The main screen only shows a message when there is something to do, for example when monitoring is
+off or OsmAnd still has to be set up. The question mark at the top right opens **About**: the app's
+version, the zone list and its nightly download, the OsmAnd connection and the sources.
 
 ### Zone map
 
@@ -111,14 +117,14 @@ built-in list for everyone.
   where and when: it prints position, accuracy and time on the photo, keeps only position and time
   in the file's metadata, and shows how far the photo was taken from the camera. A photo taken at an
   empty camera line fills it in, so you can also report a zone on foot. Photos are saved in the
-  gallery under *Pictures/Trajectcontrole*.
+  gallery under *Pictures/Average speed zone*.
 - **A change.** Open a built-in zone (or use *Something changed in a zone near me*) and tap what
   changed: speed limit, a camera in another place, cameras gone, or, for estimated zones, the
   estimate is right. Then save it, send it, or both.
 - **Sending** opens the email app with the report written out (zone, camera map links, what the
   app recorded) and the photos attached, to the moderator's address (`ZoneReports.REPORT_EMAIL`).
-  The email ends with the prefilled GitHub issue link, so the moderator can put it through the
-  community registry. People with a GitHub account can choose GitHub instead and attach the photos
+  The email ends with the prefilled GitHub issue link, so the moderator can also
+  handle it there. People with a GitHub account can choose GitHub instead and attach the photos
   there themselves.
 
 ### Android Auto
@@ -140,37 +146,29 @@ Some zones cover every road into a village centre. Add the extra cameras on the 
 camera you enter by to whichever other camera you leave by; leaving by the same camera gives no
 result.
 
-### Built-in zones for Flanders
+### Built-in zones
 
-The app comes with 143 known trajectcontroles in Flanders, added to the zone list on first start
-and refreshed with each app update. Your own zones are never touched; a built-in zone you delete
-stays deleted, one you edit stays as you saved it, and switching one off is remembered. The
-**Built-in** button under Manage zones downloads the newest list from this repository
-(`app/src/main/assets/builtin-zones.csv` on `main`), so new zones arrive without an app update.
-*Update* keeps your edits and deletions; *Update and restore* brings those zones back too.
+The app comes with a list of known zones (`app/src/main/assets/builtin-zones.csv`), added to the
+zone list on first start and refreshed with each app update. Your own zones are never touched; a
+built-in zone you delete stays deleted, one you edit stays as you saved it, and switching one off is
+remembered.
 
-Where the list comes from (`tools/zones/`, rebuilt by hand with the *Rebuild built-in zones*
-GitHub Actions workflow):
+Every night around three, or as soon after that as the phone is awake and online, the app downloads
+the newest list from `main` in this repository, so new zones arrive without an app update. It also
+does this the first time you open a newly installed or updated app. You can switch the nightly
+download off on the **About** screen. The **Built-in** button under Manage zones shows the latest
+download time and downloads by hand: *Update* keeps your edits and deletions; *Update and restore*
+brings those zones back too.
 
-- **OpenStreetMap** relations `type=enforcement` + `enforcement=average_speed` give both camera
-  positions and the limit (106 zones, 6 of them village zones with three or more cameras).
-- The **Agentschap Wegen en Verkeer** list ([wegenenverkeer.be/trajectcontroles](https://wegenenverkeer.be/controles/snelheidscontroles/trajectcontroles))
-  has 218 zones on motorways and regional roads, but only one camera, the road number, the direction
-  and the official length per zone. For 37 zones OSM lacks, the second camera is found by following
-  the road in OSM for that length and checking there is a speed or number-plate camera mapped
-  there; the limit is the one OSM has on that road. The rest of the AWV list is in
-  `tools/zones/awv-missing-in-osm.csv`: mapping those in OSM is the way to get them in the app.
-- Zones run by municipal police and not mapped in OSM are not in the list.
+The list started from **OpenStreetMap** enforcement relations (ids `osm-`) and the list of the
+**Agentschap Wegen en Verkeer** (ids `awv-`). Zones added by hand have ids starting with `man-`.
+Zones whose name ends in "- estimate" (ids `man-est-`) have one known camera; the other is put at
+the listed section length along the road and is not confirmed. The import scripts are no longer in
+the repository; they are in its history, last in commit `1d1caa9` under `tools/zones/`.
 
-On top of those, 149 **estimated** zones (name ending in "- estimate", ids `man-est-`) cover AWV
-entries and zones listed on flitspalen.be that OSM cannot place yet: one camera is the listed
-position, the other is put at the listed section length along the road. They are not confirmed;
-`tools/zones/estimate-report.csv` gives a confidence per zone.
-
-To add, fix or remove built-in zones by hand, run the local zone editor:
+To add, fix or remove built-in zones, run the local zone editor:
 `python3 tools/zone-editor/zone_editor.py` (map view, OSM cameras, see
-[tools/zone-editor/README.md](tools/zone-editor/README.md)). Hand-added zones get a `man-` id and
-survive a rebuild; edits to `osm-`/`awv-` zones are replaced by the next rebuild.
+[tools/zone-editor/README.md](tools/zone-editor/README.md)).
 
 Camera positions and limits: © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
 Check a zone before relying on it: limits change, and new zones open every year.
@@ -197,8 +195,5 @@ and Dutch spreadsheets save them, are also read.
   driving time.
 - **Average** is GPS distance driven divided by time since the start camera. At the end, if the zone's
   official length is known, the final average uses that length, as the enforcement system does.
-- **Target speed** is the highest speed you can hold for the rest of the zone so your average lands
-  exactly on the limit. By default it is never shown above the limit itself.
-- **Advice** compares your current speed with the target: speed up, hold (within 2 km/h), or slow down.
 
 Measurement tolerances used by the authorities are deliberately not applied: the app stays conservative.

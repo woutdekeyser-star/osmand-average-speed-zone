@@ -28,6 +28,7 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import java.io.File
 import kotlin.concurrent.thread
+import net.trajectcontrole.engine.BuiltinZones
 import net.trajectcontrole.engine.GeoPoint
 import net.trajectcontrole.engine.ReportPhoto
 import net.trajectcontrole.engine.SharedLocation
@@ -87,7 +88,7 @@ class EditZoneActivity : Activity() {
             finish()
             return
         }
-        targetId = orig?.baseId?.takeIf { ZoneStore.isShared(it) }
+        targetId = orig?.baseId?.takeIf { BuiltinZones.isBuiltin(it) }
         kind = when {
             change == CHANGE_REMOVED -> ZoneReport.Kind.REMOVED
             targetId != null -> ZoneReport.Kind.CORRECTION
@@ -147,7 +148,7 @@ class EditZoneActivity : Activity() {
             candidates.sortedBy { it.name }
         } else {
             val p = GeoPoint(here.latitude, here.longitude)
-            candidates.sortedBy { z -> z.cameras.minOf { ZoneReports.length(listOf(p, it)) } }.take(20)
+            candidates.sortedBy { z -> z.cameras.minOf { ZoneReports.distance(p, it) } }.take(20)
         }
         if (sorted.isEmpty()) {
             toast("No zones in the list.")
@@ -437,7 +438,7 @@ class EditZoneActivity : Activity() {
             renderPhotos()
             return
         }
-        val d = ZoneReports.length(listOf(current, at))
+        val d = ZoneReports.distance(current, at)
         if (d < MOVE_SUGGEST_METERS || (change != CHANGE_POSITION && change != CHANGE_CONFIRM)) return
         AlertDialog.Builder(this)
             .setMessage("You took this photo ${d.toInt()} m from camera ${index + 1}. Move camera ${index + 1} to where you are?")
@@ -602,7 +603,7 @@ class EditZoneActivity : Activity() {
         val steps = buildString {
             append("Your email app opens with the report written out")
             append(if (photos.isEmpty()) "." else " and your ${photos.size} photo(s) attached.")
-            append(" Check it and tap Send. It goes to the zone list's moderator, who checks reports before they go in the shared list.")
+            append(" Check it and tap Send. It goes to the zone list's moderator, who checks reports before they go in the built-in list.")
             if (photos.isEmpty()) append("\n\nYou took no photos. Without them the report may be hard to check.")
             append("\n\nHave a GitHub account? You can file it there instead; then attach the photos from Pictures/${ReportPhotos.ALBUM} yourself.")
         }

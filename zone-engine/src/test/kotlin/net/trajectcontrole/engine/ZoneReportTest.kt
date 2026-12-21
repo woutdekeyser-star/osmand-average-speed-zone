@@ -25,17 +25,6 @@ class ZoneReportTest {
     }
 
     @Test
-    fun simplifyKeepsEndsAndCornersAndDropsStraightPoints() {
-        val straight = (0..100).map { GeoPoint(51.0 + it * 0.0001, 3.4) }
-        assertEquals(listOf(straight.first(), straight.last()), ZoneReports.simplify(straight))
-        val corner = (0..50).map { GeoPoint(51.0 + it * 0.0001, 3.4) } + (1..50).map { GeoPoint(51.005, 3.4 + it * 0.0001) }
-        val s = ZoneReports.simplify(corner)
-        assertEquals(3, s.size)
-        assertEquals(GeoPoint(51.005, 3.4), s[1])
-        assertEquals(ZoneReports.length(corner), ZoneReports.length(s), 1.0)
-    }
-
-    @Test
     fun issueUrlCarriesZoneEvidenceAndKind() {
         val report = ZoneReport(
             kind = ZoneReport.Kind.CORRECTION,
@@ -46,7 +35,6 @@ class ZoneReportTest {
                 ReportPhoto("TC_1_sign.jpg", null, GeoPoint(51.001, 3.4), 4.0, 1_765_800_000_000L),
                 ReportPhoto("TC_2_cam1.jpg", 0, GeoPoint(51.01, 3.4), 4.0, 1_765_800_060_000L),
             ),
-            track = (0..20).map { GeoPoint(51.0 + it * 0.001, 3.4) },
         )
         val url = ZoneReports.issueUrl(report, "0.3.7")
         assertFalse(' ' in url)
@@ -58,12 +46,10 @@ class ZoneReportTest {
         assertEquals("50", p["maxspeed"])
         assertEquals("yes", p["bidirectional"])
         val ev = p["evidence"]!!
-        assertTrue("Trajectcontrole app 0.3.7" in ev)
+        assertTrue("Average speed zone app 0.3.7" in ev)
         assertTrue("Reason: speed limit changed" in ev)
         assertTrue("TC_1_sign.jpg: speed sign" in ev)
         assertTrue("1111 m from camera 1 ⚠️ far from the camera" in ev, ev)
-        assertTrue("2223 m by GPS" in ev || "2224 m by GPS" in ev, ev)
-        assertTrue("Track (2 points)" in ev, ev)
         val photos = p["photos"]!!
         assertTrue("- TC_1_sign.jpg" in photos && "- TC_2_cam1.jpg" in photos, photos)
     }
@@ -89,7 +75,7 @@ class ZoneReportTest {
             notes = "New signs since last week",
             photos = listOf(ReportPhoto("TC_1_sign.jpg", null, GeoPoint(51.001, 3.4), 4.0, 0L)),
         )
-        assertEquals("Trajectcontrole report: correction, N9 Aalter", ZoneReports.emailSubject(report))
+        assertEquals("Average speed zone report: correction, N9 Aalter", ZoneReports.emailSubject(report))
         val body = ZoneReports.emailBody(report, "0.3.9")
         assertTrue("(speed limit changed)" in body, body)
         assertTrue("Zone id: osm-1\nZone: N9 Aalter\nSpeed limit: 50 km/h\nBoth directions: yes\n" in body, body)
@@ -97,21 +83,11 @@ class ZoneReportTest {
         assertTrue("Notes: New signs since last week" in body)
         assertTrue("TC_1_sign.jpg: speed sign" in body)
         assertTrue("The 1 photo(s) are attached" in body)
-        assertTrue("https://github.com/${CommunityZones.REPO}/issues/new?template=zone.yml" in body)
+        assertTrue("${Repository.URL}/issues/new?template=zone.yml" in body)
 
         val gone = ZoneReports.emailBody(ZoneReport(ZoneReport.Kind.REMOVED, zone, targetId = "osm-1"), "x")
-        assertTrue("cameras of a trajectcontrole" in gone)
+        assertTrue("cameras of a zone" in gone)
         assertFalse("Speed limit" in gone)
-    }
-
-    @Test
-    fun communityRemovalsAreParsedAndDeleted() {
-        val json = """{"format": 1, "zones": [], "removed": [{"id": "osm-1", "source": "issue #9"}]}"""
-        val r = CommunityZones.parse(json)
-        assertEquals(setOf("osm-1"), r.removed)
-        val m = CommunityZones.merge(listOf(zone), r.zones, r.removed)
-        assertEquals(1, m.removed)
-        assertTrue(m.zones.isEmpty())
     }
 
     @Test

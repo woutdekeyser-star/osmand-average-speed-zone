@@ -1,4 +1,4 @@
-rootProject.name = "osmand-trajectory-control"
+rootProject.name = "average-speed-zone"
 
 pluginManagement {
     repositories {

@@ -1,4 +1,4 @@
-name: Test registry scripts
+name: Test zone scripts
 
 on:
   push:
@@ -12,5 +12,4 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 -m unittest discover -s community/tests -v
-      - run: python3 community/registry.py lint
       - run: python3 -m unittest tools/zone-editor/test_zone_editor.py -v

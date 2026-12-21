@@ -50,13 +50,12 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
     /** The OsmAnd package found on the device, or null when none is installed. */
     val osmandPackage: String? = OSMAND_PACKAGES.firstOrNull { isInstalled(it) }
 
-    val isConnected: Boolean get() = api != null
-
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName, service: IBinder) {
             api = IOsmAndAidlInterface.Stub.asInterface(service)
             Log.i(TAG, "connected to $name")
             connectionInfo = "Connected to ${name.packageName}"
+            connectionProblem = null
             // OsmAnd may have restarted: (re)create everything.
             markerShown = false
             addWidgets()
@@ -70,6 +69,7 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
             api = null
             Log.i(TAG, "disconnected from $name")
             connectionInfo = "Lost the connection to OsmAnd; reconnecting"
+            connectionProblem = "Lost the connection to OsmAnd, reconnecting. If this stays, open OsmAnd."
         }
     }
 
@@ -81,6 +81,7 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         if (Build.VERSION.SDK_INT >= 34) flags = flags or Context.BIND_ALLOW_ACTIVITY_STARTS
         bound = context.bindService(intent, connection, flags)
         connectionInfo = if (bound) "Connecting to $pkg" else "OsmAnd ($pkg) refused the connection"
+        connectionProblem = if (bound) null else "OsmAnd refused the connection. Stop monitoring, open OsmAnd and start monitoring again."
         return bound
     }
 
@@ -97,6 +98,7 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         refusedByOsmAnd = false
         widgetOnPanel = null
         connectionInfo = null
+        connectionProblem = null
     }
 
     private var lastPanelCheck = 0L
@@ -151,12 +153,12 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
             }
             val image = icons.arrowUri(over, state.deviationLabel)
             val point = AMapPoint(
-                MARKER_ID, "", "Trajectcontrole", "${state.arrow.value} ${state.arrow.caption}", MARKER_LAYER_ID,
+                MARKER_ID, "", NAME, "${state.arrow.value} ${state.arrow.caption}", MARKER_LAYER_ID,
                 if (over) ArrowArt.RED else ArrowArt.GREEN, ALatLon(position.lat, position.lon), null,
                 mapOf(AMapPoint.POINT_IMAGE_URI_PARAM to image),
             )
             if (markerShown && a.updateMapPoint(UpdateMapPointParams(MARKER_LAYER_ID, point, false))) return@call
-            val layer = AMapLayer(MARKER_LAYER_ID, "Trajectcontrole arrow", 6.5f, listOf(point))
+            val layer = AMapLayer(MARKER_LAYER_ID, "$NAME arrow", 6.5f, listOf(point))
             layer.setImagePoints(true)
             // Always the big picture marker, at every zoom level.
             layer.setCirclePointZoomBounds(0, 0)
@@ -181,20 +183,20 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
                     }
                 } else {
                     listOf(
-                        AMapPoint("${z.id}-s", "S", z.name, "Trajectcontrole start, $limit", LAYER_ID,
+                        AMapPoint("${z.id}-s", "S", z.name, "Zone start, $limit", LAYER_ID,
                             Color.rgb(46, 125, 50), ALatLon(z.start.lat, z.start.lon), null, null),
-                        AMapPoint("${z.id}-e", "E", z.name, "Trajectcontrole end, $limit", LAYER_ID,
+                        AMapPoint("${z.id}-e", "E", z.name, "Zone end, $limit", LAYER_ID,
                             Color.rgb(198, 40, 40), ALatLon(z.end.lat, z.end.lon), null, null),
                     )
                 }
             }
-            a.addMapLayer(AddMapLayerParams(AMapLayer(LAYER_ID, "Trajectcontroles", 5.5f, points)))
+            a.addMapLayer(AddMapLayerParams(AMapLayer(LAYER_ID, "Average speed zones", 5.5f, points)))
         }
     }
 
     private fun addWidgets() {
         call { a ->
-            val group = AWidgetGroup(GROUP_ID, "Trajectcontrole", "Average speed zone arrow")
+            val group = AWidgetGroup(GROUP_ID, NAME, "Average speed zone arrow")
             group.setIconNames("widget_speed_day", "widget_speed_night")
             a.addWidgetGroup(AddWidgetGroupParams(group))
             // Earlier versions had more widgets (six display ones, Report camera); take them off the screen.
@@ -255,9 +257,14 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         var refusedByOsmAnd = false
             private set
 
-        /** One line on the OsmAnd connection, shown in the app to help diagnose missing widgets. */
+        /** One line on the OsmAnd connection, shown on the About screen to help diagnose missing widgets. */
         @Volatile
         var connectionInfo: String? = null
+            private set
+
+        /** What is wrong with the connection, for the main screen; null while there is no problem. */
+        @Volatile
+        var connectionProblem: String? = null
             private set
 
         /** Whether the arrow widget is on one of OsmAnd's panels; null when OsmAnd can't tell. */
@@ -275,6 +282,9 @@ class OsmAndBridge(private val context: Context, private val icons: IconFactory)
         private const val KEY_ACCEPTED = "widget_accepted"
         private const val TAG = "OsmAndBridge"
         val OSMAND_PACKAGES = listOf("net.osmand.plus", "net.osmand", "net.osmand.dev")
+        private const val NAME = "Average speed zone"
+
+        // Ids from before the app was renamed: OsmAnd remembers the widget on its panel by them.
         private const val GROUP_ID = "trajectcontrole"
         private const val LAYER_ID = "trajectcontrole_zones"
         private const val MARKER_LAYER_ID = "trajectcontrole_arrow"
