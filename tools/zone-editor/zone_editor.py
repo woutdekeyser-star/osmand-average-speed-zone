@@ -43,7 +43,7 @@ HEADER = ["name", "start_lat", "start_lon", "end_lat", "end_lon", "maxspeed", "l
           "enabled", "id", "bidirectional", "extra_cameras", "estimate"]
 BUILTIN_PREFIXES = ("osm-", "awv-", "man-")  # must match BuiltinZones.PREFIXES in the app
 # Where the app's "Built-in" button downloads the list from.
-GITHUB_REPO = "woutdekeyser-star/osmandTrajectoryControl"
+GITHUB_REPO = "woutdekeyser-star/osmand-average-speed-zone"
 GITHUB_BRANCH = "main"
 GITHUB_PATH = "app/src/main/assets/builtin-zones.csv"
 
