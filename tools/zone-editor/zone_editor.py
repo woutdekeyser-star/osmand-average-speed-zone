@@ -287,11 +287,26 @@ class GitHubError(Exception):
         self.status = status
 
 
+class _FollowRename(urllib.request.HTTPRedirectHandler):
+    """After a repository rename GitHub answers 307 with the new address. urllib follows that when reading, but
+    not when saving, so repeat the same request there. Only on the same server: the request carries the token."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        old, new = urllib.parse.urlsplit(req.full_url), urllib.parse.urlsplit(newurl)
+        if (old.scheme, old.netloc) != (new.scheme, new.netloc):
+            return None
+        if code in (307, 308):
+            return urllib.request.Request(newurl, data=req.data, method=req.get_method(),
+                                          headers={**req.headers, **req.unredirected_hdrs})
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 class GitHub:
     """The GitHub contents API for one file on one branch."""
 
     def __init__(self, token, repo=GITHUB_REPO, branch=GITHUB_BRANCH, path=GITHUB_PATH, api="https://api.github.com"):
         self.token, self.repo, self.branch, self.path, self.api = token, repo, branch, path, api
+        self.opener = urllib.request.build_opener(_FollowRename)
 
     def _call(self, method, body=None):
         url = f"{self.api}/repos/{self.repo}/contents/{self.path}"
@@ -305,7 +320,7 @@ class GitHub:
             "Content-Type": "application/json",
         })
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with self.opener.open(req, timeout=30) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             try:

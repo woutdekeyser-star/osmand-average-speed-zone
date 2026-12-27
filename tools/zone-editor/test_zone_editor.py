@@ -1,8 +1,12 @@
 """Tests for the zone editor's CSV handling. Run: python3 -m unittest tools/zone-editor/test_zone_editor.py"""
+import base64
+import json
 import os
 import sys
 import tempfile
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zone_editor as ze  # noqa: E402
@@ -92,6 +96,61 @@ class FakeGitHub:
         self.text, self.version = text, self.version + 1
         self.commits.append(message)
         return f"https://github.com/x/commit/{self.version}", f"sha{self.version}"
+
+
+class RenamedRepositoryTest(unittest.TestCase):
+    """A local web server that answers like api.github.com does after a repository rename."""
+
+    def setUp(self):
+        test = self
+        self.saved, self.redirect_to = [], ""
+
+        class Api(BaseHTTPRequestHandler):
+            def log_message(self, fmt, *args):
+                pass
+
+            def answer(self, code, body, location=None):
+                data = json.dumps(body).encode()
+                self.send_response(code)
+                if location:
+                    self.send_header("Location", location)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def handle_call(self):
+                body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                if self.path.startswith("/repos/me/old/"):
+                    self.answer(307, {"message": "Moved Permanently"}, test.redirect_to + "/repositories/1/contents")
+                elif self.command == "GET":
+                    self.answer(200, {"content": base64.b64encode(b"list").decode(), "sha": "sha1"})
+                else:
+                    test.saved.append((self.command, self.headers.get("Authorization"), json.loads(body)))
+                    self.answer(200, {"commit": {"html_url": "url"}, "content": {"sha": "sha2"}})
+
+            do_GET = do_PUT = handle_call
+
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Api)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+        self.api = self.redirect_to = f"http://127.0.0.1:{self.server.server_port}"
+        self.gh = ze.GitHub("secret", repo="me/old", api=self.api)
+
+    def test_reads_and_saves_at_the_new_address(self):
+        self.assertEqual(("list", "sha1"), self.gh.read())
+        self.assertEqual(("url", "sha2"), self.gh.write("new list", "sha1", "Change A"))
+        method, auth, body = self.saved[0]
+        self.assertEqual(("PUT", "Bearer secret"), (method, auth))
+        self.assertEqual(b"new list", base64.b64decode(body["content"]))
+        self.assertEqual("sha1", body["sha"])
+
+    def test_token_is_not_sent_to_another_server(self):
+        self.redirect_to = f"http://localhost:{self.server.server_port}"
+        with self.assertRaises(ze.GitHubError) as e:
+            self.gh.write("new list", "sha1", "Change A")
+        self.assertEqual(307, e.exception.status)
+        self.assertEqual([], self.saved)
 
 
 class GitHubSaveTest(unittest.TestCase):
