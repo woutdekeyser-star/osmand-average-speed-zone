@@ -33,7 +33,6 @@ import threading
 import urllib.error
 import urllib.parse
 import urllib.request
-import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -482,6 +481,14 @@ def make_handler(editor):
     return Handler
 
 
+def open_browser(url):
+    """Open url in the default browser, without the browser's own messages in this terminal."""
+    # webbrowser.open() lets some browsers write to our terminal (Chromium prints harmless
+    # "zygote ... Broken pipe" errors), so run it in a separate process with its output discarded.
+    subprocess.run([sys.executable, "-m", "webbrowser", url], stdin=subprocess.DEVNULL,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Edit the app's built-in zone list in the browser. "
                                  "By default every save is a commit on the main branch on GitHub.")
@@ -510,7 +517,7 @@ def main():
     url = f"http://127.0.0.1:{a.port}/"
     print(f"Editing {what}\nOpen {url} (Ctrl+C to stop)")
     if not a.no_browser:
-        threading.Timer(0.5, lambda: webbrowser.open(url)).start()
+        threading.Timer(0.5, open_browser, [url]).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
