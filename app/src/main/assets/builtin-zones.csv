@@ -195,7 +195,7 @@ N403 - Sint-Niklaas - Plezantstraat - estimate,51.168266,4.131786,51.175415,4.11
 N405 - Denderleeuw - Steenweg / Aalstersesteenweg - estimate,50.868874,4.056565,50.887898,4.063111,50,2300,true,man-est-n405-ninove-2-3-beide,true,,true
 N415 - Brakel - Gentsestraat - estimate,50.814031,3.735617,50.869481,3.734603,70,6500,true,man-est-n415-brakel-6-5-beide,true,,true
 N415 - Gavere - Staatsbaan - estimate,50.913857,3.727141,50.932081,3.770165,70,4000,true,man-est-n415-oosterzele-4-beide,true,,true
-N419 - Beveren-Kruibeke-Zwijndrecht - Krijgsbaan - Zwijndrecht - estimate,51.215226,4.309772,51.204764,4.317022,70,1400,true,man-est-n419-zwijndrecht-1-4-beide,true,,true
+N419 - Beveren-Kruibeke-Zwijndrecht - Krijgsbaan - Zwijndrecht,51.204259,4.317308,51.215226,4.309772,70,1332,true,man-est-n419-zwijndrecht-1-4-beide,true,,false
 N42 - Geraardsbergen - Groteweg - estimate,50.750414,3.844976,50.762741,3.861519,50,1860,true,man-est-n042-geraardsbergen-1-86-beide,true,,true
 N42 - Lierde - Gentse Steenweg,50.806353,3.872014,50.818869,3.869851,90,1400,true,awv-n042-geraardsbergen-1-4-beide,true,,false
 N43 - Kortrijk - Moeskroensesteenweg,50.778022,3.229315,50.796727,3.241733,70,2300,true,awv-n043-kortrijk-2-3-beide,true,,false
