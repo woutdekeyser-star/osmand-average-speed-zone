@@ -119,8 +119,8 @@ N15 - Putte - Mechelbaan,51.060573,4.651554,51.062031,4.660871,70,700,true,awv-n
 N152 - Westerlo - Olenseweg,51.124541,4.867836,51.111972,4.868904,70,1400,true,awv-n152-westerlo-1-4-beide,true,,false
 N152 - Westerlo - Zoerlering - estimate,51.089810,4.868968,51.153116,4.852660,70,7280,true,man-est-n152-westerlo-7-28-beide,true,,true
 N153 - Vorselaar - Poederleeseweg - Herentals,51.205554,4.818592,51.194386,4.827710,50,1400,true,awv-n153-herentals-1-4-beide,true,,false
-N16 - Puurs-Sint-Amands - Rijksweg - Oost - richting noordwest,51.061166,4.329257,51.074089,4.303630,70,2375,true,man-n16-puurs-oost,false,,false
-N16 - Puurs-Sint-Amands - Rijksweg - West - richting zuidoost,51.074036,4.303469,51.061049,4.329221,70,2387,true,man-n16-puurs-west,false,,false
+N16 - Puurs-Sint-Amands - Rijksweg - Oost - richting noordwest,51.061166,4.329257,51.074089,4.303630,90,2375,true,man-n16-puurs-oost,false,,false
+N16 - Puurs-Sint-Amands - Rijksweg - West - richting zuidoost,51.074036,4.303469,51.061049,4.329221,90,2387,true,man-n16-puurs-west,false,,false
 N16a - Mechelen - Battelsesteenweg,51.028464,4.469515,51.037139,4.451646,50,,true,osm-16124389-16124390,true,,false
 N17 - Dendermonde - Mechelsesteenweg - estimate,51.037163,4.124436,51.034026,4.112339,50,1350,true,man-est-n017-dendermonde-1-35-beide,true,,true
 N17 - Puurs-Sint-Amands - Dendermondsesteenweg / Provincialeweg - Lippelo,51.050365,4.293103,51.046028,4.257143,70,2783,true,man-n17-lippelo,true,,false
